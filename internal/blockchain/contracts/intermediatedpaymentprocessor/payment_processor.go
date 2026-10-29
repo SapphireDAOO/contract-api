@@ -203,6 +203,9 @@ func (c *PaymentProcessor) HandleDispute(
 		data = c.contract.PackHandleDispute(invoiceId,
 			c.getDisputeResolution(blockchain.DismissDispute), sellersShare)
 
+	case blockchain.ExpireDispute:
+		data = c.contract.PackExpireDispute(invoiceId)
+
 	default:
 		return nil, ErrUnsupportedAction
 

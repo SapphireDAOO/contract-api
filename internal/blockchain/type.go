@@ -7,4 +7,5 @@ const (
 	ResolveDispute
 	DismissDispute
 	SettleDispute
+	ExpireDispute
 )

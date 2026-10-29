@@ -347,6 +347,7 @@ curl -X POST https://sapphiredaotesting.com/v1/invoices/598087379013878174756912
 | `1`   | ResolveDispute | Both buyer and seller agree to dismiss the dispute, with escrow allocation unchanged (fully to seller) | `resolveDispute`                         |
 | `2`   | DismissDispute | Arbitrator dismisses the dispute, leaving escrow allocation unchanged (fully to seller)                | `handleDispute` with `DISPUTE_DISMISSED` |
 | `3`   | SettleDispute  | Dispute resolved by an arbitrator, with `sellerShare` to the seller and the rest to the buyer          | `handleDispute` with `DISPUTE_SETTLED`   |
+| `4`   | ExpireDispute  | The dispute lapsed without a resolution; no funds move and the invoice becomes releasable again        | `expireDispute`                          |
 
 Any other value is refused with `500` (`unsupported marketplace action`).
 
@@ -356,6 +357,7 @@ Any other value is refused with `500` (`unsupported marketplace action`).
 - For `SettleDispute`, funds are distributed with platform fees applied, emitting `DisputeSettled`.
 - For `DismissDispute`, emits `DisputeDismissed` without fund distribution.
 - For `ResolveDispute`, emits `DisputeResolved` and sets the state to `DISPUTE_RESOLVED`.
+- For `ExpireDispute`, emits `DisputeExpired` and sets the state to `DISPUTE_EXPIRED`, from which the invoice can be released.
 
 **Success (200)**:
 
