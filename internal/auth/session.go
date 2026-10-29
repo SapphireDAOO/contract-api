@@ -78,13 +78,11 @@ func (s *Service) issueSession(address common.Address) (*Session, error) {
 	expires := now.Add(SessionTTL)
 
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, sessionClaims{
-		ChainID: s.chainID,
-		RegisteredClaims: jwt.RegisteredClaims{
-			Issuer:    issuer,
-			Subject:   address.Hex(),
-			IssuedAt:  jwt.NewNumericDate(now),
-			ExpiresAt: jwt.NewNumericDate(expires),
-		},
+		ChainID:   s.chainID,
+		Issuer:    issuer,
+		Subject:   address.Hex(),
+		IssuedAt:  jwt.NewNumericDate(now),
+		ExpiresAt: jwt.NewNumericDate(expires),
 	}).SignedString(s.tokenKey)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrSessionSigning, err)
