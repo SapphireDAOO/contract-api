@@ -216,8 +216,8 @@ func TestConvertParam(t *testing.T) {
 	if invoice.Seller != common.HexToAddress(sellerAddress) {
 		t.Errorf("Seller = %s, want %s", invoice.Seller, sellerAddress)
 	}
-	if invoice.EscrowHoldPeriod != 3600 {
-		t.Errorf("EscrowHoldPeriod = %d, want 3600", invoice.EscrowHoldPeriod)
+	if invoice.HoldPeriod != 3600 {
+		t.Errorf("HoldPeriod = %d, want 3600", invoice.HoldPeriod)
 	}
 
 	if want := big.NewInt(1000 * 1_000_000); invoice.Price.Cmp(want) != 0 {

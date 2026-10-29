@@ -32,7 +32,6 @@ type ISimplePaymentProcessorInvoice struct {
 	ReleaseAt            *big.Int
 	ExpiresAt            *big.Int
 	SellerActionDeadline *big.Int
-	EscrowHoldPeriod     uint32
 	State                uint8
 	WithdrawalRetries    uint8
 	FeeRate              uint16
@@ -46,7 +45,7 @@ type ISimplePaymentProcessorInvoice struct {
 
 // SimplepaymentprocessorMetaData contains all meta data concerning the Simplepaymentprocessor contract.
 var SimplepaymentprocessorMetaData = bind.MetaData{
-	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_minimumInvoicePrice\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_notesAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_wethAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"receive\",\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"acceptPayment\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"calculateFee\",\"inputs\":[{\"name\":\"_amount\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[{\"name\":\"feeValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"cancelInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createInvoice\",\"inputs\":[{\"name\":\"_price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_holdPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"_storageRef\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"_share\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"outputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"getAutomation\",\"inputs\":[],\"outputs\":[{\"name\":\"automationAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getDecisionWindow\",\"inputs\":[],\"outputs\":[{\"name\":\"decisionWindowValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getInvoiceData\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"i\",\"type\":\"tuple\",\"internalType\":\"structISimplePaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"sellerActionDeadline\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getItems\",\"inputs\":[],\"outputs\":[{\"name\":\"items\",\"type\":\"uint216[]\",\"internalType\":\"uint216[]\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getMinimumInvoiceValue\",\"inputs\":[],\"outputs\":[{\"name\":\"minimumValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextInvoiceNonceValue\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"hasDueTasks\",\"inputs\":[],\"outputs\":[{\"name\":\"dueTasksExist\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"pay\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_storageRef\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"_share\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"outputs\":[{\"name\":\"escrowAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"ppStorage\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"processDueTasks\",\"inputs\":[],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"refundBuyer\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"rejectPayment\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"release\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setAutomation\",\"inputs\":[{\"name\":\"_automationAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setDecisionWindow\",\"inputs\":[{\"name\":\"_newDecisionWindow\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setMinimumInvoiceValue\",\"inputs\":[{\"name\":\"_newMinimumInvoiceValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"weth\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIWETH\"}],\"stateMutability\":\"view\"},{\"type\":\"event\",\"name\":\"AutomationUpdated\",\"inputs\":[{\"name\":\"automation\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceAccepted\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCanceled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"invoice\",\"type\":\"tuple\",\"indexed\":false,\"internalType\":\"structISimplePaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"sellerActionDeadline\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoicePaid\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"buyer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amountPaid\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"},{\"name\":\"sellerActionDeadline\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceRefunded\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceRejected\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceReleased\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentBurned\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransferFailed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"WithdrawalRetried\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"attempt\",\"type\":\"uint8\",\"indexed\":false,\"internalType\":\"uint8\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"AcceptanceWindowExceeded\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ContractPaused\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"DuplicateTask\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EscrowWithdrawFailed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"HoldPeriodHasNotBeenExceeded\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"IncorrectPaymentAmount\",\"inputs\":[{\"name\":\"_sent\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvalidDecisionWindow\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeAuthorization\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeReceiver\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidHeapPosition\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidInvoiceState\",\"inputs\":[{\"name\":\"_invoiceState\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceIsNoLongerValid\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceNotEligibleForRefund\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Reentrancy\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SellerCannotPayOwnedInvoice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"TaskNotFound\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnexpectedNativeTransfer\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ValueIsTooLow\",\"inputs\":[]}]",
+	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_notesAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_automationAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"receive\",\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"AUTOMATION\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"ESCROW_HOLD_PERIOD\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint32\",\"internalType\":\"uint32\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"PP_STORAGE\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"acceptPayment\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"calculateFee\",\"inputs\":[{\"name\":\"_amount\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[{\"name\":\"feeValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"cancelInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createInvoice\",\"inputs\":[{\"name\":\"_price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_storageRef\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"_share\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"outputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"getInvoiceData\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"i\",\"type\":\"tuple\",\"internalType\":\"structISimplePaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"sellerActionDeadline\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getItems\",\"inputs\":[],\"outputs\":[{\"name\":\"id\",\"type\":\"uint216[]\",\"internalType\":\"uint216[]\"},{\"name\":\"dueAt\",\"type\":\"uint40[]\",\"internalType\":\"uint40[]\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextInvoiceNonceValue\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"hasDueTasks\",\"inputs\":[],\"outputs\":[{\"name\":\"dueTasksExist\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"pay\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_storageRef\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"_share\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"outputs\":[{\"name\":\"escrowAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"processDueTasks\",\"inputs\":[],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"refundBuyer\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"rejectPayment\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"release\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"event\",\"name\":\"AutomationUpdated\",\"inputs\":[{\"name\":\"automation\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceAccepted\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCanceled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"seller\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"indexed\":false,\"internalType\":\"uint216\"},{\"name\":\"price\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"indexed\":false,\"internalType\":\"uint16\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoicePaid\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"buyer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amountPaid\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"},{\"name\":\"sellerActionDeadline\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceRefunded\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceRejected\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceReleased\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentBurned\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransferFailed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"WithdrawalRetried\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"attempt\",\"type\":\"uint8\",\"indexed\":false,\"internalType\":\"uint8\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"AcceptanceWindowExceeded\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ContractPaused\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"DuplicateTask\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EscrowWithdrawFailed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"HoldPeriodHasNotBeenExceeded\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"IncorrectPaymentAmount\",\"inputs\":[{\"name\":\"_sent\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvalidDecisionWindow\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeAuthorization\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeReceiver\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidHeapPosition\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidHoldPeriod\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidInvoiceState\",\"inputs\":[{\"name\":\"_invoiceState\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceIsNoLongerValid\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceNotEligibleForRefund\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Reentrancy\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SellerCannotPayOwnedInvoice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"TaskNotFound\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnexpectedNativeTransfer\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ValueIsTooLow\",\"inputs\":[]}]",
 	ID:  "Simplepaymentprocessor",
 }
 
@@ -73,13 +72,88 @@ func (c *Simplepaymentprocessor) Instance(backend bind.ContractBackend, addr com
 // PackConstructor is the Go binding used to pack the parameters required for
 // contract deployment.
 //
-// Solidity: constructor(address _paymentProcessorStorageAddress, uint256 _minimumInvoicePrice, address _notesAddress, address _wethAddress) returns()
-func (simplepaymentprocessor *Simplepaymentprocessor) PackConstructor(_paymentProcessorStorageAddress common.Address, _minimumInvoicePrice *big.Int, _notesAddress common.Address, _wethAddress common.Address) []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("", _paymentProcessorStorageAddress, _minimumInvoicePrice, _notesAddress, _wethAddress)
+// Solidity: constructor(address _paymentProcessorStorageAddress, address _notesAddress, address _automationAddress, uint32 _escrowHoldPeriod) returns()
+func (simplepaymentprocessor *Simplepaymentprocessor) PackConstructor(_paymentProcessorStorageAddress common.Address, _notesAddress common.Address, _automationAddress common.Address, _escrowHoldPeriod uint32) []byte {
+	enc, err := simplepaymentprocessor.abi.Pack("", _paymentProcessorStorageAddress, _notesAddress, _automationAddress, _escrowHoldPeriod)
 	if err != nil {
 		panic(err)
 	}
 	return enc
+}
+
+// PackAUTOMATION is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x493917d9.
+//
+// Solidity: function AUTOMATION() view returns(address)
+func (simplepaymentprocessor *Simplepaymentprocessor) PackAUTOMATION() []byte {
+	enc, err := simplepaymentprocessor.abi.Pack("AUTOMATION")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackAUTOMATION is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x493917d9.
+//
+// Solidity: function AUTOMATION() view returns(address)
+func (simplepaymentprocessor *Simplepaymentprocessor) UnpackAUTOMATION(data []byte) (common.Address, error) {
+	out, err := simplepaymentprocessor.abi.Unpack("AUTOMATION", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
+// PackESCROWHOLDPERIOD is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x517cb966.
+//
+// Solidity: function ESCROW_HOLD_PERIOD() view returns(uint32)
+func (simplepaymentprocessor *Simplepaymentprocessor) PackESCROWHOLDPERIOD() []byte {
+	enc, err := simplepaymentprocessor.abi.Pack("ESCROW_HOLD_PERIOD")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackESCROWHOLDPERIOD is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x517cb966.
+//
+// Solidity: function ESCROW_HOLD_PERIOD() view returns(uint32)
+func (simplepaymentprocessor *Simplepaymentprocessor) UnpackESCROWHOLDPERIOD(data []byte) (uint32, error) {
+	out, err := simplepaymentprocessor.abi.Unpack("ESCROW_HOLD_PERIOD", data)
+	if err != nil {
+		return *new(uint32), err
+	}
+	out0 := *abi.ConvertType(out[0], new(uint32)).(*uint32)
+	return out0, err
+}
+
+// PackPPSTORAGE is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (simplepaymentprocessor *Simplepaymentprocessor) PackPPSTORAGE() []byte {
+	enc, err := simplepaymentprocessor.abi.Pack("PP_STORAGE")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackPPSTORAGE is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (simplepaymentprocessor *Simplepaymentprocessor) UnpackPPSTORAGE(data []byte) (common.Address, error) {
+	out, err := simplepaymentprocessor.abi.Unpack("PP_STORAGE", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
 }
 
 // PackAcceptPayment is the Go binding used to pack the parameters required for calling
@@ -132,11 +206,11 @@ func (simplepaymentprocessor *Simplepaymentprocessor) PackCancelInvoice(invoiceI
 }
 
 // PackCreateInvoice is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x580a586c.
+// the contract method with ID 0x1cb76361.
 //
-// Solidity: function createInvoice(uint256 _price, uint32 _holdPeriod, bytes _storageRef, bool _share) returns(uint216 invoiceId)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackCreateInvoice(price *big.Int, holdPeriod uint32, storageRef []byte, share bool) []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("createInvoice", price, holdPeriod, storageRef, share)
+// Solidity: function createInvoice(uint256 _price, bytes _storageRef, bool _share) returns(uint216 invoiceId)
+func (simplepaymentprocessor *Simplepaymentprocessor) PackCreateInvoice(price *big.Int, storageRef []byte, share bool) []byte {
+	enc, err := simplepaymentprocessor.abi.Pack("createInvoice", price, storageRef, share)
 	if err != nil {
 		panic(err)
 	}
@@ -144,61 +218,11 @@ func (simplepaymentprocessor *Simplepaymentprocessor) PackCreateInvoice(price *b
 }
 
 // UnpackCreateInvoice is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x580a586c.
+// from invoking the contract method with ID 0x1cb76361.
 //
-// Solidity: function createInvoice(uint256 _price, uint32 _holdPeriod, bytes _storageRef, bool _share) returns(uint216 invoiceId)
+// Solidity: function createInvoice(uint256 _price, bytes _storageRef, bool _share) returns(uint216 invoiceId)
 func (simplepaymentprocessor *Simplepaymentprocessor) UnpackCreateInvoice(data []byte) (*big.Int, error) {
 	out, err := simplepaymentprocessor.abi.Unpack("createInvoice", data)
-	if err != nil {
-		return new(big.Int), err
-	}
-	out0 := abi.ConvertType(out[0], new(big.Int)).(*big.Int)
-	return out0, err
-}
-
-// PackGetAutomation is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xd3a7ad1e.
-//
-// Solidity: function getAutomation() view returns(address automationAddress)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackGetAutomation() []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("getAutomation")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetAutomation is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xd3a7ad1e.
-//
-// Solidity: function getAutomation() view returns(address automationAddress)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetAutomation(data []byte) (common.Address, error) {
-	out, err := simplepaymentprocessor.abi.Unpack("getAutomation", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
-// PackGetDecisionWindow is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x5d86abad.
-//
-// Solidity: function getDecisionWindow() view returns(uint256 decisionWindowValue)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackGetDecisionWindow() []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("getDecisionWindow")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetDecisionWindow is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x5d86abad.
-//
-// Solidity: function getDecisionWindow() view returns(uint256 decisionWindowValue)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetDecisionWindow(data []byte) (*big.Int, error) {
-	out, err := simplepaymentprocessor.abi.Unpack("getDecisionWindow", data)
 	if err != nil {
 		return new(big.Int), err
 	}
@@ -209,7 +233,7 @@ func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetDecisionWindow(da
 // PackGetInvoiceData is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x8ec7bbf9.
 //
-// Solidity: function getInvoiceData(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint40,uint32,uint8,uint8,uint16,address,address,address,address,uint256,uint256) i)
+// Solidity: function getInvoiceData(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint40,uint8,uint8,uint16,address,address,address,address,uint256,uint256) i)
 func (simplepaymentprocessor *Simplepaymentprocessor) PackGetInvoiceData(invoiceId *big.Int) []byte {
 	enc, err := simplepaymentprocessor.abi.Pack("getInvoiceData", invoiceId)
 	if err != nil {
@@ -221,7 +245,7 @@ func (simplepaymentprocessor *Simplepaymentprocessor) PackGetInvoiceData(invoice
 // UnpackGetInvoiceData is the Go binding that unpacks the parameters returned
 // from invoking the contract method with ID 0x8ec7bbf9.
 //
-// Solidity: function getInvoiceData(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint40,uint32,uint8,uint8,uint16,address,address,address,address,uint256,uint256) i)
+// Solidity: function getInvoiceData(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint40,uint8,uint8,uint16,address,address,address,address,uint256,uint256) i)
 func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetInvoiceData(data []byte) (ISimplePaymentProcessorInvoice, error) {
 	out, err := simplepaymentprocessor.abi.Unpack("getInvoiceData", data)
 	if err != nil {
@@ -234,7 +258,7 @@ func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetInvoiceData(data 
 // PackGetItems is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x410d59cc.
 //
-// Solidity: function getItems() view returns(uint216[] items)
+// Solidity: function getItems() view returns(uint216[] id, uint40[] dueAt)
 func (simplepaymentprocessor *Simplepaymentprocessor) PackGetItems() []byte {
 	enc, err := simplepaymentprocessor.abi.Pack("getItems")
 	if err != nil {
@@ -243,42 +267,27 @@ func (simplepaymentprocessor *Simplepaymentprocessor) PackGetItems() []byte {
 	return enc
 }
 
+// GetItemsOutput serves as a container for the return parameters of contract
+// method GetItems.
+type GetItemsOutput struct {
+	Id    []*big.Int
+	DueAt []*big.Int
+}
+
 // UnpackGetItems is the Go binding that unpacks the parameters returned
 // from invoking the contract method with ID 0x410d59cc.
 //
-// Solidity: function getItems() view returns(uint216[] items)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetItems(data []byte) ([]*big.Int, error) {
+// Solidity: function getItems() view returns(uint216[] id, uint40[] dueAt)
+func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetItems(data []byte) (GetItemsOutput, error) {
 	out, err := simplepaymentprocessor.abi.Unpack("getItems", data)
+	outstruct := new(GetItemsOutput)
 	if err != nil {
-		return *new([]*big.Int), err
+		return *outstruct, err
 	}
-	out0 := *abi.ConvertType(out[0], new([]*big.Int)).(*[]*big.Int)
-	return out0, err
-}
+	outstruct.Id = *abi.ConvertType(out[0], new([]*big.Int)).(*[]*big.Int)
+	outstruct.DueAt = *abi.ConvertType(out[1], new([]*big.Int)).(*[]*big.Int)
+	return *outstruct, err
 
-// PackGetMinimumInvoiceValue is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x1595a882.
-//
-// Solidity: function getMinimumInvoiceValue() view returns(uint256 minimumValue)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackGetMinimumInvoiceValue() []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("getMinimumInvoiceValue")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetMinimumInvoiceValue is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x1595a882.
-//
-// Solidity: function getMinimumInvoiceValue() view returns(uint256 minimumValue)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackGetMinimumInvoiceValue(data []byte) (*big.Int, error) {
-	out, err := simplepaymentprocessor.abi.Unpack("getMinimumInvoiceValue", data)
-	if err != nil {
-		return new(big.Int), err
-	}
-	out0 := abi.ConvertType(out[0], new(big.Int)).(*big.Int)
-	return out0, err
 }
 
 // PackGetNextInvoiceNonce is the Go binding used to pack the parameters required for calling
@@ -356,31 +365,6 @@ func (simplepaymentprocessor *Simplepaymentprocessor) UnpackPay(data []byte) (co
 	return out0, err
 }
 
-// PackPpStorage is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackPpStorage() []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("ppStorage")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackPpStorage is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackPpStorage(data []byte) (common.Address, error) {
-	out, err := simplepaymentprocessor.abi.Unpack("ppStorage", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
 // PackProcessDueTasks is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0xb138aa8a.
 //
@@ -427,67 +411,6 @@ func (simplepaymentprocessor *Simplepaymentprocessor) PackRelease(invoiceId *big
 		panic(err)
 	}
 	return enc
-}
-
-// PackSetAutomation is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x730dcc8e.
-//
-// Solidity: function setAutomation(address _automationAddress) returns()
-func (simplepaymentprocessor *Simplepaymentprocessor) PackSetAutomation(automationAddress common.Address) []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("setAutomation", automationAddress)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetDecisionWindow is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x03dd5199.
-//
-// Solidity: function setDecisionWindow(uint256 _newDecisionWindow) returns()
-func (simplepaymentprocessor *Simplepaymentprocessor) PackSetDecisionWindow(newDecisionWindow *big.Int) []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("setDecisionWindow", newDecisionWindow)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetMinimumInvoiceValue is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xf82afa07.
-//
-// Solidity: function setMinimumInvoiceValue(uint256 _newMinimumInvoiceValue) returns()
-func (simplepaymentprocessor *Simplepaymentprocessor) PackSetMinimumInvoiceValue(newMinimumInvoiceValue *big.Int) []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("setMinimumInvoiceValue", newMinimumInvoiceValue)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackWeth is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x3fc8cef3.
-//
-// Solidity: function weth() view returns(address)
-func (simplepaymentprocessor *Simplepaymentprocessor) PackWeth() []byte {
-	enc, err := simplepaymentprocessor.abi.Pack("weth")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackWeth is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x3fc8cef3.
-//
-// Solidity: function weth() view returns(address)
-func (simplepaymentprocessor *Simplepaymentprocessor) UnpackWeth(data []byte) (common.Address, error) {
-	out, err := simplepaymentprocessor.abi.Unpack("weth", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
 }
 
 // SimplepaymentprocessorAutomationUpdated represents a AutomationUpdated event raised by the Simplepaymentprocessor contract.
@@ -617,9 +540,13 @@ func (simplepaymentprocessor *Simplepaymentprocessor) UnpackInvoiceCanceledEvent
 
 // SimplepaymentprocessorInvoiceCreated represents a InvoiceCreated event raised by the Simplepaymentprocessor contract.
 type SimplepaymentprocessorInvoiceCreated struct {
-	InvoiceId *big.Int
-	Invoice   ISimplePaymentProcessorInvoice
-	Raw       *types.Log // Blockchain specific contextual infos
+	InvoiceId    *big.Int
+	Seller       common.Address
+	InvoiceNonce *big.Int
+	Price        *big.Int
+	ExpiresAt    *big.Int
+	FeeRate      uint16
+	Raw          *types.Log // Blockchain specific contextual infos
 }
 
 const SimplepaymentprocessorInvoiceCreatedEventName = "InvoiceCreated"
@@ -632,7 +559,7 @@ func (SimplepaymentprocessorInvoiceCreated) ContractEventName() string {
 // UnpackInvoiceCreatedEvent is the Go binding that unpacks the event data emitted
 // by contract.
 //
-// Solidity: event InvoiceCreated(uint216 indexed invoiceId, (uint216,uint40,uint40,uint40,uint40,uint40,uint32,uint8,uint8,uint16,address,address,address,address,uint256,uint256) invoice)
+// Solidity: event InvoiceCreated(uint216 indexed invoiceId, address indexed seller, uint216 invoiceNonce, uint256 price, uint40 expiresAt, uint16 feeRate)
 func (simplepaymentprocessor *Simplepaymentprocessor) UnpackInvoiceCreatedEvent(log *types.Log) (*SimplepaymentprocessorInvoiceCreated, error) {
 	event := "InvoiceCreated"
 	if log.Topics[0] != simplepaymentprocessor.abi.Events[event].ID {
@@ -990,6 +917,9 @@ func (simplepaymentprocessor *Simplepaymentprocessor) UnpackError(raw []byte) (a
 	if bytes.Equal(raw[:4], simplepaymentprocessor.abi.Errors["InvalidHeapPosition"].ID.Bytes()[:4]) {
 		return simplepaymentprocessor.UnpackInvalidHeapPositionError(raw[4:])
 	}
+	if bytes.Equal(raw[:4], simplepaymentprocessor.abi.Errors["InvalidHoldPeriod"].ID.Bytes()[:4]) {
+		return simplepaymentprocessor.UnpackInvalidHoldPeriodError(raw[4:])
+	}
 	if bytes.Equal(raw[:4], simplepaymentprocessor.abi.Errors["InvalidInvoiceState"].ID.Bytes()[:4]) {
 		return simplepaymentprocessor.UnpackInvalidInvoiceStateError(raw[4:])
 	}
@@ -1250,6 +1180,29 @@ func SimplepaymentprocessorInvalidHeapPositionErrorID() common.Hash {
 func (simplepaymentprocessor *Simplepaymentprocessor) UnpackInvalidHeapPositionError(raw []byte) (*SimplepaymentprocessorInvalidHeapPosition, error) {
 	out := new(SimplepaymentprocessorInvalidHeapPosition)
 	if err := simplepaymentprocessor.abi.UnpackIntoInterface(out, "InvalidHeapPosition", raw); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SimplepaymentprocessorInvalidHoldPeriod represents a InvalidHoldPeriod error raised by the Simplepaymentprocessor contract.
+type SimplepaymentprocessorInvalidHoldPeriod struct {
+}
+
+// ErrorID returns the hash of canonical representation of the error's signature.
+//
+// Solidity: error InvalidHoldPeriod()
+func SimplepaymentprocessorInvalidHoldPeriodErrorID() common.Hash {
+	return common.HexToHash("0x42271ce4bc7b54f4dabf633e1b6c51e30716cecf87ead1538913fd5eba757a11")
+}
+
+// UnpackInvalidHoldPeriodError is the Go binding used to decode the provided
+// error data into the corresponding Go error struct.
+//
+// Solidity: error InvalidHoldPeriod()
+func (simplepaymentprocessor *Simplepaymentprocessor) UnpackInvalidHoldPeriodError(raw []byte) (*SimplepaymentprocessorInvalidHoldPeriod, error) {
+	out := new(SimplepaymentprocessorInvalidHoldPeriod)
+	if err := simplepaymentprocessor.abi.UnpackIntoInterface(out, "InvalidHoldPeriod", raw); err != nil {
 		return nil, err
 	}
 	return out, nil

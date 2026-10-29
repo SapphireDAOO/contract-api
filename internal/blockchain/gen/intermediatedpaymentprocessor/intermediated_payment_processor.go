@@ -33,8 +33,8 @@ type IIntermediatedPaymentProcessorInvoice struct {
 	ExpiresAt         *big.Int
 	State             uint8
 	WithdrawalRetries uint8
-	EscrowHoldPeriod  uint32
 	FeeRate           uint16
+	HoldPeriod        uint32
 	MetaInvoiceId     *big.Int
 	Buyer             common.Address
 	Seller            common.Address
@@ -48,11 +48,11 @@ type IIntermediatedPaymentProcessorInvoice struct {
 
 // IIntermediatedPaymentProcessorInvoiceCreationParam is an auto generated low-level Go binding around an user-defined struct.
 type IIntermediatedPaymentProcessorInvoiceCreationParam struct {
-	InvoiceId        string
-	Seller           common.Address
-	Price            *big.Int
-	EscrowHoldPeriod uint32
-	PaymentTokens    []common.Address
+	InvoiceId     string
+	Seller        common.Address
+	Price         *big.Int
+	HoldPeriod    uint32
+	PaymentTokens []common.Address
 }
 
 // IIntermediatedPaymentProcessorMetaInvoice is an auto generated low-level Go binding around an user-defined struct.
@@ -63,7 +63,7 @@ type IIntermediatedPaymentProcessorMetaInvoice struct {
 
 // IntermediatedpaymentprocessorMetaData contains all meta data concerning the Intermediatedpaymentprocessor contract.
 var IntermediatedpaymentprocessorMetaData = bind.MetaData{
-	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_oracle\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"_getDecimals\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"tokenDecimals\",\"type\":\"uint8\",\"internalType\":\"uint8\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"cancelInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"computeSalt\",\"inputs\":[{\"name\":\"_seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"salt\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"stateMutability\":\"pure\"},{\"type\":\"function\",\"name\":\"createDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createMetaInvoice\",\"inputs\":[{\"name\":\"_param\",\"type\":\"tuple[]\",\"internalType\":\"structIIntermediatedPaymentProcessor.InvoiceCreationParam[]\",\"components\":[{\"name\":\"invoiceId\",\"type\":\"string\",\"internalType\":\"string\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}]}],\"outputs\":[{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createSingleInvoice\",\"inputs\":[{\"name\":\"_param\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.InvoiceCreationParam\",\"components\":[{\"name\":\"invoiceId\",\"type\":\"string\",\"internalType\":\"string\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}]}],\"outputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"getInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"i\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"amountPaid\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getMetaInvoice\",\"inputs\":[{\"name\":\"_metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"m\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.MetaInvoice\",\"components\":[{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"subInvoiceIds\",\"type\":\"uint216[]\",\"internalType\":\"uint216[]\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getMinimumPrice\",\"inputs\":[],\"outputs\":[{\"name\":\"currentMinimumPrice\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextInvoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextMetaInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextMetaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getPredictedAddress\",\"inputs\":[{\"name\":\"_salt\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"},{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"predictedAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getTokenValueFromUsd\",\"inputs\":[{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_usdAmount\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[{\"name\":\"tokenValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"handleDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_resolution\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"_sellerShare\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"isPaymentTokenAllowed\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"allowed\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"oracle\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIOracleManager\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"payInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"payMetaInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_feeReceivers\",\"type\":\"address[]\",\"internalType\":\"address[]\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"payMetaInvoiceWithValue\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_feeReceivers\",\"type\":\"address[]\",\"internalType\":\"address[]\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"ppStorage\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"refund\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_refundShare\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"release\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"resolveDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setInvoiceReleaseTime\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_holdPeriod\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setMinimumPrice\",\"inputs\":[{\"name\":\"_newMinimumPrice\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setOracle\",\"inputs\":[{\"name\":\"_oracle\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"totalMetaInvoiceCreated\",\"inputs\":[],\"outputs\":[{\"name\":\"totalMetaInvoices\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"totalUniqueInvoiceCreated\",\"inputs\":[],\"outputs\":[{\"name\":\"totalInvoices\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"event\",\"name\":\"DisputeCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeDismissed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeResolved\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeSettled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"buyerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"EscrowCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"escrow\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCanceled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"invoice\",\"type\":\"tuple\",\"indexed\":false,\"internalType\":\"structIIntermediatedPaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"escrowHoldPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"amountPaid\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoicePaid\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"escrowAddress\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"LockedPaymentRecovered\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"MetaInvoiceCreated\",\"inputs\":[{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"totalPrice\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"OracleUpdated\",\"inputs\":[{\"name\":\"previousOracle\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"newOracle\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentReleased\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"receiver\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"currency\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentTokensRegistered\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"indexed\":false,\"internalType\":\"address[]\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"Refunded\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransferFailed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"UpdateReleaseTime\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"newHoldPeriod\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"BuyerCannotBeSeller\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ContractPaused\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Create2EmptyBytecode\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EmptyMetaInvoice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EscrowWithdrawFailed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"FailedDeployment\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"FeeReceiverCountMismatch\",\"inputs\":[{\"name\":\"provided\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"HoldPeriodCanNotBeZero\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InsufficientBalance\",\"inputs\":[{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"needed\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InsufficientBalance\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidDisputeResolution\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeAuthorization\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeReceiver\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidInvoiceState\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidMetaInvoicePaymentAmount\",\"inputs\":[{\"name\":\"sent\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvalidNativePayment\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidOracle\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidPrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidSeller\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidSellersPayoutShare\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceDoesNotExist\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceExpired\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"MetaInvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NoPaymentTokens\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"PaymentTokenNotAllowed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}]},{\"type\":\"error\",\"name\":\"PriceCannotBeZero\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"PriceIsTooLow\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Reentrancy\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SequencerDown\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePriceFeed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnsupportedToken\",\"inputs\":[]}]",
+	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_oracle\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"receive\",\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"ORACLE\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIOracleManager\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"PP_STORAGE\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"_getDecimals\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"tokenDecimals\",\"type\":\"uint8\",\"internalType\":\"uint8\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"cancelInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"computeSalt\",\"inputs\":[{\"name\":\"_seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"salt\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"stateMutability\":\"pure\"},{\"type\":\"function\",\"name\":\"createDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createMetaInvoice\",\"inputs\":[{\"name\":\"_param\",\"type\":\"tuple[]\",\"internalType\":\"structIIntermediatedPaymentProcessor.InvoiceCreationParam[]\",\"components\":[{\"name\":\"invoiceId\",\"type\":\"string\",\"internalType\":\"string\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"holdPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}]}],\"outputs\":[{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"createSingleInvoice\",\"inputs\":[{\"name\":\"_param\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.InvoiceCreationParam\",\"components\":[{\"name\":\"invoiceId\",\"type\":\"string\",\"internalType\":\"string\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"holdPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}]}],\"outputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"expireDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"getInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"i\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.Invoice\",\"components\":[{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"paidAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"createdAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"internalType\":\"uint40\"},{\"name\":\"state\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"withdrawalRetries\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"internalType\":\"uint16\"},{\"name\":\"holdPeriod\",\"type\":\"uint32\",\"internalType\":\"uint32\"},{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"buyer\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"seller\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"escrow\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"amountPaid\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getMetaInvoice\",\"inputs\":[{\"name\":\"_metaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"m\",\"type\":\"tuple\",\"internalType\":\"structIIntermediatedPaymentProcessor.MetaInvoice\",\"components\":[{\"name\":\"price\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"subInvoiceIds\",\"type\":\"uint216[]\",\"internalType\":\"uint216[]\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextInvoiceNonce\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getNextMetaInvoiceNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"nextMetaInvoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getPredictedAddress\",\"inputs\":[{\"name\":\"_salt\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"},{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[{\"name\":\"predictedAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getTokenValueFromUsd\",\"inputs\":[{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_usdAmount\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[{\"name\":\"tokenValue\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"handleDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_resolution\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"_sellerShare\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"isPaymentTokenAllowed\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"allowed\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"payInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_feeReceiver\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"payMetaInvoice\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_feeReceivers\",\"type\":\"address[]\",\"internalType\":\"address[]\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"payMetaInvoiceWithValue\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_feeReceivers\",\"type\":\"address[]\",\"internalType\":\"address[]\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"payable\"},{\"type\":\"function\",\"name\":\"refund\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_refundShare\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"release\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"resolveDispute\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setInvoiceReleaseTime\",\"inputs\":[{\"name\":\"_invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"_holdPeriod\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"totalMetaInvoiceCreated\",\"inputs\":[],\"outputs\":[{\"name\":\"totalMetaInvoices\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"totalUniqueInvoiceCreated\",\"inputs\":[],\"outputs\":[{\"name\":\"totalInvoices\",\"type\":\"uint216\",\"internalType\":\"uint216\"}],\"stateMutability\":\"view\"},{\"type\":\"event\",\"name\":\"DisputeCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeDismissed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeExpired\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeResolved\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"DisputeSettled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"buyerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"EscrowCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"escrow\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCanceled\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoiceCreated\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"seller\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"orderId\",\"type\":\"string\",\"indexed\":false,\"internalType\":\"string\"},{\"name\":\"invoiceNonce\",\"type\":\"uint216\",\"indexed\":false,\"internalType\":\"uint216\"},{\"name\":\"price\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"expiresAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"},{\"name\":\"holdPeriod\",\"type\":\"uint32\",\"indexed\":false,\"internalType\":\"uint32\"},{\"name\":\"feeRate\",\"type\":\"uint16\",\"indexed\":false,\"internalType\":\"uint16\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"InvoicePaid\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"payer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"escrowAddress\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"releaseAt\",\"type\":\"uint40\",\"indexed\":false,\"internalType\":\"uint40\"},{\"name\":\"feeReceiver\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"LockedPaymentRecovered\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"MetaInvoiceCreated\",\"inputs\":[{\"name\":\"metaInvoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"totalPrice\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"OracleUpdated\",\"inputs\":[{\"name\":\"previousOracle\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"newOracle\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentReleased\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"receiver\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"currency\",\"type\":\"address\",\"indexed\":false,\"internalType\":\"address\"},{\"name\":\"sellerAmount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"fee\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"PaymentTokensRegistered\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"paymentTokens\",\"type\":\"address[]\",\"indexed\":false,\"internalType\":\"address[]\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"Refunded\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":true,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransferFailed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"recipient\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"amount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"UpdateReleaseTime\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"indexed\":true,\"internalType\":\"uint216\"},{\"name\":\"newHoldPeriod\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"BuyerCannotBeSeller\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ContractPaused\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Create2EmptyBytecode\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EmptyMetaInvoice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"EscrowWithdrawFailed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"FailedDeployment\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"FeeReceiverCountMismatch\",\"inputs\":[{\"name\":\"provided\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"HoldPeriodCanNotBeZero\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InsufficientBalance\",\"inputs\":[{\"name\":\"balance\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"needed\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InsufficientBalance\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidDisputeResolution\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeAuthorization\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidFeeReceiver\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidInvoiceState\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidMetaInvoicePaymentAmount\",\"inputs\":[{\"name\":\"sent\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"expected\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]},{\"type\":\"error\",\"name\":\"InvalidNativePayment\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidOracle\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidPrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidSeller\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidSellersPayoutShare\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceDoesNotExist\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvoiceExpired\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"MetaInvoiceAlreadyExists\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NoPaymentTokens\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"PaymentTokenNotAllowed\",\"inputs\":[{\"name\":\"invoiceId\",\"type\":\"uint216\",\"internalType\":\"uint216\"},{\"name\":\"paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}]},{\"type\":\"error\",\"name\":\"PriceCannotBeZero\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"PriceIsTooLow\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"Reentrancy\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SequencerDown\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePriceFeed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnexpectedNativeTransfer\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnsupportedToken\",\"inputs\":[]}]",
 	ID:  "Intermediatedpaymentprocessor",
 }
 
@@ -97,6 +97,56 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackConstruc
 		panic(err)
 	}
 	return enc
+}
+
+// PackORACLE is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x38013f02.
+//
+// Solidity: function ORACLE() view returns(address)
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackORACLE() []byte {
+	enc, err := intermediatedpaymentprocessor.abi.Pack("ORACLE")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackORACLE is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x38013f02.
+//
+// Solidity: function ORACLE() view returns(address)
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackORACLE(data []byte) (common.Address, error) {
+	out, err := intermediatedpaymentprocessor.abi.Unpack("ORACLE", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
+// PackPPSTORAGE is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackPPSTORAGE() []byte {
+	enc, err := intermediatedpaymentprocessor.abi.Pack("PP_STORAGE")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackPPSTORAGE is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackPPSTORAGE(data []byte) (common.Address, error) {
+	out, err := intermediatedpaymentprocessor.abi.Unpack("PP_STORAGE", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
 }
 
 // PackGetDecimals is the Go binding used to pack the parameters required for calling
@@ -223,10 +273,22 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackCreate
 	return out0, err
 }
 
+// PackExpireDispute is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0xb20e1c74.
+//
+// Solidity: function expireDispute(uint216 _invoiceId) returns()
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackExpireDispute(invoiceId *big.Int) []byte {
+	enc, err := intermediatedpaymentprocessor.abi.Pack("expireDispute", invoiceId)
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
 // PackGetInvoice is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x4cfa3edf.
 //
-// Solidity: function getInvoice(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint8,uint8,uint32,uint16,uint216,address,address,address,address,address,uint256,uint256,uint256) i)
+// Solidity: function getInvoice(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint8,uint8,uint16,uint32,uint216,address,address,address,address,address,uint256,uint256,uint256) i)
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackGetInvoice(invoiceId *big.Int) []byte {
 	enc, err := intermediatedpaymentprocessor.abi.Pack("getInvoice", invoiceId)
 	if err != nil {
@@ -238,7 +300,7 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackGetInvoi
 // UnpackGetInvoice is the Go binding that unpacks the parameters returned
 // from invoking the contract method with ID 0x4cfa3edf.
 //
-// Solidity: function getInvoice(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint8,uint8,uint32,uint16,uint216,address,address,address,address,address,uint256,uint256,uint256) i)
+// Solidity: function getInvoice(uint216 _invoiceId) view returns((uint216,uint40,uint40,uint40,uint40,uint8,uint8,uint16,uint32,uint216,address,address,address,address,address,uint256,uint256,uint256) i)
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackGetInvoice(data []byte) (IIntermediatedPaymentProcessorInvoice, error) {
 	out, err := intermediatedpaymentprocessor.abi.Unpack("getInvoice", data)
 	if err != nil {
@@ -270,31 +332,6 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackGetMet
 		return *new(IIntermediatedPaymentProcessorMetaInvoice), err
 	}
 	out0 := *abi.ConvertType(out[0], new(IIntermediatedPaymentProcessorMetaInvoice)).(*IIntermediatedPaymentProcessorMetaInvoice)
-	return out0, err
-}
-
-// PackGetMinimumPrice is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xac4316cb.
-//
-// Solidity: function getMinimumPrice() view returns(uint256 currentMinimumPrice)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackGetMinimumPrice() []byte {
-	enc, err := intermediatedpaymentprocessor.abi.Pack("getMinimumPrice")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetMinimumPrice is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xac4316cb.
-//
-// Solidity: function getMinimumPrice() view returns(uint256 currentMinimumPrice)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackGetMinimumPrice(data []byte) (*big.Int, error) {
-	out, err := intermediatedpaymentprocessor.abi.Unpack("getMinimumPrice", data)
-	if err != nil {
-		return new(big.Int), err
-	}
-	out0 := abi.ConvertType(out[0], new(big.Int)).(*big.Int)
 	return out0, err
 }
 
@@ -435,31 +472,6 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackIsPaym
 	return out0, err
 }
 
-// PackOracle is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x7dc0d1d0.
-//
-// Solidity: function oracle() view returns(address)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackOracle() []byte {
-	enc, err := intermediatedpaymentprocessor.abi.Pack("oracle")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackOracle is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x7dc0d1d0.
-//
-// Solidity: function oracle() view returns(address)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackOracle(data []byte) (common.Address, error) {
-	out, err := intermediatedpaymentprocessor.abi.Unpack("oracle", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
 // PackPayInvoice is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x40b3d7ab.
 //
@@ -494,31 +506,6 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackPayMetaI
 		panic(err)
 	}
 	return enc
-}
-
-// PackPpStorage is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackPpStorage() []byte {
-	enc, err := intermediatedpaymentprocessor.abi.Pack("ppStorage")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackPpStorage is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackPpStorage(data []byte) (common.Address, error) {
-	out, err := intermediatedpaymentprocessor.abi.Unpack("ppStorage", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
 }
 
 // PackRefund is the Go binding used to pack the parameters required for calling
@@ -563,30 +550,6 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackResolveD
 // Solidity: function setInvoiceReleaseTime(uint216 _invoiceId, uint256 _holdPeriod) returns()
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackSetInvoiceReleaseTime(invoiceId *big.Int, holdPeriod *big.Int) []byte {
 	enc, err := intermediatedpaymentprocessor.abi.Pack("setInvoiceReleaseTime", invoiceId, holdPeriod)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetMinimumPrice is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x25cea976.
-//
-// Solidity: function setMinimumPrice(uint256 _newMinimumPrice) returns()
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackSetMinimumPrice(newMinimumPrice *big.Int) []byte {
-	enc, err := intermediatedpaymentprocessor.abi.Pack("setMinimumPrice", newMinimumPrice)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetOracle is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x7adbf973.
-//
-// Solidity: function setOracle(address _oracle) returns()
-func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) PackSetOracle(oracle common.Address) []byte {
-	enc, err := intermediatedpaymentprocessor.abi.Pack("setOracle", oracle)
 	if err != nil {
 		panic(err)
 	}
@@ -707,6 +670,47 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackDisput
 		return nil, errors.New("event signature mismatch")
 	}
 	out := new(IntermediatedpaymentprocessorDisputeDismissed)
+	if len(log.Data) > 0 {
+		if err := intermediatedpaymentprocessor.abi.UnpackIntoInterface(out, event, log.Data); err != nil {
+			return nil, err
+		}
+	}
+	var indexed abi.Arguments
+	for _, arg := range intermediatedpaymentprocessor.abi.Events[event].Inputs {
+		if arg.Indexed {
+			indexed = append(indexed, arg)
+		}
+	}
+	if err := abi.ParseTopics(out, indexed, log.Topics[1:]); err != nil {
+		return nil, err
+	}
+	out.Raw = log
+	return out, nil
+}
+
+// IntermediatedpaymentprocessorDisputeExpired represents a DisputeExpired event raised by the Intermediatedpaymentprocessor contract.
+type IntermediatedpaymentprocessorDisputeExpired struct {
+	InvoiceId *big.Int
+	Raw       *types.Log // Blockchain specific contextual infos
+}
+
+const IntermediatedpaymentprocessorDisputeExpiredEventName = "DisputeExpired"
+
+// ContractEventName returns the user-defined event name.
+func (IntermediatedpaymentprocessorDisputeExpired) ContractEventName() string {
+	return IntermediatedpaymentprocessorDisputeExpiredEventName
+}
+
+// UnpackDisputeExpiredEvent is the Go binding that unpacks the event data emitted
+// by contract.
+//
+// Solidity: event DisputeExpired(uint216 indexed invoiceId)
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackDisputeExpiredEvent(log *types.Log) (*IntermediatedpaymentprocessorDisputeExpired, error) {
+	event := "DisputeExpired"
+	if log.Topics[0] != intermediatedpaymentprocessor.abi.Events[event].ID {
+		return nil, errors.New("event signature mismatch")
+	}
+	out := new(IntermediatedpaymentprocessorDisputeExpired)
 	if len(log.Data) > 0 {
 		if err := intermediatedpaymentprocessor.abi.UnpackIntoInterface(out, event, log.Data); err != nil {
 			return nil, err
@@ -895,9 +899,16 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackInvoic
 
 // IntermediatedpaymentprocessorInvoiceCreated represents a InvoiceCreated event raised by the Intermediatedpaymentprocessor contract.
 type IntermediatedpaymentprocessorInvoiceCreated struct {
-	InvoiceId *big.Int
-	Invoice   IIntermediatedPaymentProcessorInvoice
-	Raw       *types.Log // Blockchain specific contextual infos
+	InvoiceId     *big.Int
+	Seller        common.Address
+	MetaInvoiceId *big.Int
+	OrderId       string
+	InvoiceNonce  *big.Int
+	Price         *big.Int
+	ExpiresAt     *big.Int
+	HoldPeriod    uint32
+	FeeRate       uint16
+	Raw           *types.Log // Blockchain specific contextual infos
 }
 
 const IntermediatedpaymentprocessorInvoiceCreatedEventName = "InvoiceCreated"
@@ -910,7 +921,7 @@ func (IntermediatedpaymentprocessorInvoiceCreated) ContractEventName() string {
 // UnpackInvoiceCreatedEvent is the Go binding that unpacks the event data emitted
 // by contract.
 //
-// Solidity: event InvoiceCreated(uint216 indexed invoiceId, (uint216,uint40,uint40,uint40,uint40,uint8,uint8,uint32,uint16,uint216,address,address,address,address,address,uint256,uint256,uint256) invoice)
+// Solidity: event InvoiceCreated(uint216 indexed invoiceId, address indexed seller, uint216 indexed metaInvoiceId, string orderId, uint216 invoiceNonce, uint256 price, uint40 expiresAt, uint32 holdPeriod, uint16 feeRate)
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackInvoiceCreatedEvent(log *types.Log) (*IntermediatedpaymentprocessorInvoiceCreated, error) {
 	event := "InvoiceCreated"
 	if log.Topics[0] != intermediatedpaymentprocessor.abi.Events[event].ID {
@@ -938,6 +949,7 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackInvoic
 // IntermediatedpaymentprocessorInvoicePaid represents a InvoicePaid event raised by the Intermediatedpaymentprocessor contract.
 type IntermediatedpaymentprocessorInvoicePaid struct {
 	InvoiceId     *big.Int
+	Payer         common.Address
 	PaymentToken  common.Address
 	EscrowAddress common.Address
 	Amount        *big.Int
@@ -956,7 +968,7 @@ func (IntermediatedpaymentprocessorInvoicePaid) ContractEventName() string {
 // UnpackInvoicePaidEvent is the Go binding that unpacks the event data emitted
 // by contract.
 //
-// Solidity: event InvoicePaid(uint216 indexed invoiceId, address paymentToken, address escrowAddress, uint256 amount, uint40 releaseAt, address feeReceiver)
+// Solidity: event InvoicePaid(uint216 indexed invoiceId, address indexed payer, address paymentToken, address escrowAddress, uint256 amount, uint40 releaseAt, address feeReceiver)
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackInvoicePaidEvent(log *types.Log) (*IntermediatedpaymentprocessorInvoicePaid, error) {
 	event := "InvoicePaid"
 	if log.Topics[0] != intermediatedpaymentprocessor.abi.Events[event].ID {
@@ -1420,6 +1432,9 @@ func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackError(
 	}
 	if bytes.Equal(raw[:4], intermediatedpaymentprocessor.abi.Errors["StalePriceFeed"].ID.Bytes()[:4]) {
 		return intermediatedpaymentprocessor.UnpackStalePriceFeedError(raw[4:])
+	}
+	if bytes.Equal(raw[:4], intermediatedpaymentprocessor.abi.Errors["UnexpectedNativeTransfer"].ID.Bytes()[:4]) {
+		return intermediatedpaymentprocessor.UnpackUnexpectedNativeTransferError(raw[4:])
 	}
 	if bytes.Equal(raw[:4], intermediatedpaymentprocessor.abi.Errors["UnsupportedToken"].ID.Bytes()[:4]) {
 		return intermediatedpaymentprocessor.UnpackUnsupportedTokenError(raw[4:])
@@ -2164,6 +2179,29 @@ func IntermediatedpaymentprocessorStalePriceFeedErrorID() common.Hash {
 func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackStalePriceFeedError(raw []byte) (*IntermediatedpaymentprocessorStalePriceFeed, error) {
 	out := new(IntermediatedpaymentprocessorStalePriceFeed)
 	if err := intermediatedpaymentprocessor.abi.UnpackIntoInterface(out, "StalePriceFeed", raw); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// IntermediatedpaymentprocessorUnexpectedNativeTransfer represents a UnexpectedNativeTransfer error raised by the Intermediatedpaymentprocessor contract.
+type IntermediatedpaymentprocessorUnexpectedNativeTransfer struct {
+}
+
+// ErrorID returns the hash of canonical representation of the error's signature.
+//
+// Solidity: error UnexpectedNativeTransfer()
+func IntermediatedpaymentprocessorUnexpectedNativeTransferErrorID() common.Hash {
+	return common.HexToHash("0xecb8b30d3aabfab45e153cab7e267d8f707ed670125178fc459f4849e0504fa3")
+}
+
+// UnpackUnexpectedNativeTransferError is the Go binding used to decode the provided
+// error data into the corresponding Go error struct.
+//
+// Solidity: error UnexpectedNativeTransfer()
+func (intermediatedpaymentprocessor *Intermediatedpaymentprocessor) UnpackUnexpectedNativeTransferError(raw []byte) (*IntermediatedpaymentprocessorUnexpectedNativeTransfer, error) {
+	out := new(IntermediatedpaymentprocessorUnexpectedNativeTransfer)
+	if err := intermediatedpaymentprocessor.abi.UnpackIntoInterface(out, "UnexpectedNativeTransfer", raw); err != nil {
 		return nil, err
 	}
 	return out, nil

@@ -26,7 +26,7 @@ var (
 
 // PaymentautomationMetaData contains all meta data concerning the Paymentautomation contract.
 var PaymentautomationMetaData = bind.MetaData{
-	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_processorAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"checker\",\"inputs\":[],\"outputs\":[{\"name\":\"canExec\",\"type\":\"bool\",\"internalType\":\"bool\"},{\"name\":\"execPayload\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getForwarder\",\"inputs\":[],\"outputs\":[{\"name\":\"forwarderAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getWorkflowOwner\",\"inputs\":[],\"outputs\":[{\"name\":\"workflowOwnerAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"hasDueTasks\",\"inputs\":[],\"outputs\":[{\"name\":\"dueTasksExist\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"onReport\",\"inputs\":[{\"name\":\"_metadata\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"ppStorage\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"processDueTasks\",\"inputs\":[],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"processor\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractISimplePaymentProcessor\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"setForwarderAddress\",\"inputs\":[{\"name\":\"_forwarderAddress\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setWorkflowOwner\",\"inputs\":[{\"name\":\"_workflowOwner\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"supportsInterface\",\"inputs\":[{\"name\":\"_interfaceId\",\"type\":\"bytes4\",\"internalType\":\"bytes4\"}],\"outputs\":[{\"name\":\"supported\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"pure\"},{\"type\":\"event\",\"name\":\"DueTasksProcessed\",\"inputs\":[{\"name\":\"caller\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"source\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"ForwarderUpdated\",\"inputs\":[{\"name\":\"forwarder\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"WorkflowOwnerUpdated\",\"inputs\":[{\"name\":\"workflowOwner\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"InvalidAddress\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnauthorizedWorkflowOwner\",\"inputs\":[{\"name\":\"_workflowOwner\",\"type\":\"address\",\"internalType\":\"address\"}]}]",
+	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_forwarderAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_workflowOwner\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"FORWARDER\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"PP_STORAGE\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractIPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"PROCESSOR\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractISimplePaymentProcessor\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"WORKFLOW_OWNER\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"checker\",\"inputs\":[],\"outputs\":[{\"name\":\"canExec\",\"type\":\"bool\",\"internalType\":\"bool\"},{\"name\":\"execPayload\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"hasDueTasks\",\"inputs\":[],\"outputs\":[{\"name\":\"dueTasksExist\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"onReport\",\"inputs\":[{\"name\":\"_metadata\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"processDueTasks\",\"inputs\":[],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"supportsInterface\",\"inputs\":[{\"name\":\"_interfaceId\",\"type\":\"bytes4\",\"internalType\":\"bytes4\"}],\"outputs\":[{\"name\":\"supported\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"pure\"},{\"type\":\"event\",\"name\":\"DueTasksProcessed\",\"inputs\":[{\"name\":\"caller\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"source\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"ForwarderUpdated\",\"inputs\":[{\"name\":\"forwarder\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"WorkflowOwnerUpdated\",\"inputs\":[{\"name\":\"workflowOwner\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"InvalidAddress\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnauthorizedWorkflowOwner\",\"inputs\":[{\"name\":\"_workflowOwner\",\"type\":\"address\",\"internalType\":\"address\"}]}]",
 	ID:  "Paymentautomation",
 }
 
@@ -53,13 +53,113 @@ func (c *Paymentautomation) Instance(backend bind.ContractBackend, addr common.A
 // PackConstructor is the Go binding used to pack the parameters required for
 // contract deployment.
 //
-// Solidity: constructor(address _processorAddress, address _paymentProcessorStorageAddress) returns()
-func (paymentautomation *Paymentautomation) PackConstructor(_processorAddress common.Address, _paymentProcessorStorageAddress common.Address) []byte {
-	enc, err := paymentautomation.abi.Pack("", _processorAddress, _paymentProcessorStorageAddress)
+// Solidity: constructor(address _paymentProcessorStorageAddress, address _forwarderAddress, address _workflowOwner) returns()
+func (paymentautomation *Paymentautomation) PackConstructor(_paymentProcessorStorageAddress common.Address, _forwarderAddress common.Address, _workflowOwner common.Address) []byte {
+	enc, err := paymentautomation.abi.Pack("", _paymentProcessorStorageAddress, _forwarderAddress, _workflowOwner)
 	if err != nil {
 		panic(err)
 	}
 	return enc
+}
+
+// PackFORWARDER is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0xca2ad973.
+//
+// Solidity: function FORWARDER() view returns(address)
+func (paymentautomation *Paymentautomation) PackFORWARDER() []byte {
+	enc, err := paymentautomation.abi.Pack("FORWARDER")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackFORWARDER is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0xca2ad973.
+//
+// Solidity: function FORWARDER() view returns(address)
+func (paymentautomation *Paymentautomation) UnpackFORWARDER(data []byte) (common.Address, error) {
+	out, err := paymentautomation.abi.Unpack("FORWARDER", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
+// PackPPSTORAGE is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (paymentautomation *Paymentautomation) PackPPSTORAGE() []byte {
+	enc, err := paymentautomation.abi.Pack("PP_STORAGE")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackPPSTORAGE is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (paymentautomation *Paymentautomation) UnpackPPSTORAGE(data []byte) (common.Address, error) {
+	out, err := paymentautomation.abi.Unpack("PP_STORAGE", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
+// PackPROCESSOR is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x65f82a59.
+//
+// Solidity: function PROCESSOR() view returns(address)
+func (paymentautomation *Paymentautomation) PackPROCESSOR() []byte {
+	enc, err := paymentautomation.abi.Pack("PROCESSOR")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackPROCESSOR is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x65f82a59.
+//
+// Solidity: function PROCESSOR() view returns(address)
+func (paymentautomation *Paymentautomation) UnpackPROCESSOR(data []byte) (common.Address, error) {
+	out, err := paymentautomation.abi.Unpack("PROCESSOR", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
+// PackWORKFLOWOWNER is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0xe98fa2dc.
+//
+// Solidity: function WORKFLOW_OWNER() view returns(address)
+func (paymentautomation *Paymentautomation) PackWORKFLOWOWNER() []byte {
+	enc, err := paymentautomation.abi.Pack("WORKFLOW_OWNER")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackWORKFLOWOWNER is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0xe98fa2dc.
+//
+// Solidity: function WORKFLOW_OWNER() view returns(address)
+func (paymentautomation *Paymentautomation) UnpackWORKFLOWOWNER(data []byte) (common.Address, error) {
+	out, err := paymentautomation.abi.Unpack("WORKFLOW_OWNER", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
 }
 
 // PackChecker is the Go binding used to pack the parameters required for calling
@@ -95,56 +195,6 @@ func (paymentautomation *Paymentautomation) UnpackChecker(data []byte) (CheckerO
 	outstruct.ExecPayload = *abi.ConvertType(out[1], new([]byte)).(*[]byte)
 	return *outstruct, err
 
-}
-
-// PackGetForwarder is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xa0042526.
-//
-// Solidity: function getForwarder() view returns(address forwarderAddress)
-func (paymentautomation *Paymentautomation) PackGetForwarder() []byte {
-	enc, err := paymentautomation.abi.Pack("getForwarder")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetForwarder is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xa0042526.
-//
-// Solidity: function getForwarder() view returns(address forwarderAddress)
-func (paymentautomation *Paymentautomation) UnpackGetForwarder(data []byte) (common.Address, error) {
-	out, err := paymentautomation.abi.Unpack("getForwarder", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
-// PackGetWorkflowOwner is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x55139581.
-//
-// Solidity: function getWorkflowOwner() view returns(address workflowOwnerAddress)
-func (paymentautomation *Paymentautomation) PackGetWorkflowOwner() []byte {
-	enc, err := paymentautomation.abi.Pack("getWorkflowOwner")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackGetWorkflowOwner is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x55139581.
-//
-// Solidity: function getWorkflowOwner() view returns(address workflowOwnerAddress)
-func (paymentautomation *Paymentautomation) UnpackGetWorkflowOwner(data []byte) (common.Address, error) {
-	out, err := paymentautomation.abi.Unpack("getWorkflowOwner", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
 }
 
 // PackHasDueTasks is the Go binding used to pack the parameters required for calling
@@ -184,86 +234,12 @@ func (paymentautomation *Paymentautomation) PackOnReport(metadata []byte, arg1 [
 	return enc
 }
 
-// PackPpStorage is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (paymentautomation *Paymentautomation) PackPpStorage() []byte {
-	enc, err := paymentautomation.abi.Pack("ppStorage")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackPpStorage is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (paymentautomation *Paymentautomation) UnpackPpStorage(data []byte) (common.Address, error) {
-	out, err := paymentautomation.abi.Unpack("ppStorage", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
 // PackProcessDueTasks is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0xb138aa8a.
 //
 // Solidity: function processDueTasks() returns()
 func (paymentautomation *Paymentautomation) PackProcessDueTasks() []byte {
 	enc, err := paymentautomation.abi.Pack("processDueTasks")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackProcessor is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xce1b1d43.
-//
-// Solidity: function processor() view returns(address)
-func (paymentautomation *Paymentautomation) PackProcessor() []byte {
-	enc, err := paymentautomation.abi.Pack("processor")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackProcessor is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xce1b1d43.
-//
-// Solidity: function processor() view returns(address)
-func (paymentautomation *Paymentautomation) UnpackProcessor(data []byte) (common.Address, error) {
-	out, err := paymentautomation.abi.Unpack("processor", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
-// PackSetForwarderAddress is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xd777cc6d.
-//
-// Solidity: function setForwarderAddress(address _forwarderAddress) returns()
-func (paymentautomation *Paymentautomation) PackSetForwarderAddress(forwarderAddress common.Address) []byte {
-	enc, err := paymentautomation.abi.Pack("setForwarderAddress", forwarderAddress)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetWorkflowOwner is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xe5ad1c8a.
-//
-// Solidity: function setWorkflowOwner(address _workflowOwner) returns()
-func (paymentautomation *Paymentautomation) PackSetWorkflowOwner(workflowOwner common.Address) []byte {
-	enc, err := paymentautomation.abi.Pack("setWorkflowOwner", workflowOwner)
 	if err != nil {
 		panic(err)
 	}

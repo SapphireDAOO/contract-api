@@ -71,24 +71,24 @@ networks:
         address: "0xc3a9d881A859EC02433eb0b6FaDC79F5678627b9"
         decimals: 8
     contracts:
-      paymentProcessor: "0x5ea98074A1779E1242feefB6df54C6c0a4b16423"
-      paymentProcessorStorage: "0xa5a8d53D9138D17F6C94c56846D50a850aFd14c9"
-      simplePaymentProcessor: "0x0741D5d919900c216Db4184e2cA0aaE6f88f21C3"
-      multisig: "0x2AEFE8BDd278fCF4b010111d7aDD8ab50d859419"
-      paymentAutomation: "0x3e2A316C3bc86B9cE91e702985cF7Ea611Db65d2"
-      notes: "0xE818dA06Ceed4Ac6c6d4871a5Fc0226B8032834e"
-      oracleManager: "0x1c8ab79AD43A601F18722E3B9f076fA96AD7Cd11"
-      sweeper: "0x23F53C2422AF06eb1B98f4B78f11F583a2435F5D"
+      paymentProcessor: "0x72AD25c3AED936120842B4b2dBcD28744bb412Ed"
+      paymentProcessorStorage: "0x58422C5A8959502a2304b2AfF97dAebF30262CA6"
+      simplePaymentProcessor: "0xbCd3f9AB4e0b09044053102A353C0B710106e08a"
+      multisig: "0xf2EDEf709357e6587DC9600B58A34DA3d54369d1"
+      paymentAutomation: "0x3efF7bA093fd8A0196c2DA9950a195aa11c215d2"
+      notes: "0x934fa7109ff129Cb70997B6be330401fa5946671"
+      oracleManager: "0xE201Ff9D0A3d525F98161407e079f680d89cF2BC"
+      sweeper: "0xCa65Bbd11988Efe078fe98D127cab5145D5050BB"
       wrappedNative: "0x4200000000000000000000000000000000000006"
     services:
       feeReceiver: "${FEE_RECEIVER_ADDRESS}"
     auth:
       domains:
         [
+          "localhost:3000",
           "app.sapphiredaotesting.com",
           "sapphire-dao-website.pages.dev",
           "sapphire-dao-website-six.vercel.app",
-          "localhost:3000",
         ]
 
   # Not deployed yet.

@@ -108,11 +108,11 @@ func ConvertParam(request CreateInvoiceRequest, tokens TokenResolver) ([]interme
 		price := new(big.Int).Mul(big.NewInt(int64(v.Price)), multiplier)
 
 		result = intermediatedpaymentprocessor.IIntermediatedPaymentProcessorInvoiceCreationParam{
-			InvoiceId:        v.OrderId,
-			Seller:           common.HexToAddress(strings.TrimSpace(v.Seller)),
-			Price:            price,
-			EscrowHoldPeriod: v.EscrowHoldPeriod,
-			PaymentTokens:    paymentTokens,
+			InvoiceId:     v.OrderId,
+			Seller:        common.HexToAddress(strings.TrimSpace(v.Seller)),
+			Price:         price,
+			HoldPeriod:    v.EscrowHoldPeriod,
+			PaymentTokens: paymentTokens,
 		}
 		results = append(results, result)
 

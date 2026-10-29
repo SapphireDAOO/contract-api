@@ -33,7 +33,7 @@ type IOracleManagerPriceFeedConfig struct {
 
 // OraclemanagerMetaData contains all meta data concerning the Oraclemanager contract.
 var OraclemanagerMetaData = bind.MetaData{
-	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_sequencerUptimeFeed\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"DEFAULT_DECIMAL\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint8\",\"internalType\":\"uint8\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"SEQUENCER_GRACE_PERIOD\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getSequencerUptimeFeed\",\"inputs\":[],\"outputs\":[{\"name\":\"feed\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getUsdPerToken\",\"inputs\":[{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getUsdPerTokenBatch\",\"inputs\":[{\"name\":\"_paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}],\"outputs\":[{\"name\":\"prices\",\"type\":\"uint256[]\",\"internalType\":\"uint256[]\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"isSupportedToken\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"supported\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"ppStorage\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"setPriceFeed\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_config\",\"type\":\"tuple\",\"internalType\":\"structIOracleManager.PriceFeedConfig\",\"components\":[{\"name\":\"aggregator\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"heartbeat\",\"type\":\"uint96\",\"internalType\":\"uint96\"},{\"name\":\"allowed\",\"type\":\"bool\",\"internalType\":\"bool\"}]}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"setSequencerUptimeFeed\",\"inputs\":[{\"name\":\"_sequencerUptimeFeed\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"event\",\"name\":\"PriceFeedSet\",\"inputs\":[{\"name\":\"token\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"aggregator\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"heartbeat\",\"type\":\"uint96\",\"indexed\":false,\"internalType\":\"uint96\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"InvalidPrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SequencerDown\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePriceFeed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnsupportedToken\",\"inputs\":[]}]",
+	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_paymentProcessorStorageAddress\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_sequencerUptimeFeed\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"DEFAULT_DECIMAL\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint8\",\"internalType\":\"uint8\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"FEED_DECIMAL\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint8\",\"internalType\":\"uint8\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"PP_STORAGE\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"contractPaymentProcessorStorage\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"SEQUENCER_GRACE_PERIOD\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"SEQUENCER_UPTIME_FEED\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"address\",\"internalType\":\"address\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getUsdPerToken\",\"inputs\":[{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getUsdPerTokenBatch\",\"inputs\":[{\"name\":\"_paymentTokens\",\"type\":\"address[]\",\"internalType\":\"address[]\"}],\"outputs\":[{\"name\":\"prices\",\"type\":\"uint256[]\",\"internalType\":\"uint256[]\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getValueInCurrency\",\"inputs\":[{\"name\":\"_paymentToken\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_amount\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"_toAggregator\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"value\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"isSupportedToken\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"supported\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"setPriceFeed\",\"inputs\":[{\"name\":\"_token\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_config\",\"type\":\"tuple\",\"internalType\":\"structIOracleManager.PriceFeedConfig\",\"components\":[{\"name\":\"aggregator\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"heartbeat\",\"type\":\"uint96\",\"internalType\":\"uint96\"},{\"name\":\"allowed\",\"type\":\"bool\",\"internalType\":\"bool\"}]}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"event\",\"name\":\"PriceFeedSet\",\"inputs\":[{\"name\":\"token\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"aggregator\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"heartbeat\",\"type\":\"uint96\",\"indexed\":false,\"internalType\":\"uint96\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"InvalidAggregator\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidPrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotAuthorized\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SequencerDown\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePrice\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"StalePriceFeed\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"UnsupportedToken\",\"inputs\":[]}]",
 	ID:  "Oraclemanager",
 }
 
@@ -94,6 +94,56 @@ func (oraclemanager *Oraclemanager) UnpackDEFAULTDECIMAL(data []byte) (uint8, er
 	return out0, err
 }
 
+// PackFEEDDECIMAL is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x45c15f4e.
+//
+// Solidity: function FEED_DECIMAL() view returns(uint8)
+func (oraclemanager *Oraclemanager) PackFEEDDECIMAL() []byte {
+	enc, err := oraclemanager.abi.Pack("FEED_DECIMAL")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackFEEDDECIMAL is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x45c15f4e.
+//
+// Solidity: function FEED_DECIMAL() view returns(uint8)
+func (oraclemanager *Oraclemanager) UnpackFEEDDECIMAL(data []byte) (uint8, error) {
+	out, err := oraclemanager.abi.Unpack("FEED_DECIMAL", data)
+	if err != nil {
+		return *new(uint8), err
+	}
+	out0 := *abi.ConvertType(out[0], new(uint8)).(*uint8)
+	return out0, err
+}
+
+// PackPPSTORAGE is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (oraclemanager *Oraclemanager) PackPPSTORAGE() []byte {
+	enc, err := oraclemanager.abi.Pack("PP_STORAGE")
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackPPSTORAGE is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0x44e3c935.
+//
+// Solidity: function PP_STORAGE() view returns(address)
+func (oraclemanager *Oraclemanager) UnpackPPSTORAGE(data []byte) (common.Address, error) {
+	out, err := oraclemanager.abi.Unpack("PP_STORAGE", data)
+	if err != nil {
+		return *new(common.Address), err
+	}
+	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
+	return out0, err
+}
+
 // PackSEQUENCERGRACEPERIOD is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0xd307b6db.
 //
@@ -119,24 +169,24 @@ func (oraclemanager *Oraclemanager) UnpackSEQUENCERGRACEPERIOD(data []byte) (*bi
 	return out0, err
 }
 
-// PackGetSequencerUptimeFeed is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xa056076c.
+// PackSEQUENCERUPTIMEFEED is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0xc5980182.
 //
-// Solidity: function getSequencerUptimeFeed() view returns(address feed)
-func (oraclemanager *Oraclemanager) PackGetSequencerUptimeFeed() []byte {
-	enc, err := oraclemanager.abi.Pack("getSequencerUptimeFeed")
+// Solidity: function SEQUENCER_UPTIME_FEED() view returns(address)
+func (oraclemanager *Oraclemanager) PackSEQUENCERUPTIMEFEED() []byte {
+	enc, err := oraclemanager.abi.Pack("SEQUENCER_UPTIME_FEED")
 	if err != nil {
 		panic(err)
 	}
 	return enc
 }
 
-// UnpackGetSequencerUptimeFeed is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xa056076c.
+// UnpackSEQUENCERUPTIMEFEED is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0xc5980182.
 //
-// Solidity: function getSequencerUptimeFeed() view returns(address feed)
-func (oraclemanager *Oraclemanager) UnpackGetSequencerUptimeFeed(data []byte) (common.Address, error) {
-	out, err := oraclemanager.abi.Unpack("getSequencerUptimeFeed", data)
+// Solidity: function SEQUENCER_UPTIME_FEED() view returns(address)
+func (oraclemanager *Oraclemanager) UnpackSEQUENCERUPTIMEFEED(data []byte) (common.Address, error) {
+	out, err := oraclemanager.abi.Unpack("SEQUENCER_UPTIME_FEED", data)
 	if err != nil {
 		return *new(common.Address), err
 	}
@@ -194,6 +244,31 @@ func (oraclemanager *Oraclemanager) UnpackGetUsdPerTokenBatch(data []byte) ([]*b
 	return out0, err
 }
 
+// PackGetValueInCurrency is the Go binding used to pack the parameters required for calling
+// the contract method with ID 0xcec78968.
+//
+// Solidity: function getValueInCurrency(address _paymentToken, uint256 _amount, address _toAggregator) view returns(uint256 value)
+func (oraclemanager *Oraclemanager) PackGetValueInCurrency(paymentToken common.Address, amount *big.Int, toAggregator common.Address) []byte {
+	enc, err := oraclemanager.abi.Pack("getValueInCurrency", paymentToken, amount, toAggregator)
+	if err != nil {
+		panic(err)
+	}
+	return enc
+}
+
+// UnpackGetValueInCurrency is the Go binding that unpacks the parameters returned
+// from invoking the contract method with ID 0xcec78968.
+//
+// Solidity: function getValueInCurrency(address _paymentToken, uint256 _amount, address _toAggregator) view returns(uint256 value)
+func (oraclemanager *Oraclemanager) UnpackGetValueInCurrency(data []byte) (*big.Int, error) {
+	out, err := oraclemanager.abi.Unpack("getValueInCurrency", data)
+	if err != nil {
+		return new(big.Int), err
+	}
+	out0 := abi.ConvertType(out[0], new(big.Int)).(*big.Int)
+	return out0, err
+}
+
 // PackIsSupportedToken is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x240028e8.
 //
@@ -219,49 +294,12 @@ func (oraclemanager *Oraclemanager) UnpackIsSupportedToken(data []byte) (bool, e
 	return out0, err
 }
 
-// PackPpStorage is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (oraclemanager *Oraclemanager) PackPpStorage() []byte {
-	enc, err := oraclemanager.abi.Pack("ppStorage")
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// UnpackPpStorage is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x49f97927.
-//
-// Solidity: function ppStorage() view returns(address)
-func (oraclemanager *Oraclemanager) UnpackPpStorage(data []byte) (common.Address, error) {
-	out, err := oraclemanager.abi.Unpack("ppStorage", data)
-	if err != nil {
-		return *new(common.Address), err
-	}
-	out0 := *abi.ConvertType(out[0], new(common.Address)).(*common.Address)
-	return out0, err
-}
-
 // PackSetPriceFeed is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x40c83920.
 //
 // Solidity: function setPriceFeed(address _token, (address,uint96,bool) _config) returns()
 func (oraclemanager *Oraclemanager) PackSetPriceFeed(token common.Address, config IOracleManagerPriceFeedConfig) []byte {
 	enc, err := oraclemanager.abi.Pack("setPriceFeed", token, config)
-	if err != nil {
-		panic(err)
-	}
-	return enc
-}
-
-// PackSetSequencerUptimeFeed is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xb8f44963.
-//
-// Solidity: function setSequencerUptimeFeed(address _sequencerUptimeFeed) returns()
-func (oraclemanager *Oraclemanager) PackSetSequencerUptimeFeed(sequencerUptimeFeed common.Address) []byte {
-	enc, err := oraclemanager.abi.Pack("setSequencerUptimeFeed", sequencerUptimeFeed)
 	if err != nil {
 		panic(err)
 	}
@@ -314,6 +352,9 @@ func (oraclemanager *Oraclemanager) UnpackPriceFeedSetEvent(log *types.Log) (*Or
 // UnpackError attempts to decode the provided error data using user-defined
 // error definitions.
 func (oraclemanager *Oraclemanager) UnpackError(raw []byte) (any, error) {
+	if bytes.Equal(raw[:4], oraclemanager.abi.Errors["InvalidAggregator"].ID.Bytes()[:4]) {
+		return oraclemanager.UnpackInvalidAggregatorError(raw[4:])
+	}
 	if bytes.Equal(raw[:4], oraclemanager.abi.Errors["InvalidPrice"].ID.Bytes()[:4]) {
 		return oraclemanager.UnpackInvalidPriceError(raw[4:])
 	}
@@ -333,6 +374,29 @@ func (oraclemanager *Oraclemanager) UnpackError(raw []byte) (any, error) {
 		return oraclemanager.UnpackUnsupportedTokenError(raw[4:])
 	}
 	return nil, errors.New("Unknown error")
+}
+
+// OraclemanagerInvalidAggregator represents a InvalidAggregator error raised by the Oraclemanager contract.
+type OraclemanagerInvalidAggregator struct {
+}
+
+// ErrorID returns the hash of canonical representation of the error's signature.
+//
+// Solidity: error InvalidAggregator()
+func OraclemanagerInvalidAggregatorErrorID() common.Hash {
+	return common.HexToHash("0x29a68ed0cb82479c046a6056a6a3be3627471e31e99052962a01d5808e17cb00")
+}
+
+// UnpackInvalidAggregatorError is the Go binding used to decode the provided
+// error data into the corresponding Go error struct.
+//
+// Solidity: error InvalidAggregator()
+func (oraclemanager *Oraclemanager) UnpackInvalidAggregatorError(raw []byte) (*OraclemanagerInvalidAggregator, error) {
+	out := new(OraclemanagerInvalidAggregator)
+	if err := oraclemanager.abi.UnpackIntoInterface(out, "InvalidAggregator", raw); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // OraclemanagerInvalidPrice represents a InvalidPrice error raised by the Oraclemanager contract.

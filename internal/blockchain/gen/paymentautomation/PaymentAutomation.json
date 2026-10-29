@@ -3,12 +3,17 @@
     "type": "constructor",
     "inputs": [
       {
-        "name": "_processorAddress",
+        "name": "_paymentProcessorStorageAddress",
         "type": "address",
         "internalType": "address"
       },
       {
-        "name": "_paymentProcessorStorageAddress",
+        "name": "_forwarderAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "_workflowOwner",
         "type": "address",
         "internalType": "address"
       }
@@ -17,37 +22,51 @@
   },
   {
     "type": "function",
+    "name": "FORWARDER",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "PP_STORAGE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IPaymentProcessorStorage"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "PROCESSOR",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract ISimplePaymentProcessor"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "WORKFLOW_OWNER",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "checker",
     "inputs": [],
     "outputs": [
       { "name": "canExec", "type": "bool", "internalType": "bool" },
       { "name": "execPayload", "type": "bytes", "internalType": "bytes" }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getForwarder",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "forwarderAddress",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getWorkflowOwner",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "workflowOwnerAddress",
-        "type": "address",
-        "internalType": "address"
-      }
     ],
     "stateMutability": "view"
   },
@@ -72,60 +91,8 @@
   },
   {
     "type": "function",
-    "name": "ppStorage",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "address",
-        "internalType": "contract IPaymentProcessorStorage"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "processDueTasks",
     "inputs": [],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "processor",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "address",
-        "internalType": "contract ISimplePaymentProcessor"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "setForwarderAddress",
-    "inputs": [
-      {
-        "name": "_forwarderAddress",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setWorkflowOwner",
-    "inputs": [
-      {
-        "name": "_workflowOwner",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
     "outputs": [],
     "stateMutability": "nonpayable"
   },

@@ -47,6 +47,7 @@ var Descriptions = map[string]string{
 	"0xc325ae33": "The specified task does not exist.",
 	"0xecb8b30d": "This invoice does not accept a native token payment.",
 	"0x5033f274": "The value sent is too low.",
+	"0x42271ce4": "The escrow hold period is invalid.",
 
 	// Declared by both payment processors
 	"0xab35696f": "The contract is paused.",
@@ -61,10 +62,13 @@ var Descriptions = map[string]string{
 	"0x032b3d00":     "The sequencer is down; prices are unavailable.",
 	"0x19abf40e":     "The oracle price is stale.",
 	"0x1087e109":     "The oracle price feed is stale.",
+	"0x29a68ed0":     "The currency aggregator address is invalid.",
 
 	// Notes
 	"0x68b37036": "The note content cannot be empty.",
 	"0xdc0b7363": "The specified note does not exist.",
+	"0xa2d0fee8": "The public key must be 64 bytes.",
+	"0x3b3cf970": "A public key is already registered for this account.",
 
 	// PaymentAutomation
 	"0xe6c4247b": "The address provided is invalid.",

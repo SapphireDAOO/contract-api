@@ -790,7 +790,7 @@ The rows marked *Sidecar* (and `SWEEPER_CONTRACT`, through `contracts.sweeper`) 
 
 - Which endpoints need `X-API-KEY`, a session token, or nothing is described under [Endpoints](#endpoints).
 - Invoice states differ by processor, and `0` always means the id was never created:
-  - **Intermediated**: `CREATED` (1), `PAID` (2), `REFUNDED` (3), `CANCELED` (4), `DISPUTED` (5), `DISPUTE_RESOLVED` (6), `DISPUTE_DISMISSED` (7), `DISPUTE_SETTLED` (8), `RELEASED` (9).
+  - **Intermediated**: `CREATED` (1), `PAID` (2), `REFUNDED` (3), `CANCELED` (4), `DISPUTED` (5), `DISPUTE_RESOLVED` (6), `DISPUTE_DISMISSED` (7), `DISPUTE_SETTLED` (8), `DISPUTE_EXPIRED` (9), `RELEASED` (10), `LOCKED` (11).
   - **Simple**: `CREATED` (1), `PAID` (2), `ACCEPTED` (3), `REJECTED` (4), `CANCELED` (5), `REFUNDED` (6), `RELEASED` (7), `BURNED` (8).
 - The contracts use Chainlink price feeds (`AggregatorV3Interface`) for USD-to-token conversions, supporting the native token and ERC20 tokens.
 - The intermediated platform operator, retrieved via `PaymentProcessorStorage.GetIntermediatedPlatformsOperator`, controls privileged operations (`createSingleInvoice`, `createMetaInvoice`, `createDispute`).
