@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/vultr/vultr" {
   version     = "2.33.2"
-  constraints = "2.33.2"
+  constraints = "~> 2.33"
   hashes = [
     "h1:WKPEiK7TgQ7Gm11UpQ+KIliguFedJ/1gufaZFe2Zius=",
     "zh:1f868da83718a7f7c874635b7356ede1bb007672934ba46e1428588b779884db",

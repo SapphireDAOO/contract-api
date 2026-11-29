@@ -1,5 +1,6 @@
 resource "vultr_instance" "app" {
   hostname    = var.instance_name
+  label       = var.instance_name
   region      = var.region
   plan        = var.instance_plan
   enable_ipv6 = false
@@ -23,14 +24,17 @@ locals {
 }
 
 resource "vultr_ssh_key" "ssh_key" {
-  name    = "ssh-key"
-  ssh_key = file("~/.ssh/test-instance.pub")
+  name    = "${var.instance_name}-ssh-key"
+  ssh_key = file(var.ssh_public_key_path)
 }
 
-
+resource "vultr_startup_script" "start_script" {
+  name   = "Install docker"
+  script = filebase64("${path.module}/script/install-docker.sh")
+}
 
 resource "vultr_firewall_group" "firewall_group" {
-  description = "Test server firewal group"
+  description = "${var.instance_name} firewall group"
 }
 
 

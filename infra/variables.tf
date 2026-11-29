@@ -22,6 +22,12 @@ variable "os_id" {
   default     = 2284
 }
 
+variable "ssh_public_key_path" {
+  description = "Path to the public SSH key installed on the instance"
+  type        = string
+  default     = "~/.ssh/test-instance.pub"
+}
+
 
 variable "vultr_api_key" {
   description = "Vultr API key"
