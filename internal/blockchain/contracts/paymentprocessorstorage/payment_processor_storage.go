@@ -3,6 +3,9 @@ package paymentprocessorstorage
 import (
 	"context"
 	"math/big"
+	"sync"
+	"sync/atomic"
+	"time"
 
 	"github.com/SapphireDAOO/contract-api/internal/blockchain"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/paymentprocessorstorage"
@@ -18,6 +21,9 @@ type PaymentProcessorStorage struct {
 	instance    *bind.BoundContract
 	contract    *gen.Paymentprocessorstorage
 	client      *blockchain.Client
+
+	operatorMu sync.Mutex
+	operator   atomic.Pointer[common.Address]
 }
 
 func NewPaymentProcessorStorage(client *blockchain.Client, address common.Address,
@@ -36,21 +42,34 @@ func NewPaymentProcessorStorage(client *blockchain.Client, address common.Addres
 }
 
 func (c *PaymentProcessorStorage) GetIntermediatedPlatformsOperator() (*common.Address, error) {
-	senderData := c.contract.PackGetIntermediatedPlatformsOperator()
-	intermediatedOperatorAddress, err := bind.Call(c.instance, &bind.CallOpts{Pending: true},
-		senderData, c.contract.UnpackGetIntermediatedPlatformsOperator)
+	if cached := c.operator.Load(); cached != nil {
+		operator := *cached
+		return &operator, nil
+	}
 
+	c.operatorMu.Lock()
+	defer c.operatorMu.Unlock()
+
+	if cached := c.operator.Load(); cached != nil {
+		operator := *cached
+		return &operator, nil
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	senderData := c.contract.PackGetIntermediatedPlatformsOperator()
+	operator, err := bind.Call(c.instance, &bind.CallOpts{Pending: true, Context: ctx},
+		senderData, c.contract.UnpackGetIntermediatedPlatformsOperator)
 	if err != nil {
 		return nil, err
 	}
 
-	return &intermediatedOperatorAddress, nil
+	cached := operator
+	c.operator.Store(&cached)
+	return &operator, nil
 }
 
-// PauseState reports whether payment processing is halted and when the
-// current emergency pause lapses, in one call so the two cannot come from
-// different blocks. The contract does not clear the expiry once that moment
-// passes, so it is only meaningful compared against the current time.
 func (c *PaymentProcessorStorage) PauseState(ctx context.Context) (bool, *big.Int, error) {
 	if c == nil || c.instance == nil {
 		return false, nil, ErrNotInitialized
