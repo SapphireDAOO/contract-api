@@ -2,15 +2,15 @@ package invoice
 
 import (
 	"fmt"
+	"maps"
 	"math/big"
+	"slices"
 	"strings"
 
 	"github.com/SapphireDAOO/contract-api/internal/blockchain/gen/intermediatedpaymentprocessor"
 	"github.com/ethereum/go-ethereum/common"
 )
 
-// TokenResolver maps a payment token symbol to the address deployed on the
-// selected network. config.Tokens implements it.
 type TokenResolver interface {
 	Address(symbol string) (common.Address, bool)
 	Symbols() []string
@@ -29,9 +29,6 @@ type CreateInvoiceRequest struct {
 	PaymentTokens []string             `json:"paymentTokens"`
 }
 
-// ParseAddress reads a value as a non-zero account address. The zero address
-// is rejected: it is never a real account, and the contracts read it as the
-// native token.
 func ParseAddress(value string) (common.Address, bool) {
 	trimmed := strings.TrimSpace(value)
 
@@ -47,9 +44,6 @@ func ParseAddress(value string) (common.Address, bool) {
 	return address, true
 }
 
-// toPaymentTokens resolves symbols to the addresses the contract is called
-// with. An unresolved symbol is an error rather than a zero address, which the
-// contracts would read as the native token.
 func toPaymentTokens(symbols []string, tokens TokenResolver) ([]common.Address, error) {
 	addresses := make([]common.Address, 0, len(symbols))
 	for _, symbol := range symbols {
@@ -88,6 +82,10 @@ func ValidateCreateInvoiceParams(request CreateInvoiceRequest, tokens TokenResol
 		if p.Price <= 0 {
 			return fmt.Errorf("invoice %d: %w", i, ErrPriceNotPositive)
 		}
+		if _, ok := CurrencyPrecision[p.Currency]; !ok {
+			return fmt.Errorf("invoice %d: %w %q (known: %s)", i, ErrUnknownCurrency,
+				p.Currency, strings.Join(slices.Sorted(maps.Keys(CurrencyPrecision)), ", "))
+		}
 	}
 	return nil
 }
@@ -119,22 +117,4 @@ func ConvertParam(request CreateInvoiceRequest, tokens TokenResolver) ([]interme
 	}
 
 	return results, nil
-}
-
-func ValidateInvoices(invoices []intermediatedpaymentprocessor.IIntermediatedPaymentProcessorInvoiceCreationParam) error {
-	for i, inv := range invoices {
-		if strings.TrimSpace(inv.InvoiceId) == "" {
-			return fmt.Errorf("invoice %d %w", i, ErrMissingOrderID)
-		}
-		if (inv.Seller == common.Address{}) {
-			return fmt.Errorf("invoice %d %w", i, ErrMissingSeller)
-		}
-		if inv.Price == nil {
-			return fmt.Errorf("invoice %d %w", i, ErrMissingPrice)
-		}
-		if len(inv.PaymentTokens) == 0 {
-			return fmt.Errorf("invoice %d %w", i, ErrMissingPaymentTokens)
-		}
-	}
-	return nil
 }

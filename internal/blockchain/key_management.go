@@ -4,9 +4,6 @@ import (
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 )
 
-// Auth returns transaction options signed with the configured key. Which key
-// that is comes from the selected network's signerKey, so a local run signs as
-// the local chain's account without touching the deployed networks' key.
 func (c *Client) Auth() (*bind.TransactOpts, error) {
 	if c == nil || c.signer == nil {
 		return nil, ErrSignerNotConfigured

@@ -34,21 +34,10 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	if err := invoice.ValidateInvoices(invoices); err != nil {
-		httpx.WriteHTTPErrorWithStatus(w, http.StatusBadRequest, err, err.Error())
-		return
-	}
-
 	w.Header().Set("Content-Type", "application/json")
 
-	intermediatedOperatorAddress, err := h.PaymentProcessorStorage.GetIntermediatedPlatformsOperator()
-	if err != nil {
-		httpx.WriteHTTPErrorWithStatus(w, http.StatusInternalServerError, nil, "error fetching marketplace address: "+err.Error())
-		return
-	}
-
 	if len(invoices) == 1 {
-		res, err := h.PaymentProcessor.CreateInvoice(invoices, *intermediatedOperatorAddress)
+		res, err := h.PaymentProcessor.CreateInvoice(invoices[0])
 		if err != nil {
 			httpx.WriteMappedRevertError(w, err, "error creating invoice")
 			return
@@ -56,8 +45,15 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 		id := invoices[0].InvoiceId
 		res.Url = h.BaseUrl + invoice.EncodeIDString(res.Invoices[id].InvoiceId)
 		if err := json.NewEncoder(w).Encode(res); err != nil {
-			slog.Error("writing the response failed", "error", err)
+			slog.Error("writing the response failed",
+				"invoiceId", res.Invoices[id].InvoiceId, "error", err)
 		}
+		return
+	}
+
+	intermediatedOperatorAddress, err := h.PaymentProcessorStorage.GetIntermediatedPlatformsOperator()
+	if err != nil {
+		httpx.WriteHTTPErrorWithStatus(w, http.StatusInternalServerError, nil, "error fetching marketplace address: "+err.Error())
 		return
 	}
 
@@ -69,7 +65,8 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 
 	res.Url = h.BaseUrl + invoice.EncodeMetaIDString(*res.MetaInvoiceId)
 	if err := json.NewEncoder(w).Encode(res); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed",
+			"metaInvoiceId", *res.MetaInvoiceId, "error", err)
 	}
 }
 
@@ -91,7 +88,7 @@ func (h *ContractHandler) Cancel(w http.ResponseWriter, r *http.Request) {
 		"status":         "success",
 		"transactionUrl": h.txURL(txHash.Hex()),
 	}); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed", "invoiceId", id.String(), "error", err)
 	}
 }
 
@@ -139,7 +136,6 @@ func (h *ContractHandler) Refund(w http.ResponseWriter, r *http.Request) {
 
 	data, err := h.PaymentProcessor.GetInvoiceData(id)
 	if err != nil {
-		// The refund transaction already succeeded; only the callback is skipped.
 		slog.Error("refund callback skipped",
 			"invoiceId", invoiceID, "reason", "fetching invoice data failed", "error", err)
 	} else {
@@ -152,7 +148,7 @@ func (h *ContractHandler) Refund(w http.ResponseWriter, r *http.Request) {
 		"status":         "success",
 		"transactionUrl": transactionURL,
 	}); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed", "invoiceId", invoiceID, "error", err)
 	}
 }
 
@@ -182,7 +178,7 @@ func (h *ContractHandler) CreateDispute(w http.ResponseWriter, r *http.Request) 
 		"status":         "success",
 		"transactionUrl": h.txURL(txHash.Hex()),
 	}); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed", "invoiceId", id.String(), "error", err)
 	}
 }
 
@@ -210,7 +206,7 @@ func (h *ContractHandler) Release(w http.ResponseWriter, r *http.Request) {
 		"status":         "success",
 		"transactionUrl": transactionURL,
 	}); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed", "invoiceId", invoiceID, "error", err)
 	}
 }
 
@@ -251,12 +247,10 @@ func (h *ContractHandler) HandleDispute(w http.ResponseWriter, r *http.Request) 
 		"status":         "success",
 		"transactionUrl": h.txURL(txHash.Hex()),
 	}); err != nil {
-		slog.Error("writing the response failed", "error", err)
+		slog.Error("writing the response failed", "invoiceId", id.String(), "error", err)
 	}
 }
 
-// txURL links a transaction on the configured explorer. Chains without one
-// (a local node) fall back to the bare hash.
 func (h *ContractHandler) txURL(txHash string) string {
 	return config.Link(h.ExplorerURL, "/tx/", txHash)
 }

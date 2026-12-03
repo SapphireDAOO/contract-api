@@ -18,9 +18,9 @@ type Client struct {
 	WS      *ethclient.Client
 	ChainId *big.Int
 
-	// signer is parsed once here rather than on every transaction. It is never
-	// logged or returned.
 	signer *ecdsa.PrivateKey
+
+	nonces nonces
 }
 
 func NewClient(rpc config.RPC, signerKey string) (*Client, error) {
@@ -55,8 +55,6 @@ func NewClient(rpc config.RPC, signerKey string) (*Client, error) {
 	}, nil
 }
 
-// parseSignerKey decodes the configured key. Its error messages never include
-// the key material.
 func parseSignerKey(key string) (*ecdsa.PrivateKey, error) {
 	raw := strings.TrimPrefix(strings.TrimSpace(key), "0x")
 	if raw == "" {

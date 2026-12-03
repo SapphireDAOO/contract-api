@@ -2,6 +2,7 @@ package tx
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"math/big"
 
@@ -11,11 +12,6 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"
 )
-
-type TransactionResult struct {
-	Receipt *types.Receipt
-	Error   error
-}
 
 type Response struct {
 	Receipt *types.Receipt
@@ -42,44 +38,31 @@ func SimulateAndBroadcast(ctx context.Context, instance *bind.BoundContract,
 		return nil, err
 	}
 
-	tx, err := bind.Transact(instance, auth, data)
+	tx, receipt, err := client.TransactAndWait(ctx, instance, auth, data)
 
-	if err != nil {
-		return nil, err
-	}
-
-	slog.Info("transaction broadcast",
-		"txHash", tx.Hash().Hex(), "contract", contractAddress.Hex(), "from", auth.From.Hex())
-
-	resultChan := make(chan TransactionResult, 1)
-
-	go func() {
-		receipt, err := bind.WaitMined(ctx, client.HTTP, tx.Hash())
-		resultChan <- TransactionResult{Receipt: receipt, Error: err}
-	}()
-
-	select {
-	case <-ctx.Done():
-		// The transaction is already broadcast; only the wait is abandoned.
-		// The caller still gets a success, so without this line an unconfirmed
-		// transaction would leave no trace at all.
+	switch {
+	case errors.Is(err, blockchain.ErrTxPending):
 		slog.Warn("stopped waiting for the transaction, it is still in flight",
-			"txHash", tx.Hash().Hex(), "reason", ctx.Err())
+			"txHash", tx.Hash().Hex(), "reason", err)
 
 		result := new(big.Int).SetBytes(result).String()
 		return &Response{Result: &result}, nil
 
-	case res := <-resultChan:
-		if res.Error != nil {
+	case err != nil:
+		if tx != nil {
 			slog.Error("waiting for the transaction receipt failed",
-				"txHash", tx.Hash().Hex(), "error", res.Error)
-			return nil, res.Error
+				"txHash", tx.Hash().Hex(), "error", err)
 		}
-		if res.Receipt != nil && res.Receipt.Status != types.ReceiptStatusSuccessful {
-			slog.Error("transaction reverted",
-				"txHash", tx.Hash().Hex(), "block", res.Receipt.BlockNumber)
-		}
-		return &Response{Receipt: res.Receipt}, nil
+		return nil, err
 	}
 
+	slog.Info("transaction mined",
+		"txHash", tx.Hash().Hex(), "contract", contractAddress.Hex(), "from", auth.From.Hex(),
+		"block", receipt.BlockNumber)
+
+	if receipt.Status != types.ReceiptStatusSuccessful {
+		slog.Error("transaction reverted",
+			"txHash", tx.Hash().Hex(), "block", receipt.BlockNumber)
+	}
+	return &Response{Receipt: receipt}, nil
 }

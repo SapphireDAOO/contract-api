@@ -8,11 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain/gen/intermediatedpaymentprocessor"
 	"github.com/ethereum/go-ethereum/common"
 )
-
-type intermediatedInvoice = intermediatedpaymentprocessor.IIntermediatedPaymentProcessorInvoiceCreationParam
 
 type stubTokens map[string]string
 
@@ -105,6 +102,16 @@ func TestValidateCreateInvoiceParams(t *testing.T) {
 			name:    "negative price",
 			mutate:  func(p *CreateInvoiceParam) { p.Price = -1 },
 			wantErr: "price must be greater than zero",
+		},
+		{
+			name:    "unknown currency",
+			mutate:  func(p *CreateInvoiceParam) { p.Currency = "EUR" },
+			wantErr: `unknown currency "EUR" (known: USD)`,
+		},
+		{
+			name:    "empty currency",
+			mutate:  func(p *CreateInvoiceParam) { p.Currency = "" },
+			wantErr: `unknown currency ""`,
 		},
 		{
 			name:    "no payment tokens",
@@ -324,106 +331,6 @@ func TestConvertParamEmpty(t *testing.T) {
 	}
 }
 
-func TestValidateInvoices(t *testing.T) {
-	tests := []struct {
-		name    string
-		mutate  func(inv []intermediatedInvoice)
-		wantErr string
-	}{
-		{name: "valid"},
-		{
-			name:    "missing order id",
-			mutate:  func(inv []intermediatedInvoice) { inv[0].InvoiceId = "" },
-			wantErr: "missing orderId",
-		},
-		{
-			name:    "whitespace order id",
-			mutate:  func(inv []intermediatedInvoice) { inv[0].InvoiceId = "  " },
-			wantErr: "missing orderId",
-		},
-		{
-			name:    "zero seller",
-			mutate:  func(inv []intermediatedInvoice) { inv[0].Seller = common.Address{} },
-			wantErr: "missing seller",
-		},
-		{
-			name:    "nil price",
-			mutate:  func(inv []intermediatedInvoice) { inv[0].Price = nil },
-			wantErr: "missing price",
-		},
-		{
-			name:    "no payment tokens",
-			mutate:  func(inv []intermediatedInvoice) { inv[0].PaymentTokens = nil },
-			wantErr: "missing payment tokens",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			invoices, err := ConvertParam(validRequest(validParam()), testTokens())
-			if err != nil {
-				t.Fatalf("ConvertParam returned %v", err)
-			}
-			if tt.mutate != nil {
-				tt.mutate(invoices)
-			}
-
-			err = ValidateInvoices(invoices)
-
-			if tt.wantErr == "" {
-				if err != nil {
-					t.Fatalf("ValidateInvoices returned %v, want nil", err)
-				}
-				return
-			}
-			if err == nil {
-				t.Fatalf("ValidateInvoices returned nil, want an error containing %q", tt.wantErr)
-			}
-			if !strings.Contains(err.Error(), tt.wantErr) {
-				t.Errorf("error = %q, want it to contain %q", err, tt.wantErr)
-			}
-		})
-	}
-}
-
-func TestValidateInvoicesEmpty(t *testing.T) {
-	if err := ValidateInvoices(nil); err != nil {
-		t.Errorf("ValidateInvoices(nil) returned %v, want nil", err)
-	}
-}
-
-func TestValidateInvoicesReportsTheIndex(t *testing.T) {
-	invoices, err := ConvertParam(validRequest(validParam(), validParam()), testTokens())
-	if err != nil {
-		t.Fatalf("ConvertParam returned %v", err)
-	}
-	invoices[1].Price = nil
-
-	err = ValidateInvoices(invoices)
-
-	if err == nil {
-		t.Fatal("ValidateInvoices returned nil, want an error")
-	}
-	if !strings.Contains(err.Error(), "invoice 1") {
-		t.Errorf("error = %q, want it to name invoice 1", err)
-	}
-}
-
-func TestConvertParamOutputPassesValidateInvoices(t *testing.T) {
-	request := validRequest(validParam(), validParam())
-
-	if err := ValidateCreateInvoiceParams(request, testTokens()); err != nil {
-		t.Fatalf("ValidateCreateInvoiceParams returned %v", err)
-	}
-	invoices, err := ConvertParam(request, testTokens())
-	if err != nil {
-		t.Fatalf("ConvertParam returned %v", err)
-	}
-	if err := ValidateInvoices(invoices); err != nil {
-		t.Errorf("ValidateInvoices returned %v for converted valid params", err)
-	}
-}
-
 func TestCurrencyPrecision(t *testing.T) {
 	precision, ok := CurrencyPrecision["USD"]
 	if !ok {
@@ -473,8 +380,6 @@ func TestParseAddress(t *testing.T) {
 	}
 }
 
-// The wire format the API documents must decode into the request, including
-// the mixed-case field names a caller may send.
 func TestCreateInvoiceRequestDecodesFromJSON(t *testing.T) {
 	const body = `{
 	  "invoices": [
@@ -521,7 +426,6 @@ func TestCreateInvoiceRequestDecodesFromJSON(t *testing.T) {
 	}
 }
 
-// One token list covers the whole batch.
 func TestConvertParamAppliesTheSharedTokensToEveryInvoice(t *testing.T) {
 	request := validRequest(validParam(), validParam(), validParam())
 	request.PaymentTokens = []string{"ETH", "USDC"}

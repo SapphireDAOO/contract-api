@@ -56,7 +56,7 @@ func (c *PaymentAutomation) ProcessDueTasks(ctx context.Context) (*types.Receipt
 	}
 	auth.GasLimit = max(estimate, minProcessDueTasksGas)
 
-	tx, err := bind.Transact(c.instance, auth, data)
+	tx, err := c.client.Transact(c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}

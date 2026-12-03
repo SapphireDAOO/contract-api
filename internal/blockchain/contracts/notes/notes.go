@@ -7,7 +7,6 @@ import (
 	"github.com/SapphireDAOO/contract-api/internal/blockchain"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/notes"
 	"github.com/ethereum/go-ethereum"
-	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/common"
 )
 
@@ -64,7 +63,7 @@ func (c *Notes) send(ctx context.Context, data []byte) (*common.Hash, error) {
 		return nil, err
 	}
 
-	tx, err := bind.Transact(c.instance, auth, data)
+	tx, err := c.client.Transact(c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}

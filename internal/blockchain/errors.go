@@ -9,4 +9,6 @@ var (
 	ErrSignerNotConfigured = errors.New("signer key is not configured")
 	ErrSignerNotHex        = errors.New("signer key is not valid hex")
 	ErrSignerInvalid       = errors.New("signer key is not a valid private key")
+	ErrPendingNonce        = errors.New("failed to read the signer's pending nonce")
+	ErrTxPending           = errors.New("stopped waiting before the transaction was mined")
 )

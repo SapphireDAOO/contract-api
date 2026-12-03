@@ -2,10 +2,10 @@ package intermediatedpaymentprocessor
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"math/big"
-	"strings"
 	"time"
 
 	"github.com/SapphireDAOO/contract-api/internal/blockchain"
@@ -15,10 +15,11 @@ import (
 	"github.com/SapphireDAOO/contract-api/internal/invoice"
 	"github.com/SapphireDAOO/contract-api/internal/revert"
 	"github.com/ethereum/go-ethereum"
-	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"
 )
+
+const invoiceAlreadyExists = "0x074bc935"
 
 func NewPaymentprocessor(client *blockchain.Client, address common.Address,
 	explorerURL string, callbacks *callback.Client) *PaymentProcessor {
@@ -36,47 +37,79 @@ func NewPaymentprocessor(client *blockchain.Client, address common.Address,
 }
 
 func (c *PaymentProcessor) CreateInvoice(
-	param []gen.IIntermediatedPaymentProcessorInvoiceCreationParam,
-	intermediatedOperatorAddress common.Address,
+	param gen.IIntermediatedPaymentProcessorInvoiceCreationParam,
 ) (*InvoiceResponse, error) {
 
-	if len(param) != 1 {
-		return nil, ErrSingleInvoiceExpected
+	invoices := invoiceEntries(param)
+	inv := invoices[param.InvoiceId]
+
+	response := &InvoiceResponse{
+		Invoices: invoices,
+	}
+
+	if c.invoiceExists(inv.InvoiceId) {
+		return response, nil
+	}
+
+	auth, err := c.client.Auth()
+	if err != nil {
+		return nil, err
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
+	auth.Context = ctx
 
-	data := c.contract.PackCreateSingleInvoice(param[0])
+	sent, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, c.contract.PackCreateSingleInvoice(param))
 
-	_, err := tx.
-		SimulateAndBroadcast(ctx, c.instance, c.client, intermediatedOperatorAddress, *c.address, data)
+	switch {
+	case errors.Is(err, blockchain.ErrTxPending):
+		slog.Warn("stopped waiting for the invoice creation, it is still in flight",
+			"txHash", sent.Hash().Hex(), "invoiceId", inv.InvoiceId, "reason", err)
+		return response, nil
 
-	invoices := make(map[string]struct {
-		Seller    string `json:"seller"`
-		InvoiceId string `json:"invoiceId"`
-	})
-
-	id := param[0].InvoiceId
-	inv := invoices[id]
-
-	inv.Seller = param[0].Seller.Hex()
-	inv.InvoiceId = invoice.InvoiceIDToUint216(id)
-
-	invoices[id] = inv
-
-	if err != nil {
-		if strings.Contains(revert.Reason(err), "An invoice with this identifier already exists.") {
-			return &InvoiceResponse{
-				Invoices: invoices,
-			}, nil
+	case err != nil:
+		if revert.Is(err, invoiceAlreadyExists) {
+			return response, nil
 		}
 		return nil, err
 	}
 
-	return &InvoiceResponse{
-		Invoices: invoices,
-	}, nil
+	if receipt.Status == types.ReceiptStatusFailed {
+		if c.invoiceExists(inv.InvoiceId) {
+			return response, nil
+		}
+		return nil, fmt.Errorf("%w: %s", ErrTransactionReverted, sent.Hash().Hex())
+	}
+
+	return response, nil
+}
+
+func invoiceEntries(params ...gen.IIntermediatedPaymentProcessorInvoiceCreationParam) map[string]struct {
+	Seller    string `json:"seller"`
+	InvoiceId string `json:"invoiceId"`
+} {
+	invoices := make(map[string]struct {
+		Seller    string `json:"seller"`
+		InvoiceId string `json:"invoiceId"`
+	}, len(params))
+
+	for _, param := range params {
+		inv := invoices[param.InvoiceId]
+		inv.Seller = param.Seller.Hex()
+		inv.InvoiceId = invoice.InvoiceIDToUint216(param.InvoiceId)
+		invoices[param.InvoiceId] = inv
+	}
+	return invoices
+}
+
+func (c *PaymentProcessor) invoiceExists(invoiceId string) bool {
+	id, ok := new(big.Int).SetString(invoiceId, 10)
+	if !ok {
+		return false
+	}
+	existing, err := c.GetInvoiceData(id)
+	return err == nil && existing.State != 0
 
 }
 
@@ -88,21 +121,7 @@ func (c *PaymentProcessor) CreateInvoices(
 		return nil, ErrMultipleInvoicesExpected
 	}
 
-	invoices := make(map[string]struct {
-		Seller    string `json:"seller"`
-		InvoiceId string `json:"invoiceId"`
-	})
-
-	for i := range param {
-		id := param[i].InvoiceId
-
-		inv := invoices[id]
-		inv.Seller = param[i].Seller.Hex()
-
-		inv.InvoiceId = invoice.InvoiceIDToUint216(id)
-
-		invoices[id] = inv
-	}
+	invoices := invoiceEntries(param...)
 
 	if c.address == nil {
 		return nil, ErrAddressNotInitialized
@@ -136,9 +155,6 @@ func (c *PaymentProcessor) CreateInvoices(
 	}, nil
 }
 
-// metaInvoiceIDFromLogs finds the MetaInvoiceCreated event by its signature.
-// Picking a log by position is not safe: each sub-invoice emits several logs,
-// and how many is the contract's business, not this code's.
 func (c *PaymentProcessor) metaInvoiceIDFromLogs(receipt *types.Receipt) (*string, error) {
 	if receipt == nil {
 		return nil, ErrNoReceipt
@@ -189,6 +205,10 @@ func (c *PaymentProcessor) HandleDispute(
 		return nil, err
 	}
 
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	auth.Context = ctx
+
 	var data []byte
 
 	switch action {
@@ -211,12 +231,7 @@ func (c *PaymentProcessor) HandleDispute(
 
 	}
 
-	tx, err := bind.Transact(c.instance, auth, data)
-	if err != nil {
-		return nil, err
-	}
-
-	receipt, err := bind.WaitMined(context.Background(), c.client.HTTP, tx.Hash())
+	tx, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}
@@ -237,15 +252,13 @@ func (c *PaymentProcessor) Cancel(invoiceId *big.Int) (*common.Hash, error) {
 		return nil, err
 	}
 
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	auth.Context = ctx
+
 	data := c.contract.PackCancelInvoice(invoiceId)
 
-	tx, err := bind.Transact(c.instance, auth, data)
-
-	if err != nil {
-		return nil, err
-	}
-
-	receipt, err := bind.WaitMined(context.Background(), c.client.HTTP, tx.Hash())
+	tx, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}
@@ -267,15 +280,13 @@ func (c *PaymentProcessor) Refund(invoiceId *big.Int, refundShare *big.Int) (*co
 		return nil, err
 	}
 
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	auth.Context = ctx
+
 	data := c.contract.PackRefund(invoiceId, refundShare)
 
-	tx, err := bind.Transact(c.instance, auth, data)
-
-	if err != nil {
-		return nil, err
-	}
-
-	receipt, err := bind.WaitMined(context.Background(), c.client.HTTP, tx.Hash())
+	tx, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}
@@ -303,14 +314,13 @@ func (c *PaymentProcessor) Release(invoiceId *big.Int) (*ReleaseResult, error) {
 		return nil, err
 	}
 
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	auth.Context = ctx
+
 	data := c.contract.PackRelease(invoiceId)
 
-	tx, err := bind.Transact(c.instance, auth, data)
-	if err != nil {
-		return nil, err
-	}
-
-	receipt, err := bind.WaitMined(context.Background(), c.client.HTTP, tx.Hash())
+	tx, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
 	if err != nil {
 		return nil, err
 	}
@@ -372,9 +382,12 @@ func (c *PaymentProcessor) findPaymentReleasedEvent(receipt *types.Receipt) *gen
 }
 
 func (c *PaymentProcessor) GetInvoiceData(invoiceId *big.Int) (gen.IIntermediatedPaymentProcessorInvoice, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
 	data := c.contract.PackGetInvoice(invoiceId)
 
-	out, err := c.client.HTTP.CallContract(context.Background(), ethereum.CallMsg{
+	out, err := c.client.HTTP.CallContract(ctx, ethereum.CallMsg{
 		To:   c.address,
 		Data: data,
 	}, nil)
