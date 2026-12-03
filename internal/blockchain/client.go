@@ -29,7 +29,7 @@ func NewClient(rpc config.RPC, signerKey string) (*Client, error) {
 		return nil, err
 	}
 
-	httpClient, err := ethclient.Dial(rpc.HTTP)
+	httpClient, err := dialHTTP(rpc.HTTP)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrRPCConnect, err)
 	}
