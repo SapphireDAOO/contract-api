@@ -6,6 +6,9 @@ import (
 	"fmt"
 	"log/slog"
 	"math/big"
+	"math/rand/v2"
+	"net/http"
+	"strings"
 	"time"
 
 	"github.com/ethereum/go-ethereum"
@@ -29,33 +32,75 @@ func (c *Client) TransactAndWait(
 			return nil, nil, err
 		}
 
-		receipt, err := c.HTTP.SendTransactionSync(ctx, tx, syncTimeout(ctx))
+		receipt, sent, err := c.broadcast(ctx, tx)
 		if err == nil {
 			return tx, receipt, nil
 		}
-
-		if rpcErrorCode(err) == rpcTxSyncTimeout {
-			slog.Info("transaction not mined within the sync window, polling for the receipt",
-				"txHash", tx.Hash().Hex(), "nonce", tx.Nonce(), "window", maxSyncTimeout)
-			receipt, err := bind.WaitMined(ctx, c.HTTP, tx.Hash())
-			if err != nil {
-				if ctx.Err() != nil {
-					return tx, nil, fmt.Errorf("%w: %w", ErrTxPending, err)
-				}
-				return tx, nil, err
+		if sent {
+			if ctx.Err() != nil && !errors.Is(err, ErrTxPending) {
+				err = fmt.Errorf("%w: %w", ErrTxPending, err)
 			}
-			return tx, receipt, nil
+			return tx, nil, err
 		}
 
-		c.nonces.forget()
-
-		if ctx.Err() != nil {
-			return tx, nil, fmt.Errorf("%w: %w", ErrTxPending, err)
-		}
-		if !isNonceRejection(err) || attempt == 2 {
+		if !c.nonces.recover(err, tx.Nonce()) || attempt == 2 {
 			return nil, nil, err
 		}
 	}
+}
+
+func (c *Client) broadcast(ctx context.Context, tx *types.Transaction) (*types.Receipt, bool, error) {
+	resent := false
+	for {
+		receipt, err := c.HTTP.SendTransactionSync(ctx, tx, syncTimeout(ctx))
+		switch {
+		case err == nil:
+			return receipt, true, nil
+
+		case rpcErrorCode(err) == rpcTxSyncTimeout, resent && isAlreadyKnown(err):
+			slog.Info("transaction not mined within the sync window, polling for the receipt",
+				"txHash", tx.Hash().Hex(), "nonce", tx.Nonce(), "window", maxSyncTimeout)
+			receipt, err := c.waitMined(ctx, tx)
+			return receipt, true, err
+
+		case ctx.Err() != nil:
+			return nil, true, err
+
+		case isRateLimited(err):
+			wait := retryBackoff + rand.N(retryBackoff)
+			slog.Warn("RPC rate limited the transaction, resending it",
+				"txHash", tx.Hash().Hex(), "nonce", tx.Nonce(), "retryIn", wait)
+			select {
+			case <-ctx.Done():
+				return nil, false, fmt.Errorf("%w: %w", ctx.Err(), err)
+			case <-time.After(wait):
+			}
+			resent = true
+
+		default:
+			return nil, false, err
+		}
+	}
+}
+
+func (c *Client) waitMined(ctx context.Context, tx *types.Transaction) (*types.Receipt, error) {
+	receipt, err := bind.WaitMined(ctx, c.HTTP, tx.Hash())
+	if err != nil && ctx.Err() != nil {
+		return nil, fmt.Errorf("%w: %w", ErrTxPending, err)
+	}
+	return receipt, err
+}
+
+func isRateLimited(err error) bool {
+	if httpErr, ok := errors.AsType[rpc.HTTPError](err); ok && httpErr.StatusCode == http.StatusTooManyRequests {
+		return true
+	}
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "429") || strings.Contains(msg, "too many requests")
+}
+
+func isAlreadyKnown(err error) bool {
+	return strings.Contains(strings.ToLower(err.Error()), "already known")
 }
 
 func (c *Client) sign(

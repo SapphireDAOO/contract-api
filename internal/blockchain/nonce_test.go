@@ -71,17 +71,107 @@ func TestNoncesRetryOnceAfterRejection(t *testing.T) {
 
 func TestNoncesGiveUpAfterSecondRejection(t *testing.T) {
 	var n nonces
-	attempts := 0
+	var used []uint64
 
 	err := n.send(
 		func() (uint64, error) { return 7, nil },
-		func(uint64) error { attempts++; return errors.New("replacement transaction underpriced") },
+		func(nonce uint64) error {
+			used = append(used, nonce)
+			return errors.New("replacement transaction underpriced")
+		},
 	)
-	if err == nil || attempts != 2 {
-		t.Fatalf("err = %v after %d attempts, want an error after 2", err, attempts)
+	if err == nil || len(used) != 2 {
+		t.Fatalf("err = %v after %d attempts, want an error after 2", err, len(used))
 	}
-	if n.known {
-		t.Error("nonce still cached after a rejection, want it re-read next time")
+	if used[0] != 7 || used[1] != 8 {
+		t.Errorf("nonces used = %v, want [7 8]", used)
+	}
+	if !n.known || n.next != 9 {
+		t.Errorf("next = %d (known %v), want 9 past both taken nonces", n.next, n.known)
+	}
+}
+
+func TestNoncesRereadAfterNonceTooHigh(t *testing.T) {
+	var n nonces
+	pending := []uint64{12, 10}
+	var used []uint64
+
+	err := n.send(
+		func() (uint64, error) { next := pending[0]; pending = pending[1:]; return next, nil },
+		func(nonce uint64) error {
+			used = append(used, nonce)
+			if nonce == 12 {
+				return errors.New("nonce too high")
+			}
+			return nil
+		},
+	)
+	if err != nil {
+		t.Fatalf("send: %v", err)
+	}
+	if len(used) != 2 || used[1] != 10 || n.next != 11 {
+		t.Errorf("nonces used = %v, next = %d, want [12 10] then 11", used, n.next)
+	}
+}
+
+func TestNoncesRecoverNeverMovesBackwards(t *testing.T) {
+	tests := []struct {
+		name      string
+		next      uint64
+		err       string
+		used      uint64
+		wantNext  uint64
+		wantKnown bool
+		wantRetry bool
+	}{
+		{
+			name: "too low jumps to the node's next nonce",
+			next: 20, err: "nonce too low: next nonce 25, tx nonce 18", used: 18,
+			wantNext: 25, wantKnown: true, wantRetry: true,
+		},
+		{
+			name: "too low keeps a higher cached nonce",
+			next: 30, err: "nonce too low: next nonce 25, tx nonce 18", used: 18,
+			wantNext: 30, wantKnown: true, wantRetry: true,
+		},
+		{
+			name: "underpriced skips the taken nonce only if the cache is behind",
+			next: 40, err: "replacement transaction underpriced", used: 33,
+			wantNext: 40, wantKnown: true, wantRetry: true,
+		},
+		{
+			name: "already known moves past the taken nonce",
+			next: 5, err: "already known", used: 5,
+			wantNext: 6, wantKnown: true, wantRetry: true,
+		},
+		{
+			name: "too high re-reads from the node",
+			next: 50, err: "nonce too high", used: 49,
+			wantKnown: false, wantRetry: true,
+		},
+		{
+			name: "other errors re-read without retrying",
+			next: 60, err: "insufficient funds for gas * price + value", used: 59,
+			wantKnown: false, wantRetry: false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			n := nonces{next: tt.next, known: true}
+
+			retry := n.recover(errors.New(tt.err), tt.used)
+
+			if retry != tt.wantRetry {
+				t.Errorf("retry = %v, want %v", retry, tt.wantRetry)
+			}
+			if n.known != tt.wantKnown {
+				t.Errorf("known = %v, want %v", n.known, tt.wantKnown)
+			}
+			if tt.wantKnown && n.next != tt.wantNext {
+				t.Errorf("next = %d, want %d", n.next, tt.wantNext)
+			}
+		})
 	}
 }
 
