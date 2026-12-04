@@ -45,12 +45,24 @@ sequenceDiagram
     participant FR as fee-receiver service
     participant BC as Blockchain
 
+    participant S as Sweeper
+
     C->>API: 1. POST /v1/fee-receivers (invoiceId)
     API->>BC: 2. Check the invoice can take fee receivers
     API->>FR: 3. Ask for fee receivers
-    FR->>FR: 4. Create one-time addresses and sign them
+    FR->>FR: 4. EIP-5564: derive a stealth address per receiver
+    FR->>FR: 5. EIP-191: relayer signs the receivers for this invoice
     FR-->>API: addresses + signature
-    API-->>C: 5. addresses + signature
-    FR->>BC: 6. In the background: set up the addresses so fees can be swept
-    C->>BC: 7. Pay the invoice, passing the addresses + signature
+    API-->>C: 6. addresses + signature
+    FR->>BC: 7. In the background, EIP-7702 + ERC-7710: one sponsored tx turns<br/>each address into a smart account and approves the Sweeper
+    C->>BC: 8. Pay the invoice, passing the addresses + signature
+    Note over BC: The contract checks the signature<br/>and sends the fee to the stealth address
+    S->>BC: 9. Sweeper pulls the fees using the approval
 ```
+
+| Standard | Used for |
+|---|---|
+| EIP-5564 (stealth addresses) | A fresh fee address per invoice that can't be linked to the platform, but only the platform can spend from |
+| EIP-191 (signed messages) | Proves to the contract that the platform issued these receivers for this invoice |
+| EIP-7702 (code on a normal account) | Turns the stealth address into a smart account without sending it any ETH |
+| ERC-7710 (delegations) | Lets the relayer send the `approve(Sweeper, max)` for the stealth address and pay the gas |
