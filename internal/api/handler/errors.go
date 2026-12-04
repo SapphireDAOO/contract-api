@@ -10,6 +10,7 @@ var (
 	ErrFeeReceiverNotConfigured = errors.New("fee receiver service is not configured")
 	ErrMetaNotIntermediated     = errors.New("meta invoices are intermediated only")
 	ErrNoFeeReceiverState       = errors.New("is not in a state that takes fee receivers")
+	ErrRedirectNotConfigured    = errors.New("REDIRECTION is not set")
 
 	ErrOnlyUSD            = errors.New("only USD is priced")
 	ErrNoTokenRequested   = errors.New("no token requested")

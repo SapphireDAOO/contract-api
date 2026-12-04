@@ -65,6 +65,7 @@ func Route(contractHandler *handler.ContractHandler) http.Handler {
 	router.POST(v1+"/invoices/{invoiceId}/disputes/resolution", middleware.AccessControlMiddleWare(contractHandler.HandleDispute))
 	router.GET(v1+"/settlements/status", contractHandler.HandleSettlement)
 	router.GET(v1+"/exchangeRate", middleware.CORS(contractHandler.ExchangeRate))
+	router.GET(v1+"/redirect", contractHandler.Redirect)
 
 	router.POST(feeReceivers, middleware.CORS(contractHandler.CreateFeeReceivers))
 	router.OPTIONS(feeReceivers, middleware.Preflight)
