@@ -59,7 +59,6 @@ jobs:
             done
             chmod 600 .env .env.api .env.feereceiver
 
-            bash infra/script/issue-cert.sh
             docker compose -p payment-api --profile prod up -d --build --remove-orphans
 
             for attempt in $(seq 1 30); do
