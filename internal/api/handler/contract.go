@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -37,7 +38,7 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 	w.Header().Set("Content-Type", "application/json")
 
 	if len(invoices) == 1 {
-		res, err := h.PaymentProcessor.CreateInvoice(invoices[0])
+		res, err := h.PaymentProcessor.CreateInvoice(r.Context(), invoices[0])
 		if err != nil {
 			httpx.WriteMappedRevertError(w, err, "error creating invoice")
 			return
@@ -57,7 +58,7 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	res, err := h.PaymentProcessor.CreateInvoices(invoices, *intermediatedOperatorAddress)
+	res, err := h.PaymentProcessor.CreateInvoices(r.Context(), invoices, *intermediatedOperatorAddress)
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "error creating meta invoice")
 		return
@@ -77,7 +78,7 @@ func (h *ContractHandler) Cancel(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	txHash, err := h.PaymentProcessor.Cancel(id)
+	txHash, err := h.PaymentProcessor.Cancel(r.Context(), id)
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")
 		return
@@ -126,7 +127,7 @@ func (h *ContractHandler) Refund(w http.ResponseWriter, r *http.Request) {
 	}
 
 	transactionTimestamp := time.Now().UTC().UnixMilli()
-	txHash, err := h.PaymentProcessor.Refund(id, refundShare)
+	txHash, err := h.PaymentProcessor.Refund(r.Context(), id, refundShare)
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")
 		return
@@ -134,7 +135,7 @@ func (h *ContractHandler) Refund(w http.ResponseWriter, r *http.Request) {
 
 	transactionURL := h.txURL(txHash.Hex())
 
-	data, err := h.PaymentProcessor.GetInvoiceData(id)
+	data, err := h.PaymentProcessor.GetInvoiceData(context.WithoutCancel(r.Context()), id)
 	if err != nil {
 		slog.Error("refund callback skipped",
 			"invoiceId", invoiceID, "reason", "fetching invoice data failed", "error", err)
@@ -166,7 +167,7 @@ func (h *ContractHandler) CreateDispute(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	txHash, err := h.PaymentProcessor.CreateDispute(id, *intermediatedOperatorAddress)
+	txHash, err := h.PaymentProcessor.CreateDispute(r.Context(), id, *intermediatedOperatorAddress)
 
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")
@@ -191,7 +192,7 @@ func (h *ContractHandler) Release(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	res, err := h.PaymentProcessor.Release(id)
+	res, err := h.PaymentProcessor.Release(r.Context(), id)
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")
 		return
@@ -236,7 +237,7 @@ func (h *ContractHandler) HandleDispute(w http.ResponseWriter, r *http.Request) 
 		}
 	}
 
-	txHash, err := h.PaymentProcessor.HandleDispute(id, input.Resolution, sellerShare)
+	txHash, err := h.PaymentProcessor.HandleDispute(r.Context(), id, input.Resolution, sellerShare)
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")
 		return

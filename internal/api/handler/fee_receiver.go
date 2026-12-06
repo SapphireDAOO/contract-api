@@ -56,8 +56,6 @@ func (h *ContractHandler) CreateFeeReceivers(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	// One receiver covers a single invoice; a meta invoice asks for one per
-	// sub-invoice.
 	if input.Quantity == 0 {
 		input.Quantity = 1
 	}
@@ -121,7 +119,7 @@ func (h *ContractHandler) invoiceAllowsFeeReceivers(ctx context.Context, process
 			return false, err
 		}
 		for _, id := range subInvoiceIDs {
-			invoice, err := h.PaymentProcessor.GetInvoiceData(id)
+			invoice, err := h.PaymentProcessor.GetInvoiceData(ctx, id)
 			if err != nil {
 				return false, err
 			}
@@ -132,7 +130,7 @@ func (h *ContractHandler) invoiceAllowsFeeReceivers(ctx context.Context, process
 		return false, nil
 
 	default:
-		invoice, err := h.PaymentProcessor.GetInvoiceData(invoiceID)
+		invoice, err := h.PaymentProcessor.GetInvoiceData(ctx, invoiceID)
 		if err != nil {
 			return false, err
 		}

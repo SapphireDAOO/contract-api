@@ -7,12 +7,15 @@ import (
 	"net/http"
 	"os"
 	"time"
+
+	"github.com/SapphireDAOO/contract-api/internal/blockchain/contracts/intermediatedpaymentprocessor"
 )
 
 const (
 	defaultPort     = "8080"
-	requestTimeout  = 30 * time.Second
-	shutdownTimeout = 15 * time.Second
+	readTimeout     = 30 * time.Second
+	writeTimeout    = intermediatedpaymentprocessor.SendTimeout + 10*time.Second
+	shutdownTimeout = writeTimeout
 )
 
 func newHTTPServer(mux http.Handler) *http.Server {
@@ -24,13 +27,11 @@ func newHTTPServer(mux http.Handler) *http.Server {
 	return &http.Server{
 		Addr:         ":" + port,
 		Handler:      mux,
-		ReadTimeout:  requestTimeout,
-		WriteTimeout: requestTimeout,
+		ReadTimeout:  readTimeout,
+		WriteTimeout: writeTimeout,
 	}
 }
 
-// serve runs srv until it fails or ctx is cancelled, then drains it within
-// shutdownTimeout. A serve error is returned; a clean shutdown is not.
 func serve(ctx context.Context, srv *http.Server) error {
 	serverErr := make(chan error, 1)
 	go func() {
