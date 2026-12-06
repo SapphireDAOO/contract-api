@@ -1,5 +1,3 @@
-// Package server starts the API: it resolves configuration, builds the
-// contract bindings, and runs the HTTP server alongside the chain listeners.
 package server
 
 import (
@@ -36,7 +34,11 @@ func Run() error {
 
 	listeners := deps.startListeners(ctx)
 
-	if err := serve(ctx, newHTTPServer(routes.Route(deps.contractHandler(cfg)))); err != nil {
+	contractHandler := deps.contractHandler(cfg)
+	healthHandler := deps.healthHandler()
+	router := routes.Route(contractHandler, healthHandler)
+
+	if err := serve(ctx, newHTTPServer(router)); err != nil {
 		return err
 	}
 

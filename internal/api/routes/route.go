@@ -42,8 +42,11 @@ const (
 	authVerify = v1 + "/auth/verify"
 )
 
-func Route(contractHandler *handler.ContractHandler) http.Handler {
+func Route(contractHandler *handler.ContractHandler, health *handler.HealthHandler) http.Handler {
 	router := Router{mux: http.NewServeMux()}
+
+	router.GET("/health", health.Live)
+	router.GET("/ready", health.Ready)
 
 	router.GET("/{$}", func(w http.ResponseWriter, r *http.Request) {
 		response := map[string]string{

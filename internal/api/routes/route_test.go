@@ -35,7 +35,7 @@ func TestNotesSignInFlow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("auth.New: %v", err)
 	}
-	router := Route(&handler.ContractHandler{Auth: service})
+	router := Route(&handler.ContractHandler{Auth: service}, &handler.HealthHandler{})
 	note := `{"invoiceId":"42","content":"0xdeadbeef"}`
 
 	if rec, _ := call(t, router, http.MethodPost, "/v1/notes", note, ""); rec.Code != http.StatusUnauthorized {
@@ -75,8 +75,6 @@ func TestNotesSignInFlow(t *testing.T) {
 	}
 	token, _ := body["token"].(string)
 
-	// No notes contract is configured, so a request that got past the
-	// session and validation fails at the contract call.
 	if rec, _ := call(t, router, http.MethodPost, "/v1/notes", note, token); rec.Code != http.StatusInternalServerError {
 		t.Errorf("signed-in note: status = %d, want the contract-call failure 500", rec.Code)
 	}
@@ -86,7 +84,7 @@ func TestNotesSignInFlow(t *testing.T) {
 }
 
 func TestNotesWhenSignInIsNotConfigured(t *testing.T) {
-	router := Route(&handler.ContractHandler{})
+	router := Route(&handler.ContractHandler{}, &handler.HealthHandler{})
 
 	if rec, _ := call(t, router, http.MethodPost, "/v1/notes", `{}`, "anything"); rec.Code != http.StatusServiceUnavailable {
 		t.Errorf("status = %d, want 503", rec.Code)

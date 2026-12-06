@@ -22,13 +22,19 @@ services:
     ports:
       - "8080:8080"
     restart: always
+    stop_grace_period: 45s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     env_file:
       - .env
     environment:
       - NETWORK=${NETWORK}
       - PRODUCTION=${PRODUCTION}
       - FEE_RECEIVER_ADDRESS=feereceiver:50051
-      # The chain runs on the host; 127.0.0.1 here would be this container.
       - LOCAL_RPC_URL=http://host.docker.internal:8545
       - LOCAL_WSS=ws://host.docker.internal:8545
     extra_hosts:

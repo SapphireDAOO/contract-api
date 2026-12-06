@@ -7,9 +7,6 @@ import (
 	"sync"
 )
 
-// startListeners runs every chain subscription and poller in its own
-// goroutine. They stop when ctx is cancelled; the returned WaitGroup reports
-// when they have all finished.
 func (d *dependencies) startListeners(ctx context.Context) *sync.WaitGroup {
 	var listeners sync.WaitGroup
 
@@ -19,6 +16,7 @@ func (d *dependencies) startListeners(ctx context.Context) *sync.WaitGroup {
 		"storage pause":    d.paymentProcessorStorage.ListenToPauseEvents,
 		// "pause expiry":       d.paymentProcessorStorage.WatchEmergencyPause,
 		"payment automation": d.paymentAutomation.PollDueTasks,
+		"wallet balance":     d.wallets.Run,
 	} {
 		listeners.Go(func() {
 			defer func() {

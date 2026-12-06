@@ -22,10 +22,9 @@ import (
 	"github.com/SapphireDAOO/contract-api/internal/discord"
 	"github.com/SapphireDAOO/contract-api/internal/feereceiver"
 	"github.com/SapphireDAOO/contract-api/internal/query"
+	"github.com/SapphireDAOO/contract-api/internal/wallet"
 )
 
-// dependencies are the long-lived collaborators, built once at startup from
-// the resolved config and shared by the HTTP handlers and the listeners.
 type dependencies struct {
 	client      *blockchain.Client
 	notifier    *discord.Client
@@ -33,6 +32,7 @@ type dependencies struct {
 	subgraph    *query.Client
 	feeReceiver *feereceiver.Client
 	auth        *auth.Service
+	wallets     *wallet.Monitor
 
 	oracle                  *oraclemanager.OracleManager
 	paymentProcessor        *intermediatedpaymentprocessor.PaymentProcessor
@@ -59,6 +59,7 @@ func newDependencies(cfg *config.Config) (*dependencies, error) {
 		notifier:  notifier,
 		callbacks: callbacks,
 		subgraph:  query.NewClient(cfg.URLs.Subgraph),
+		wallets:   wallet.NewMonitor(client.HTTP, notifier, cfg.URLs.Explorer),
 
 		paymentProcessor: intermediatedpaymentprocessor.NewPaymentprocessor(
 			client, addresses.PaymentProcessor, cfg.URLs.Explorer, callbacks),
@@ -127,6 +128,10 @@ func (d *dependencies) contractHandler(cfg *config.Config) *handler.ContractHand
 			Auth:                    d.auth,
 		},
 	)
+}
+
+func (d *dependencies) healthHandler() *handler.HealthHandler {
+	return &handler.HealthHandler{Chain: d.client.HTTP}
 }
 
 func (d *dependencies) close() {
