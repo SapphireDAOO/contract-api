@@ -49,7 +49,7 @@ func newFeeReceiverHandler(t *testing.T, stub *stubFeeReceiver) *ContractHandler
 	go server.Serve(listener)
 	t.Cleanup(server.Stop)
 
-	client, err := feereceiver.NewClient(listener.Addr().String())
+	client, err := feereceiver.NewClient(listener.Addr().String(), "test-token")
 	if err != nil {
 		t.Fatalf("dialing the stub sidecar: %v", err)
 	}

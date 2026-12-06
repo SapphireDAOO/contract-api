@@ -2,21 +2,26 @@ package feereceiver
 
 import (
 	"context"
+	"errors"
 	"net"
 	"testing"
 	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	pb "github.com/SapphireDAOO/contract-api/proto/feereceiverpb"
 )
 
+const testToken = "test-token"
+
 type stubServer struct {
 	pb.UnimplementedFeeReceiverServer
 
-	got *pb.CreateFeeReceiversRequest
+	got           *pb.CreateFeeReceiversRequest
+	authorization []string
 
 	response *pb.CreateFeeReceiversResponse
 	err      error
@@ -26,6 +31,8 @@ type stubServer struct {
 
 func (s *stubServer) CreateFeeReceivers(ctx context.Context, in *pb.CreateFeeReceiversRequest) (*pb.CreateFeeReceiversResponse, error) {
 	s.got = in
+	md, _ := metadata.FromIncomingContext(ctx)
+	s.authorization = md.Get("authorization")
 	if s.delay > 0 {
 		select {
 		case <-time.After(s.delay):
@@ -52,7 +59,7 @@ func newStubClient(t *testing.T, stub *stubServer) *Client {
 	go server.Serve(listener)
 	t.Cleanup(server.Stop)
 
-	client, err := NewClient(listener.Addr().String())
+	client, err := NewClient(listener.Addr().String(), testToken)
 	if err != nil {
 		t.Fatalf("NewClient returned %v", err)
 	}
@@ -62,7 +69,7 @@ func newStubClient(t *testing.T, stub *stubServer) *Client {
 }
 
 func TestNewClient(t *testing.T) {
-	client, err := NewClient("fee-receiver:50051")
+	client, err := NewClient("fee-receiver:50051", testToken)
 	if err != nil {
 		t.Fatalf("NewClient returned %v", err)
 	}
@@ -82,7 +89,7 @@ func TestNewClient(t *testing.T) {
 func TestNewClientIsLazy(t *testing.T) {
 	for _, target := range []string{"127.0.0.1:1", "nothing-here:50051", "not a target"} {
 		t.Run(target, func(t *testing.T) {
-			client, err := NewClient(target)
+			client, err := NewClient(target, testToken)
 			if err != nil {
 				t.Fatalf("NewClient(%q) returned %v", target, err)
 			}
@@ -96,7 +103,7 @@ func TestNewClientIsLazy(t *testing.T) {
 }
 
 func TestCallToAnUnreachableSidecar(t *testing.T) {
-	client, err := NewClient("127.0.0.1:1")
+	client, err := NewClient("127.0.0.1:1", testToken)
 	if err != nil {
 		t.Fatalf("NewClient returned %v", err)
 	}
@@ -158,6 +165,9 @@ func TestCreate(t *testing.T) {
 	}
 	if stub.got.GetPaymentToken() != "0xtoken" {
 		t.Errorf("paymentToken = %q, want 0xtoken", stub.got.GetPaymentToken())
+	}
+	if len(stub.authorization) != 1 || stub.authorization[0] != "Bearer "+testToken {
+		t.Errorf("authorization = %v, want the bearer token", stub.authorization)
 	}
 }
 
@@ -225,8 +235,14 @@ func TestCallTimeoutIsBounded(t *testing.T) {
 	}
 }
 
+func TestNewClientRequiresAToken(t *testing.T) {
+	if _, err := NewClient("127.0.0.1:1", ""); !errors.Is(err, ErrMissingToken) {
+		t.Errorf("NewClient without a token returned %v, want ErrMissingToken", err)
+	}
+}
+
 func TestClose(t *testing.T) {
-	client, err := NewClient("127.0.0.1:1")
+	client, err := NewClient("127.0.0.1:1", testToken)
 	if err != nil {
 		t.Fatalf("NewClient returned %v", err)
 	}

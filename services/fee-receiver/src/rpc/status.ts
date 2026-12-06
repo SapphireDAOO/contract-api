@@ -1,6 +1,7 @@
 import grpc from "@grpc/grpc-js";
 import { FeeReceiverUnavailableError } from "../errors";
 import { logger } from "../logger";
+import { isAuthorized } from "./auth";
 import { InvalidArgument } from "./validate";
 
 const statusError = (code: grpc.status, message: string): grpc.ServiceError =>
@@ -33,6 +34,14 @@ export const unary =
     call: grpc.ServerUnaryCall<Req, Res>,
     callback: grpc.sendUnaryData<Res>,
   ): void => {
+    if (!isAuthorized(call.metadata)) {
+      logger.warn("rejected an unauthenticated rpc call", {
+        peer: call.getPeer(),
+      });
+      callback(statusError(grpc.status.UNAUTHENTICATED, "Unauthenticated"), null);
+      return;
+    }
+
     handler(call.request)
       .then((response) => callback(null, response))
       .catch((error: unknown) => callback(toStatusError(error), null));

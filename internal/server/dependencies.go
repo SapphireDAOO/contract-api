@@ -82,7 +82,7 @@ func newDependencies(cfg *config.Config) (*dependencies, error) {
 	}
 
 	if cfg.Services.FeeReceiver != "" {
-		feeReceiverClient, err := feereceiver.NewClient(cfg.Services.FeeReceiver)
+		feeReceiverClient, err := feereceiver.NewClient(cfg.Services.FeeReceiver, os.Getenv("FEE_RECEIVER_TOKEN"))
 		if err != nil {
 			return nil, err
 		}

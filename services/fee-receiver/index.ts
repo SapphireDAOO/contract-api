@@ -2,12 +2,14 @@ import grpc from "@grpc/grpc-js";
 import { FeeReceiverService } from "./generated/fee_receiver";
 import { config } from "./src/config/config";
 import { logger } from "./src/logger";
+import { requireServiceToken } from "./src/rpc/auth";
 import { feeReceiverServer } from "./src/rpc/server";
 
 const ADDRESS = process.env.GRPC_ADDRESS ?? "127.0.0.1:50051";
 
 const main = () => {
   const { network, chain, sweeper, wrappedNative } = config();
+  requireServiceToken();
 
   const server = new grpc.Server();
   server.addService(FeeReceiverService, feeReceiverServer);

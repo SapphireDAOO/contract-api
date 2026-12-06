@@ -19,8 +19,22 @@ type Client struct {
 	target string
 }
 
-func NewClient(target string) (*Client, error) {
-	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
+type bearerToken string
+
+func (t bearerToken) GetRequestMetadata(context.Context, ...string) (map[string]string, error) {
+	return map[string]string{"authorization": "Bearer " + string(t)}, nil
+}
+
+func (bearerToken) RequireTransportSecurity() bool { return false }
+
+func NewClient(target, token string) (*Client, error) {
+	if token == "" {
+		return nil, ErrMissingToken
+	}
+
+	conn, err := grpc.NewClient(target,
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+		grpc.WithPerRPCCredentials(bearerToken(token)))
 	if err != nil {
 		return nil, fmt.Errorf("%w at %s: %w", ErrConnect, target, err)
 	}
