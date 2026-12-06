@@ -11,6 +11,12 @@ resource "vultr_instance" "app" {
   ssh_key_ids = [vultr_ssh_key.ssh_key.id]
 
   firewall_group_id = vultr_firewall_group.firewall_group.id
+
+  script_id = vultr_startup_script.start_script.id
+
+  lifecycle {
+    ignore_changes = [script_id]
+  }
 }
 
 
