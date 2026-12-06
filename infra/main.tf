@@ -1,9 +1,10 @@
 resource "vultr_instance" "app" {
-  hostname    = var.instance_name
-  label       = var.instance_name
-  region      = var.region
-  plan        = var.instance_plan
-  enable_ipv6 = false
+  hostname        = var.instance_name
+  label           = var.instance_name
+  region          = var.region
+  plan            = var.instance_plan
+  enable_ipv6     = false
+  ddos_protection = true
 
   os_id = var.os_id
 
@@ -15,11 +16,9 @@ resource "vultr_instance" "app" {
 
 locals {
   firewall_rules = {
-    http  = "80"
-    https = "443"
-    app   = "8080"
-    ssh   = "22"
-
+    http  = { port = "80", subnet = "0.0.0.0", subnet_size = 0 }
+    https = { port = "443", subnet = "0.0.0.0", subnet_size = 0 }
+    ssh   = { port = "22", subnet = var.ssh_allowed_ip, subnet_size = 32 }
   }
 }
 
@@ -44,7 +43,7 @@ resource "vultr_firewall_rule" "rules" {
 
   protocol    = "tcp"
   ip_type     = "v4"
-  subnet      = "0.0.0.0"
-  subnet_size = 0
-  port        = each.value
+  subnet      = each.value.subnet
+  subnet_size = each.value.subnet_size
+  port        = each.value.port
 }

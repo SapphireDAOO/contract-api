@@ -29,6 +29,11 @@ variable "ssh_public_key_path" {
 }
 
 
+variable "ssh_allowed_ip" {
+  description = "IPv4 address allowed to connect over SSH"
+  type        = string
+}
+
 variable "vultr_api_key" {
   description = "Vultr API key"
   type        = string

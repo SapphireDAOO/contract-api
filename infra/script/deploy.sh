@@ -22,10 +22,12 @@ if ! remote "$sudo docker compose version >/dev/null 2>&1"; then
   remote "$sudo bash -s" < "$infra_dir/script/install-docker.sh"
 fi
 
-if ! remote "test -f $remote_dir_q/.env"; then
-  echo "Missing $remote_dir/.env on $target; copy it there once before deploying." >&2
-  exit 1
-fi
+for env_file in .env .env.api .env.feereceiver; do
+  if ! remote "test -f $remote_dir_q/$env_file"; then
+    echo "Missing $remote_dir/$env_file on $target; copy it there once before deploying." >&2
+    exit 1
+  fi
+done
 
 echo "Deploying to $target:$remote_dir..."
 rsync -rltz --delete -e "${ssh_cmd[*]}" --rsync-path='umask 077 && rsync' \
@@ -34,10 +36,12 @@ rsync -rltz --delete -e "${ssh_cmd[*]}" --rsync-path='umask 077 && rsync' \
   --include='/docker-compose.yml' --include='/config.yaml' \
   --include='/go.mod' --include='/go.sum' \
   --include='/cmd/***' --include='/internal/***' --include='/proto/***' \
+  --include='/nginx/***' \
   --include='/services/***' --exclude='*' \
   "$repo_dir/" "$target:$remote_dir/"
 
-remote "set -e; cd $remote_dir_q; chmod 600 .env
-  $sudo docker compose -p payment-api up -d --build --remove-orphans"
+remote "cd $remote_dir_q && chmod 600 .env .env.api .env.feereceiver"
+remote "cd $remote_dir_q && $sudo bash -s" < "$infra_dir/script/issue-cert.sh"
+remote "cd $remote_dir_q && $sudo docker compose -p payment-api --profile prod up -d --build --remove-orphans"
 
 echo "Deployment complete."
