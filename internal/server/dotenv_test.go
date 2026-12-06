@@ -66,6 +66,30 @@ func TestLoadEnvReadsTheFile(t *testing.T) {
 	}
 }
 
+func TestLoadEnvReadsTheAPIFile(t *testing.T) {
+	dir := inTempDir(t)
+	os.Unsetenv("PRODUCTION")
+
+	if err := os.WriteFile(filepath.Join(dir, ".env"), []byte("TEST_LOAD_ENV_KEY=shared\n"), 0o600); err != nil {
+		t.Fatalf("writing the .env: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, apiEnvFile), []byte("TEST_LOAD_ENV_OTHER=api-only\n"), 0o600); err != nil {
+		t.Fatalf("writing the %s: %v", apiEnvFile, err)
+	}
+	t.Cleanup(func() {
+		os.Unsetenv("TEST_LOAD_ENV_KEY")
+		os.Unsetenv("TEST_LOAD_ENV_OTHER")
+	})
+
+	if err := loadEnv(); err != nil {
+		t.Fatalf("loadEnv returned %v", err)
+	}
+
+	if got := os.Getenv("TEST_LOAD_ENV_OTHER"); got != "api-only" {
+		t.Errorf("TEST_LOAD_ENV_OTHER = %q, want api-only", got)
+	}
+}
+
 func TestLoadEnvFailsWithoutAFile(t *testing.T) {
 	inTempDir(t)
 	os.Unsetenv("PRODUCTION")

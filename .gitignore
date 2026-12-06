@@ -1,4 +1,5 @@
 .env
+.env.*
 api-test
 .air.toml
 tmp
