@@ -17,7 +17,7 @@ var Wallets = []common.Address{
 }
 
 const (
-	minBalanceWei  = 50_000_000_000_000_000
+	minBalanceWei  = 5_000_000_000_000_000
 	nativeDecimals = 18
 	checkInterval  = time.Minute
 )
