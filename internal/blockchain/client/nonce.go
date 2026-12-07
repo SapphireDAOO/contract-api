@@ -1,19 +1,15 @@
-package blockchain
+package client
 
 import (
 	"context"
 	"fmt"
 	"math/big"
-	"regexp"
-	"strconv"
 	"strings"
 	"sync"
 
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/core/types"
 )
-
-var nextNoncePattern = regexp.MustCompile(`next nonce (\d+)`)
 
 var nonceRejections = []string{
 	"nonce too low",
@@ -32,62 +28,23 @@ func (n *nonces) send(pending func() (uint64, error), transact func(nonce uint64
 	n.mu.Lock()
 	defer n.mu.Unlock()
 
-	for attempt := 1; ; attempt++ {
-		if err := n.load(pending); err != nil {
-			return err
-		}
-
-		used := n.next
-		err := transact(used)
-		if err == nil {
-			n.next++
-			return nil
-		}
-		if !isNonceRejection(err) {
-			return err
-		}
-
-		if !n.skipPast(err, used) {
+	if err := n.load(pending); err != nil {
+		return err
+	}
+	if err := transact(n.next); err != nil {
+		if isNonceRejection(err) {
 			n.known = false
 		}
-		if attempt == 2 {
-			return err
-		}
+		return err
 	}
+	n.next++
+	return nil
 }
 
-func (n *nonces) recover(err error, used uint64) bool {
+func (n *nonces) invalidate() {
 	n.mu.Lock()
 	defer n.mu.Unlock()
-
-	if n.skipPast(err, used) {
-		return true
-	}
 	n.known = false
-	return isNonceRejection(err)
-}
-
-func (n *nonces) skipPast(err error, used uint64) bool {
-	msg := strings.ToLower(err.Error())
-
-	next := used + 1
-	switch {
-	case strings.Contains(msg, "nonce too low"):
-		if match := nextNoncePattern.FindStringSubmatch(msg); match != nil {
-			if parsed, err := strconv.ParseUint(match[1], 10, 64); err == nil {
-				next = max(next, parsed)
-			}
-		}
-	case strings.Contains(msg, "replacement transaction underpriced"),
-		strings.Contains(msg, "already known"):
-	default:
-		return false
-	}
-
-	if !n.known || n.next < next {
-		n.next, n.known = next, true
-	}
-	return true
 }
 
 func (n *nonces) take(pending func() (uint64, error), sign func(nonce uint64) error) error {
@@ -135,7 +92,7 @@ func (c *Client) Transact(
 	}
 
 	var tx *types.Transaction
-	err := c.nonces.send(
+	err := c.nonceFor(opts.From).send(
 		func() (uint64, error) { return c.HTTP.PendingNonceAt(ctx, opts.From) },
 		func(nonce uint64) error {
 			opts.Nonce = new(big.Int).SetUint64(nonce)

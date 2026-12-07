@@ -7,8 +7,6 @@ services:
     restart: always
     env_file:
       - .env
-      - path: .env.feereceiver
-        required: false
     environment:
       - GRPC_ADDRESS=0.0.0.0:50051
       - NETWORK=${NETWORK}

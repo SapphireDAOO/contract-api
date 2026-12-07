@@ -1,4 +1,4 @@
-package blockchain
+package client
 
 type MarketplaceAction int
 

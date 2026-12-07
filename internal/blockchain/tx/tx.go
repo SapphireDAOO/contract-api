@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"math/big"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/common"
@@ -32,7 +32,7 @@ func SimulateAndBroadcast(ctx context.Context, instance *bind.BoundContract,
 		return nil, err
 	}
 
-	auth, err := client.Auth()
+	auth, err := client.Auth(blockchain.IntermediateRelayer)
 
 	if err != nil {
 		return nil, err

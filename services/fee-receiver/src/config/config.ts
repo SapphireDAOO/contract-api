@@ -26,6 +26,12 @@ const optionalAddress = z
   );
 
 const NetworkSection = z.object({
+  clef: z
+    .object({
+      endpoint: z.string().default(""),
+      feeSigner: z.string().default(""),
+    })
+    .default({ endpoint: "", feeSigner: "" }),
   rpc: z.object({ http: z.string(required).min(1, required) }, required),
   contracts: z.object(
     {
@@ -49,6 +55,8 @@ export type FeeReceiverConfig = {
   network: string;
   chain: Chain;
   rpcUrl: string;
+  clefEndpoint: string;
+  feeSigner?: Address;
   /** `contracts.paymentProcessor` — the intermediated processor. */
   intermediatedProcessor: Address;
   simpleProcessor: Address;
@@ -104,11 +112,18 @@ const parseConfig = (raw: unknown, path: string): FeeReceiverConfig => {
     );
   }
 
-  const { rpc, contracts } = section.data;
+  const { rpc, contracts, clef } = section.data;
+  if (clef.feeSigner && !isAddress(clef.feeSigner)) {
+    throw new Error(`config ${path}: networks.${name}.clef.feeSigner is not a valid address`);
+  }
   return {
     network: name,
     chain,
     rpcUrl: rpc.http,
+    clefEndpoint: clef.endpoint || "http://host.docker.internal:8550",
+    feeSigner: clef.feeSigner && clef.feeSigner.toLowerCase() !== zeroAddress
+      ? (clef.feeSigner as Address)
+      : undefined,
     intermediatedProcessor: contracts.paymentProcessor,
     simpleProcessor: contracts.simplePaymentProcessor,
     sweeper: contracts.sweeper,

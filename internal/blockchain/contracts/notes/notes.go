@@ -4,7 +4,7 @@ import (
 	"context"
 	"math/big"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/notes"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/common"
@@ -50,7 +50,7 @@ func (c *Notes) SetOpened(
 }
 
 func (c *Notes) send(ctx context.Context, data []byte) (*common.Hash, error) {
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.NotesRelayer)
 	if err != nil {
 		return nil, err
 	}

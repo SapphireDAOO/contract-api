@@ -1,4 +1,4 @@
-package blockchain
+package client
 
 import (
 	"context"
@@ -11,7 +11,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/rpc"
@@ -26,27 +25,25 @@ const (
 func (c *Client) TransactAndWait(
 	ctx context.Context, instance *bind.BoundContract, opts *bind.TransactOpts, data []byte,
 ) (*types.Transaction, *types.Receipt, error) {
-	for attempt := 1; ; attempt++ {
-		tx, err := c.sign(ctx, instance, opts, data)
-		if err != nil {
-			return nil, nil, err
-		}
-
-		receipt, sent, err := c.broadcast(ctx, tx)
-		if err == nil {
-			return tx, receipt, nil
-		}
-		if sent {
-			if ctx.Err() != nil && !errors.Is(err, ErrTxPending) {
-				err = fmt.Errorf("%w: %w", ErrTxPending, err)
-			}
-			return tx, nil, err
-		}
-
-		if !c.nonces.recover(err, tx.Nonce()) || attempt == 2 {
-			return nil, nil, err
-		}
+	tx, err := c.sign(ctx, instance, opts, data)
+	if err != nil {
+		return nil, nil, err
 	}
+
+	receipt, sent, err := c.broadcast(ctx, tx)
+	if err == nil {
+		return tx, receipt, nil
+	}
+
+	if sent {
+		if ctx.Err() != nil && !errors.Is(err, ErrTxPending) {
+			err = fmt.Errorf("%w: %w", ErrTxPending, err)
+		}
+		return tx, nil, err
+	}
+
+	c.nonceFor(opts.From).invalidate()
+	return nil, nil, err
 }
 
 func (c *Client) broadcast(ctx context.Context, tx *types.Transaction) (*types.Receipt, bool, error) {
@@ -112,20 +109,12 @@ func (c *Client) sign(
 		signOpts.Context = ctx
 	}
 
-	to := instance.Address()
-	gas, err := c.HTTP.EstimateGas(signOpts.Context, ethereum.CallMsg{
-		From:  opts.From,
-		To:    &to,
-		Value: opts.Value,
-		Data:  data,
-	})
-	if err != nil {
-		return nil, err
-	}
-	signOpts.GasLimit = gas
+	var (
+		err error
+		tx  *types.Transaction
+	)
 
-	var tx *types.Transaction
-	err = c.nonces.take(
+	err = c.nonceFor(opts.From).take(
 		func() (uint64, error) { return c.HTTP.PendingNonceAt(signOpts.Context, opts.From) },
 		func(nonce uint64) error {
 			signOpts.Nonce = new(big.Int).SetUint64(nonce)
@@ -134,9 +123,11 @@ func (c *Client) sign(
 			return err
 		},
 	)
+
 	if err != nil {
 		return nil, err
 	}
+
 	return tx, nil
 }
 

@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/paymentprocessorstorage"
 	"github.com/SapphireDAOO/contract-api/internal/discord"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"

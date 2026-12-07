@@ -4,8 +4,14 @@ network: ${NETWORK}
 networks:
   # Anvil/Hardhat on the host.
   local:
-    # Anvil's default account; the deployment above was made with it.
-    signerKey: "${LOCAL_CALLER}"
+    # Empty wallet addresses are placeholders until the Clef accounts are assigned.
+    # The endpoint defaults to http://host.docker.internal:8550.
+    clef:
+      endpoint: "${CLEF_ENDPOINT}"
+      intermediateRelayer: "${CLEF_INTERMEDIATE_RELAYER}"
+      notesRelayer: "${CLEF_NOTES_RELAYER}"
+      automator: "${CLEF_AUTOMATOR}"
+      feeSigner: "${CLEF_FEE_SIGNER}"
     rpc:
       http: "${LOCAL_RPC_URL}"
       ws: "${LOCAL_WSS}"
@@ -48,7 +54,12 @@ networks:
 
   # Base Sepolia.
   testnet:
-    signerKey: "${PASS}"
+    clef:
+      endpoint: "${CLEF_ENDPOINT}"
+      intermediateRelayer: "${CLEF_INTERMEDIATE_RELAYER}"
+      notesRelayer: "${CLEF_NOTES_RELAYER}"
+      automator: "${CLEF_AUTOMATOR}"
+      feeSigner: "${CLEF_FEE_SIGNER}"
     rpc:
       http: "${TEST_NET_RPC_URL}"
       ws: "${TEST_NET_WSS}"
@@ -93,7 +104,12 @@ networks:
 
   # Not deployed yet.
   mainnet:
-    signerKey: "${PASS}"
+    clef:
+      endpoint: "${CLEF_ENDPOINT}"
+      intermediateRelayer: "${CLEF_INTERMEDIATE_RELAYER}"
+      notesRelayer: "${CLEF_NOTES_RELAYER}"
+      automator: "${CLEF_AUTOMATOR}"
+      feeSigner: "${CLEF_FEE_SIGNER}"
     rpc:
       http: "${MAIN_NET_RPC_URL}"
       ws: "${MAIN_NET_WSS}"
@@ -117,7 +133,7 @@ networks:
       paymentAutomation: ""
       notes: ""
       sweeper: "${SWEEPER_CONTRACT}"
-      wrappedNative: "0x4200000000000000000000000000000000000006"
+      wrappedNative: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
     services:
       feeReceiver: "${FEE_RECEIVER_ADDRESS}"
     auth:

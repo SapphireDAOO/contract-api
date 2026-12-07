@@ -5,7 +5,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/simplepaymentprocessor"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
 	"github.com/ethereum/go-ethereum/common"

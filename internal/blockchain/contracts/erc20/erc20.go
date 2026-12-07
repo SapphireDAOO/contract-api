@@ -3,7 +3,7 @@ package erc20
 import (
 	"context"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/erc20"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/common"

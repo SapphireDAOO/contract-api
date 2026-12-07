@@ -1,7 +1,7 @@
 package multisig
 
 import (
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/multisig"
 	"github.com/SapphireDAOO/contract-api/internal/discord"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"

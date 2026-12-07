@@ -9,7 +9,7 @@ import (
 
 	"github.com/SapphireDAOO/contract-api/internal/api/handler"
 	"github.com/SapphireDAOO/contract-api/internal/auth"
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	"github.com/SapphireDAOO/contract-api/internal/blockchain/contracts/intermediatedpaymentprocessor"
 	"github.com/SapphireDAOO/contract-api/internal/blockchain/contracts/multisig"
 	"github.com/SapphireDAOO/contract-api/internal/blockchain/contracts/notes"
@@ -44,7 +44,7 @@ type dependencies struct {
 }
 
 func newDependencies(cfg *config.Config) (*dependencies, error) {
-	client, err := blockchain.NewClient(cfg.RPC, cfg.SignerKey)
+	client, err := blockchain.NewClient(cfg.RPC, cfg.Clef)
 	if err != nil {
 		return nil, err
 	}

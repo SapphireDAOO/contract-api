@@ -66,7 +66,7 @@ generated/            ts-proto stubs — do not edit
 src/
   config/env.ts       repo-root .env + ${VAR} expansion
   config/config.ts    config.yaml -> the resolved network
-  chain/keys.ts       private keys from the environment
+  chain/keys.ts       approval sponsor and stealth private keys from the environment
   chain/clients.ts    viem public/wallet clients
   fees/stealth.ts     EIP-5564 derive and restore
   fees/approval.ts    7702 delegation + sweeper approval
@@ -89,12 +89,15 @@ these keys are read from the selected section:
 | `contracts.simplePaymentProcessor` | Simple processor, for the digest |
 | `contracts.sweeper` | Approved for max uint256 of the fee token |
 | `contracts.wrappedNative` | Approved instead when the payment is native |
+| `clef.feeSigner` | Clef wallet that signs fee authorizations |
+| `clef.endpoint` | Clef JSON-RPC endpoint; defaults to `http://host.docker.internal:8550` |
 
 `sweeper` and `wrappedNative` are new and read only here; the Go API ignores
 them. Both may be empty — the service starts and warns, then fails the calls
 that need them.
 
-Secrets stay in the environment. The service loads the **repo-root `.env`** — the
+The fee-receiver keys (`SPONSOR`, `SPENDING`, `VIEWING`, and `RECEIVER_SEED`)
+are set in the **repo-root `.env`**. The service loads that file — the
 same file the Go API reads — because Bun only auto-loads a `.env` from the
 working directory, and this service runs from its own. A variable already set in
 the environment always wins over the file, and the file is skipped entirely when
@@ -102,10 +105,12 @@ the environment always wins over the file, and the file is skipped entirely when
 
 | Variable | Use |
 | --- | --- |
-| `SPONSOR` | Relayer key: sponsors the delegations and signs the fee authorization |
+| `SPONSOR` | Approval sponsor key for EIP-7702 transactions |
+| `CLEF_FEE_SIGNER` | Clef account address for fee authorizations; empty is a placeholder until configured |
+| `CLEF_ENDPOINT` | Optional Clef JSON-RPC endpoint override |
 | `SPENDING` / `VIEWING` | EIP-5564 keys the stealth addresses derive from |
 | `META_STEALTH_ADDRESS` | Stealth meta-address URI new receivers derive from |
-| `RECEIVER_SEED` | 32-byte hex secret the receivers' ephemeral keys are derived from, which makes retries idempotent. Keep it apart from the other keys; a leak links receivers to invoices but cannot spend from them |
+| `RECEIVER_SEED` | 32-byte hex secret the receivers' ephemeral keys are derived from, which makes retries idempotent. A leak links receivers to invoices but cannot spend from them |
 | `SWEEPER_CONTRACT` | Expanded into `contracts.sweeper` |
 | `GRPC_ADDRESS` | Listen address, default `127.0.0.1:50051` |
 | `CONFIG_PATH` | Override the path to `config.yaml` |

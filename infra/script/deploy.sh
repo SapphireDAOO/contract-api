@@ -4,7 +4,7 @@ set -euo pipefail
 infra_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 repo_dir="$(dirname -- "$infra_dir")"
 env_dir="${ENV_DIR:-$repo_dir}"
-env_files=(.env .env.api .env.feereceiver)
+env_files=(.env .env.api)
 
 ssh_user="${SSH_USER:-root}"
 sudo=""
@@ -28,7 +28,10 @@ fail() {
 
 env_value() {
   local key=$1 file
-  for file in "${env_files[@]}"; do
+  shift
+  local files=("$@")
+  ((${#files[@]} > 0)) || files=("${env_files[@]}")
+  for file in "${files[@]}"; do
     grep -E "^$key=" "$env_dir/$file" || true
   done | tail -n 1 | cut -d= -f2- | sed -E "s/^\"(.*)\"\$/\1/; s/^'(.*)'\$/\1/"
 }
@@ -41,15 +44,17 @@ check_env() {
   done
   ((${#problems[@]} == 0)) || fail "$(printf '%s\n' "${problems[@]}")"
 
-  for file in .env.api .env.feereceiver; do
+  for file in .env.api; do
     while IFS= read -r key; do
       problems+=("$file sets $key to an empty value, which overrides .env; fill it in or delete the line")
     done < <(grep -oE '^[A-Za-z_][A-Za-z0-9_]*=$' "$env_dir/$file" | tr -d '=')
   done
 
-  for key in NETWORK DOMAIN LETSENCRYPT_EMAIL FEE_RECEIVER_TOKEN \
-    PASS SPONSOR SPENDING VIEWING RECEIVER_SEED META_STEALTH_ADDRESS; do
+  for key in NETWORK DOMAIN LETSENCRYPT_EMAIL FEE_RECEIVER_TOKEN; do
     [[ -n "$(env_value "$key")" ]] || problems+=("$key is not set in any env file")
+  done
+  for key in SPONSOR SPENDING VIEWING RECEIVER_SEED META_STEALTH_ADDRESS; do
+    [[ -n "$(env_value "$key" .env)" ]] || problems+=("$key is not set in .env")
   done
 
   ((${#problems[@]} == 0)) || fail "$(printf '%s\n' "${problems[@]}")"
@@ -99,6 +104,7 @@ for env_file in "${env_files[@]}"; do
   remote "umask 077 && cat > $remote_dir_q/$env_file && chmod 600 $remote_dir_q/$env_file" \
     < "$env_dir/$env_file"
 done
+remote "rm -f $remote_dir_q/.env.feereceiver"
 
 remote "cd $remote_dir_q && $compose up -d --build --remove-orphans"
 

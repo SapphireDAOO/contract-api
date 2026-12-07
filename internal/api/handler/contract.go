@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	"github.com/SapphireDAOO/contract-api/internal/config"
 	"github.com/SapphireDAOO/contract-api/internal/httpx"
 	"github.com/SapphireDAOO/contract-api/internal/invoice"
@@ -52,15 +52,21 @@ func (h *ContractHandler) CreateInvoice(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	intermediatedOperatorAddress, err := h.PaymentProcessorStorage.GetIntermediatedPlatformsOperator()
+	res, err := h.PaymentProcessor.CreateInvoices(r.Context(), invoices)
 	if err != nil {
-		httpx.WriteHTTPErrorWithStatus(w, http.StatusInternalServerError, nil, "error fetching marketplace address: "+err.Error())
+		httpx.WriteMappedRevertError(w, err, "error creating meta invoice")
 		return
 	}
 
-	res, err := h.PaymentProcessor.CreateInvoices(r.Context(), invoices, *intermediatedOperatorAddress)
-	if err != nil {
-		httpx.WriteMappedRevertError(w, err, "error creating meta invoice")
+	if res.TxHash != nil {
+		w.WriteHeader(http.StatusAccepted)
+		if err := json.NewEncoder(w).Encode(map[string]any{
+			"status":         "pending",
+			"transactionUrl": h.txURL(res.TxHash.Hex()),
+			"invoices":       res.Invoices,
+		}); err != nil {
+			slog.Error("writing the pending meta invoice response failed", "txHash", res.TxHash.Hex(), "error", err)
+		}
 		return
 	}
 
@@ -154,20 +160,13 @@ func (h *ContractHandler) Refund(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *ContractHandler) CreateDispute(w http.ResponseWriter, r *http.Request) {
-	intermediatedOperatorAddress, err := h.PaymentProcessorStorage.GetIntermediatedPlatformsOperator()
-	if err != nil {
-		httpx.WriteHTTPErrorWithStatus(w, http.StatusInternalServerError, err,
-			"error fetching marketplace address")
-		return
-	}
-
 	id, err := parseBigInt("invoiceId", r.PathValue("invoiceId"))
 	if err != nil {
 		httpx.WriteHTTPErrorWithStatus(w, http.StatusBadRequest, err, "invalid request body")
 		return
 	}
 
-	txHash, err := h.PaymentProcessor.CreateDispute(r.Context(), id, *intermediatedOperatorAddress)
+	txHash, err := h.PaymentProcessor.CreateDispute(r.Context(), id)
 
 	if err != nil {
 		httpx.WriteMappedRevertError(w, err, "Error sending transaction")

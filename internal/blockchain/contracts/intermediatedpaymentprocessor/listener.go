@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/intermediatedpaymentprocessor"
 	"github.com/SapphireDAOO/contract-api/internal/config"
 	"github.com/ethereum/go-ethereum"

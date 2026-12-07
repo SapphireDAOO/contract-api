@@ -3,7 +3,7 @@ package paymentautomation
 import (
 	"context"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/paymentautomation"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
@@ -39,7 +39,7 @@ func (c *PaymentAutomation) ProcessDueTasks(ctx context.Context) (*types.Receipt
 		return nil, ErrNotInitialized
 	}
 
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.Automator)
 	if err != nil {
 		return nil, err
 	}
@@ -54,6 +54,7 @@ func (c *PaymentAutomation) ProcessDueTasks(ctx context.Context) (*types.Receipt
 	if err != nil {
 		return nil, err
 	}
+
 	auth.GasLimit = max(estimate, minProcessDueTasksGas)
 
 	tx, err := c.client.Transact(c.instance, auth, data)
@@ -61,5 +62,6 @@ func (c *PaymentAutomation) ProcessDueTasks(ctx context.Context) (*types.Receipt
 		return nil, err
 	}
 
+	// use the send function
 	return bind.WaitMined(ctx, c.client.HTTP, tx.Hash())
 }

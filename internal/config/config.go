@@ -32,7 +32,7 @@ const (
 // Config is the resolved settings for the selected network.
 type Config struct {
 	Network   string
-	SignerKey string
+	Clef      Clef
 	RPC       RPC
 	URLs      URLs
 	Tokens    Tokens
@@ -48,7 +48,7 @@ type file struct {
 }
 
 type network struct {
-	SignerKey string            `yaml:"signerKey"`
+	Clef      Clef              `yaml:"clef"`
 	RPC       RPC               `yaml:"rpc"`
 	URLs      URLs              `yaml:"urls"`
 	Tokens    Tokens            `yaml:"tokens"`
@@ -97,7 +97,8 @@ func Load(path string) (*Config, error) {
 		selected.RPC.DialTimeout = defaultDialTimeout
 	}
 
-	if err := validateSignerKey(selected.SignerKey); err != nil {
+	selected.Clef.defaults()
+	if err := selected.Clef.validate(); err != nil {
 		return nil, fmt.Errorf("config %s: networks.%s.%w", path, name, err)
 	}
 	if err := selected.RPC.validate(); err != nil {
@@ -121,7 +122,7 @@ func Load(path string) (*Config, error) {
 
 	return &Config{
 		Network:   name,
-		SignerKey: selected.SignerKey,
+		Clef:      selected.Clef,
 		RPC:       selected.RPC,
 		URLs:      selected.URLs,
 		Tokens:    selected.Tokens,

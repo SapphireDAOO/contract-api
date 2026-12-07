@@ -1,7 +1,7 @@
 package intermediatedpaymentprocessor
 
 import (
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/intermediatedpaymentprocessor"
 	"github.com/SapphireDAOO/contract-api/internal/callback"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind/v2"
@@ -9,8 +9,9 @@ import (
 )
 
 type InvoiceResponse struct {
-	Url           string  `json:"url"`
-	MetaInvoiceId *string `json:"-"`
+	Url           string       `json:"url"`
+	MetaInvoiceId *string      `json:"-"`
+	TxHash        *common.Hash `json:"-"`
 	Invoices      map[string]struct {
 		Seller    string `json:"seller"`
 		InvoiceId string `json:"invoiceId"`

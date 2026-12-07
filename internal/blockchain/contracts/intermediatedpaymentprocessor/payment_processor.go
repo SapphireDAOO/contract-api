@@ -8,9 +8,8 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/SapphireDAOO/contract-api/internal/blockchain"
+	blockchain "github.com/SapphireDAOO/contract-api/internal/blockchain/client"
 	gen "github.com/SapphireDAOO/contract-api/internal/blockchain/gen/intermediatedpaymentprocessor"
-	"github.com/SapphireDAOO/contract-api/internal/blockchain/tx"
 	"github.com/SapphireDAOO/contract-api/internal/callback"
 	"github.com/SapphireDAOO/contract-api/internal/invoice"
 	"github.com/SapphireDAOO/contract-api/internal/revert"
@@ -58,7 +57,7 @@ func (c *PaymentProcessor) CreateInvoice(
 		return response, nil
 	}
 
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +119,6 @@ func (c *PaymentProcessor) invoiceExists(ctx context.Context, invoiceId string) 
 func (c *PaymentProcessor) CreateInvoices(
 	ctx context.Context,
 	param []gen.IIntermediatedPaymentProcessorInvoiceCreationParam,
-	intermediatedOperatorAddress common.Address,
 ) (*InvoiceResponse, error) {
 	if len(param) < 2 {
 		return nil, ErrMultipleInvoicesExpected
@@ -137,25 +135,32 @@ func (c *PaymentProcessor) CreateInvoices(
 
 	data := c.contract.PackCreateMetaInvoice(param)
 
-	response, err := tx.SimulateAndBroadcast(ctx,
-		c.instance, c.client, intermediatedOperatorAddress, *c.address, data)
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
+	if err != nil {
+		return nil, err
+	}
+	auth.Context = ctx
 
+	sent, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
+	if errors.Is(err, blockchain.ErrTxPending) {
+		slog.Warn("stopped waiting for the meta invoice creation, it is still in flight",
+			"txHash", sent.Hash().Hex(), "reason", err)
+		hash := sent.Hash()
+		return &InvoiceResponse{
+			TxHash:   &hash,
+			Invoices: invoices,
+		}, nil
+	}
 	if err != nil {
 		return nil, err
 	}
 
-	if response.Result == nil {
-		result, err := c.metaInvoiceIDFromLogs(response.Receipt)
-		if err != nil {
-			return nil, err
-		}
-		return &InvoiceResponse{
-			MetaInvoiceId: result,
-			Invoices:      invoices,
-		}, nil
+	id, err := c.metaInvoiceIDFromLogs(receipt)
+	if err != nil {
+		return nil, err
 	}
 	return &InvoiceResponse{
-		MetaInvoiceId: response.Result,
+		MetaInvoiceId: id,
 		Invoices:      invoices,
 	}, nil
 }
@@ -183,26 +188,37 @@ func (c *PaymentProcessor) metaInvoiceIDFromLogs(receipt *types.Receipt) (*strin
 }
 
 func (c *PaymentProcessor) CreateDispute(
-	ctx context.Context, invoiceId *big.Int, intermediatedOperatorAddress common.Address,
+	ctx context.Context, invoiceId *big.Int,
 ) (*common.Hash, error) {
 	ctx, cancel := context.WithTimeout(ctx, disputeTimeout)
 	defer cancel()
 
 	data := c.contract.PackCreateDispute(invoiceId)
 
-	response, err := tx.SimulateAndBroadcast(ctx, c.instance, c.client, intermediatedOperatorAddress, *c.address, data)
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
+	if err != nil {
+		return nil, err
+	}
+	auth.Context = ctx
 
+	sent, receipt, err := c.client.TransactAndWait(ctx, c.instance, auth, data)
+	if errors.Is(err, blockchain.ErrTxPending) {
+		slog.Warn("stopped waiting for the dispute creation, it is still in flight",
+			"txHash", sent.Hash().Hex(), "reason", err)
+		hash := sent.Hash()
+		return &hash, nil
+	}
 	if err != nil {
 		return nil, err
 	}
 
-	return &response.Receipt.TxHash, nil
+	return &receipt.TxHash, nil
 }
 
 func (c *PaymentProcessor) HandleDispute(
 	ctx context.Context, invoiceId *big.Int, action blockchain.MarketplaceAction, sellersShare *big.Int,
 ) (*common.Hash, error) {
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
 
 	if sellersShare == nil {
 		sellersShare = big.NewInt(0)
@@ -253,7 +269,7 @@ func (c *PaymentProcessor) HandleDispute(
 }
 
 func (c *PaymentProcessor) Cancel(ctx context.Context, invoiceId *big.Int) (*common.Hash, error) {
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
 
 	if err != nil {
 		return nil, err
@@ -281,7 +297,7 @@ func (c *PaymentProcessor) Cancel(ctx context.Context, invoiceId *big.Int) (*com
 }
 
 func (c *PaymentProcessor) Refund(ctx context.Context, invoiceId *big.Int, refundShare *big.Int) (*common.Hash, error) {
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
 
 	if err != nil {
 		return nil, err
@@ -316,7 +332,7 @@ type ReleaseResult struct {
 }
 
 func (c *PaymentProcessor) Release(ctx context.Context, invoiceId *big.Int) (*ReleaseResult, error) {
-	auth, err := c.client.Auth()
+	auth, err := c.client.Auth(blockchain.IntermediateRelayer)
 	if err != nil {
 		return nil, err
 	}

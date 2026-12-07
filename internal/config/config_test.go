@@ -14,7 +14,12 @@ const validFile = `
 network: sepolia
 networks:
   sepolia:
-    signerKey: "0x4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"
+    clef:
+      endpoint: ""
+      intermediateRelayer: "0x1111111111111111111111111111111111111111"
+      notesRelayer: "0x2222222222222222222222222222222222222222"
+      automator: "0x3333333333333333333333333333333333333333"
+      feeSigner: "0x4444444444444444444444444444444444444444"
     rpc:
       http: https://sepolia.example.com/v3/key
       ws: wss://sepolia.example.com/v3/key
@@ -44,7 +49,12 @@ networks:
     services:
       feeReceiver: fee-receiver:50051
   mainnet:
-    signerKey: "0x4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"
+    clef:
+      endpoint: ""
+      intermediateRelayer: "0x1111111111111111111111111111111111111111"
+      notesRelayer: "0x2222222222222222222222222222222222222222"
+      automator: "0x3333333333333333333333333333333333333333"
+      feeSigner: "0x4444444444444444444444444444444444444444"
     rpc:
       http: https://mainnet.example.com/v3/key
       ws: wss://mainnet.example.com/v3/key
@@ -85,6 +95,12 @@ func TestLoad(t *testing.T) {
 
 	if cfg.Network != "sepolia" {
 		t.Errorf("Network = %q, want sepolia", cfg.Network)
+	}
+	if cfg.Clef.Endpoint != DefaultClefEndpoint {
+		t.Errorf("Clef.Endpoint = %q, want the default", cfg.Clef.Endpoint)
+	}
+	if cfg.Clef.IntermediateRelayer != "0x1111111111111111111111111111111111111111" {
+		t.Errorf("Clef.IntermediateRelayer = %q", cfg.Clef.IntermediateRelayer)
 	}
 	if cfg.RPC.HTTP != "https://sepolia.example.com/v3/key" {
 		t.Errorf("RPC.HTTP = %q", cfg.RPC.HTTP)
@@ -177,11 +193,11 @@ func TestLoadErrors(t *testing.T) {
 			wantErr: "parsing config",
 		},
 		{
-			name: "invalid signer key",
+			name: "invalid Clef address",
 			mutate: func(s string) string {
-				return strings.Replace(s, `"0x4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"`, `"0xdead"`, 1)
+				return strings.Replace(s, `intermediateRelayer: "0x1111111111111111111111111111111111111111"`, `intermediateRelayer: "0xdead"`, 1)
 			},
-			wantErr: "signerKey must be 32 bytes of hex",
+			wantErr: "clef.intermediateRelayer is not a valid address",
 		},
 		{
 			name: "invalid rpc",
@@ -253,7 +269,7 @@ func TestLoadErrorsNameTheFileAndNetwork(t *testing.T) {
 	t.Setenv(NetworkEnv, "")
 
 	contents := strings.Replace(validFile,
-		`"0x4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"`, `"0xdead"`, 1)
+		`intermediateRelayer: "0x1111111111111111111111111111111111111111"`, `intermediateRelayer: "0xdead"`, 1)
 	path := writeConfig(t, contents)
 
 	_, err := Load(path)
@@ -332,8 +348,8 @@ func TestRepositoryConfigStructure(t *testing.T) {
 	}
 	for name, network := range parsed.Networks {
 		t.Run(name, func(t *testing.T) {
-			if network.SignerKey == "" {
-				t.Error("signerKey is missing")
+			if network.Clef.IntermediateRelayer == "" || network.Clef.NotesRelayer == "" || network.Clef.Automator == "" || network.Clef.FeeSigner == "" {
+				t.Error("Clef wallet placeholders are missing")
 			}
 			if network.RPC.HTTP == "" || network.RPC.WS == "" {
 				t.Error("rpc.http and rpc.ws are both required")

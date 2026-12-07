@@ -16,6 +16,11 @@ Platform fees are handled by a separate [fee-receiver service](services/fee-rece
 
 Contract addresses and network settings live in [`config.yaml`](config.yaml), with one section per network (`local`, `testnet`, `mainnet`).
 
+The intermediate processor relayer, notes relayer, and automator use separate Clef accounts. Set `CLEF_INTERMEDIATE_RELAYER`, `CLEF_NOTES_RELAYER`, and `CLEF_AUTOMATOR` to their addresses, plus `CLEF_ENDPOINT` if Clef is not reachable at the default `http://host.docker.internal:8550`. Empty addresses are placeholders and signing fails until they are configured. Clef must allow these transaction requests for the selected chain.
+
+The fee-receiver service uses `CLEF_FEE_SIGNER` for fee authorization signatures. That address must match the fee signer configured in the payment processor contracts. The EIP-7702 approval sponsor still uses `SPONSOR` until Clef can preserve the authorization list in those transactions.
+
+
 ## Authentication
 
 Users sign in with their wallet (Sign-In with Ethereum) to use the notes endpoints.
@@ -51,7 +56,7 @@ sequenceDiagram
     API->>BC: 2. Check the invoice can take fee receivers
     API->>FR: 3. Ask for fee receivers
     FR->>FR: 4. EIP-5564: derive a stealth address per receiver
-    FR->>FR: 5. EIP-191: relayer signs the receivers for this invoice
+    FR->>FR: 5. EIP-191: Clef fee signer signs the receivers for this invoice
     FR-->>API: addresses + signature
     API-->>C: 6. addresses + signature
     FR->>BC: 7. In the background, EIP-7702 + ERC-7710: one sponsored tx turns<br/>each address into a smart account and approves the Sweeper

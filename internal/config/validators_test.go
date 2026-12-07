@@ -25,48 +25,6 @@ func requireErr(t *testing.T, err error, wantErr string) {
 	}
 }
 
-func TestValidateSignerKey(t *testing.T) {
-	const key = "4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"
-
-	tests := []struct {
-		name    string
-		key     string
-		wantErr string
-	}{
-		{name: "bare hex", key: key},
-		{name: "0x prefixed", key: "0x" + key},
-		{name: "surrounding whitespace is trimmed", key: "  " + key + "  "},
-		{name: "uppercase hex", key: strings.ToUpper(key)},
-		{name: "empty", key: "", wantErr: "signerKey is required"},
-		{name: "whitespace only", key: "   ", wantErr: "signerKey is required"},
-		{name: "just the prefix", key: "0x", wantErr: "signerKey is required"},
-		{name: "too short", key: key[:63], wantErr: "must be 32 bytes of hex"},
-		{name: "too long", key: key + "0", wantErr: "must be 32 bytes of hex"},
-		{
-			name:    "right length but not hex",
-			key:     strings.Repeat("z", 64),
-			wantErr: "not valid hex",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			requireErr(t, validateSignerKey(tt.key), tt.wantErr)
-		})
-	}
-}
-
-func TestValidateSignerKeyReportsTheLength(t *testing.T) {
-	err := validateSignerKey("0xdeadbeef")
-
-	if err == nil {
-		t.Fatal("validateSignerKey returned nil, want an error")
-	}
-	if !strings.Contains(err.Error(), "8 characters") {
-		t.Errorf("error = %q, want it to state the length seen", err)
-	}
-}
-
 func TestRPCValidate(t *testing.T) {
 	valid := RPC{
 		HTTP:        "https://mainnet.example.com/v3/key",

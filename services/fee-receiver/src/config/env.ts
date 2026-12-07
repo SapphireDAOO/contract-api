@@ -4,13 +4,11 @@ import { logger } from "../logger";
 
 // Bun only auto-loads a .env from the working directory, not the repo root.
 const DEFAULT_ENV_PATH = resolve(import.meta.dir, "../../../../.env");
-const SERVICE_ENV_PATH = resolve(import.meta.dir, "../../../../.env.feereceiver");
 
 let loaded = false;
 
 export const loadRootEnv = (
   path: string = DEFAULT_ENV_PATH,
-  servicePath: string = SERVICE_ENV_PATH,
 ): void => {
   if (loaded) return;
   loaded = true;
@@ -22,7 +20,6 @@ export const loadRootEnv = (
   if (error) {
     logger.warn("no .env file; relying on the ambient environment", { path });
   }
-  dotenv.config({ path: servicePath, quiet: true });
 };
 
 /** Go's os.ExpandEnv: `$VAR` and `${VAR}`, with an unset name expanding to "". */
