@@ -108,9 +108,6 @@ func (c *Multisig) buildEmbed(ctx context.Context, vLog *types.Log) (*discord.Em
 			fmt.Sprintf("%s proposed %s on %s.",
 				c.addressLink(event.Proposer), actionName(act), c.targetName(act, event.Target)))
 		lines = append(lines, actionArgLines(act)...)
-		if event.Value != nil && event.Value.Sign() > 0 {
-			lines = append(lines, fmt.Sprintf("It sends **%s** along with the call.", formatEth(event.Value)))
-		}
 		lines = append(lines, proposalLine(event.TxHash)+fmt.Sprintf(" (nonce %s)", event.Nonce))
 
 	case approvalAddedTopic:

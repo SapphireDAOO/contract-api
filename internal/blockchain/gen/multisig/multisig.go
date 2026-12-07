@@ -27,7 +27,6 @@ var (
 // IMultiSigTransaction is an auto generated low-level Go binding around an user-defined struct.
 type IMultiSigTransaction struct {
 	Target        common.Address
-	Value         *big.Int
 	Data          []byte
 	Nonce         *big.Int
 	Status        uint8
@@ -36,7 +35,7 @@ type IMultiSigTransaction struct {
 
 // MultisigMetaData contains all meta data concerning the Multisig contract.
 var MultisigMetaData = bind.MetaData{
-	ABI: "[{\"inputs\":[{\"internalType\":\"address[]\",\"name\":\"_initialSigners\",\"type\":\"address[]\"},{\"internalType\":\"uint256\",\"name\":\"_initialThreshold\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyASigner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AlreadyApproved\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AlreadyApprovedByThisSigner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AlreadyExecuted\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExecutionFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InsufficientSigners\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTarget\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidThreshold\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotASigner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotSelf\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotSigner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"SignerCountBelowThreshold\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ThresholdCannotBeZero\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransactionDoesNotExist\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransactionNotApproved\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransactionNotProposed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransactionNotProposedOrApproved\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"approver\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"approvalCount\",\"type\":\"uint256\"}],\"name\":\"ApprovalAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"SignerAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"SignerRemoved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldThreshold\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newThreshold\",\"type\":\"uint256\"}],\"name\":\"ThresholdUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"}],\"name\":\"TransactionApproved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"}],\"name\":\"TransactionCanceled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"executor\",\"type\":\"address\"}],\"name\":\"TransactionExecuted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"target\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"nonce\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"}],\"name\":\"TransactionProposed\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_signer\",\"type\":\"address\"}],\"name\":\"addSigner\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_txHash\",\"type\":\"bytes32\"}],\"name\":\"approveTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_txHash\",\"type\":\"bytes32\"}],\"name\":\"cancelTransaction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_txHash\",\"type\":\"bytes32\"}],\"name\":\"executeTransaction\",\"outputs\":[{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getNonce\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getSignerCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getThreshold\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_txHash\",\"type\":\"bytes32\"}],\"name\":\"getTransaction\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"target\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"uint256\",\"name\":\"nonce\",\"type\":\"uint256\"},{\"internalType\":\"uint8\",\"name\":\"status\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"approvalCount\",\"type\":\"uint256\"}],\"internalType\":\"structIMultiSig.Transaction\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_txHash\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_signer\",\"type\":\"address\"}],\"name\":\"hasApproved\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_account\",\"type\":\"address\"}],\"name\":\"isSigner\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_target\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"_data\",\"type\":\"bytes\"}],\"name\":\"proposeTransaction\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"txHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_signer\",\"type\":\"address\"}],\"name\":\"removeSigner\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_newThreshold\",\"type\":\"uint256\"}],\"name\":\"updateThreshold\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]",
+	ABI: "[{\"type\":\"constructor\",\"inputs\":[{\"name\":\"_initialSigners\",\"type\":\"address[]\",\"internalType\":\"address[]\"},{\"name\":\"_initialThreshold\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"addSigner\",\"inputs\":[{\"name\":\"_signer\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"approveTransaction\",\"inputs\":[{\"name\":\"_txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"cancelTransaction\",\"inputs\":[{\"name\":\"_txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"executeTransaction\",\"inputs\":[{\"name\":\"_txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"},{\"name\":\"_approvers\",\"type\":\"address[]\",\"internalType\":\"address[]\"}],\"outputs\":[{\"name\":\"\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"getNonce\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getSignerCount\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getThreshold\",\"inputs\":[],\"outputs\":[{\"name\":\"\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"getTransaction\",\"inputs\":[{\"name\":\"_txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"outputs\":[{\"name\":\"\",\"type\":\"tuple\",\"internalType\":\"structIMultiSig.Transaction\",\"components\":[{\"name\":\"target\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"data\",\"type\":\"bytes\",\"internalType\":\"bytes\"},{\"name\":\"nonce\",\"type\":\"uint256\",\"internalType\":\"uint256\"},{\"name\":\"status\",\"type\":\"uint8\",\"internalType\":\"uint8\"},{\"name\":\"approvalCount\",\"type\":\"uint256\",\"internalType\":\"uint256\"}]}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"hasApproved\",\"inputs\":[{\"name\":\"_txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"},{\"name\":\"_signer\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"isSigner\",\"inputs\":[{\"name\":\"_account\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[{\"name\":\"\",\"type\":\"bool\",\"internalType\":\"bool\"}],\"stateMutability\":\"view\"},{\"type\":\"function\",\"name\":\"proposeTransaction\",\"inputs\":[{\"name\":\"_target\",\"type\":\"address\",\"internalType\":\"address\"},{\"name\":\"_data\",\"type\":\"bytes\",\"internalType\":\"bytes\"}],\"outputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"internalType\":\"bytes32\"}],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"removeSigner\",\"inputs\":[{\"name\":\"_signer\",\"type\":\"address\",\"internalType\":\"address\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"function\",\"name\":\"updateThreshold\",\"inputs\":[{\"name\":\"_newThreshold\",\"type\":\"uint256\",\"internalType\":\"uint256\"}],\"outputs\":[],\"stateMutability\":\"nonpayable\"},{\"type\":\"event\",\"name\":\"ApprovalAdded\",\"inputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"},{\"name\":\"approver\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"approvalCount\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"SignerAdded\",\"inputs\":[{\"name\":\"signer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"SignerRemoved\",\"inputs\":[{\"name\":\"signer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"ThresholdUpdated\",\"inputs\":[{\"name\":\"oldThreshold\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"newThreshold\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransactionApproved\",\"inputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransactionCanceled\",\"inputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransactionExecuted\",\"inputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"},{\"name\":\"executor\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"event\",\"name\":\"TransactionProposed\",\"inputs\":[{\"name\":\"txHash\",\"type\":\"bytes32\",\"indexed\":true,\"internalType\":\"bytes32\"},{\"name\":\"target\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"},{\"name\":\"data\",\"type\":\"bytes\",\"indexed\":false,\"internalType\":\"bytes\"},{\"name\":\"nonce\",\"type\":\"uint256\",\"indexed\":false,\"internalType\":\"uint256\"},{\"name\":\"proposer\",\"type\":\"address\",\"indexed\":true,\"internalType\":\"address\"}],\"anonymous\":false},{\"type\":\"error\",\"name\":\"AlreadyASigner\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"AlreadyApprovedByThisSigner\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ApproversNotSorted\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InsufficientSigners\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidApprover\",\"inputs\":[{\"name\":\"approver\",\"type\":\"address\",\"internalType\":\"address\"}]},{\"type\":\"error\",\"name\":\"InvalidSigner\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidTarget\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"InvalidThreshold\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotASigner\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotSelf\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"NotSigner\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"SignerCountBelowThreshold\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"ThresholdCannotBeZero\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"TransactionDoesNotExist\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"TransactionNotApproved\",\"inputs\":[]},{\"type\":\"error\",\"name\":\"TransactionNotProposedOrApproved\",\"inputs\":[]}]",
 	ID:  "Multisig",
 }
 
@@ -109,11 +108,11 @@ func (multisig *Multisig) PackCancelTransaction(txHash [32]byte) []byte {
 }
 
 // PackExecuteTransaction is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0xc69ed5f2.
+// the contract method with ID 0x1b6339b4.
 //
-// Solidity: function executeTransaction(bytes32 _txHash) returns(bytes)
-func (multisig *Multisig) PackExecuteTransaction(txHash [32]byte) []byte {
-	enc, err := multisig.abi.Pack("executeTransaction", txHash)
+// Solidity: function executeTransaction(bytes32 _txHash, address[] _approvers) returns(bytes)
+func (multisig *Multisig) PackExecuteTransaction(txHash [32]byte, approvers []common.Address) []byte {
+	enc, err := multisig.abi.Pack("executeTransaction", txHash, approvers)
 	if err != nil {
 		panic(err)
 	}
@@ -121,9 +120,9 @@ func (multisig *Multisig) PackExecuteTransaction(txHash [32]byte) []byte {
 }
 
 // UnpackExecuteTransaction is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0xc69ed5f2.
+// from invoking the contract method with ID 0x1b6339b4.
 //
-// Solidity: function executeTransaction(bytes32 _txHash) returns(bytes)
+// Solidity: function executeTransaction(bytes32 _txHash, address[] _approvers) returns(bytes)
 func (multisig *Multisig) UnpackExecuteTransaction(data []byte) ([]byte, error) {
 	out, err := multisig.abi.Unpack("executeTransaction", data)
 	if err != nil {
@@ -211,7 +210,7 @@ func (multisig *Multisig) UnpackGetThreshold(data []byte) (*big.Int, error) {
 // PackGetTransaction is the Go binding used to pack the parameters required for calling
 // the contract method with ID 0x4aae13ca.
 //
-// Solidity: function getTransaction(bytes32 _txHash) view returns((address,uint256,bytes,uint256,uint8,uint256))
+// Solidity: function getTransaction(bytes32 _txHash) view returns((address,bytes,uint256,uint8,uint256))
 func (multisig *Multisig) PackGetTransaction(txHash [32]byte) []byte {
 	enc, err := multisig.abi.Pack("getTransaction", txHash)
 	if err != nil {
@@ -223,7 +222,7 @@ func (multisig *Multisig) PackGetTransaction(txHash [32]byte) []byte {
 // UnpackGetTransaction is the Go binding that unpacks the parameters returned
 // from invoking the contract method with ID 0x4aae13ca.
 //
-// Solidity: function getTransaction(bytes32 _txHash) view returns((address,uint256,bytes,uint256,uint8,uint256))
+// Solidity: function getTransaction(bytes32 _txHash) view returns((address,bytes,uint256,uint8,uint256))
 func (multisig *Multisig) UnpackGetTransaction(data []byte) (IMultiSigTransaction, error) {
 	out, err := multisig.abi.Unpack("getTransaction", data)
 	if err != nil {
@@ -284,11 +283,11 @@ func (multisig *Multisig) UnpackIsSigner(data []byte) (bool, error) {
 }
 
 // PackProposeTransaction is the Go binding used to pack the parameters required for calling
-// the contract method with ID 0x5e90852d.
+// the contract method with ID 0x6e14509e.
 //
-// Solidity: function proposeTransaction(address _target, uint256 _value, bytes _data) returns(bytes32 txHash)
-func (multisig *Multisig) PackProposeTransaction(target common.Address, value *big.Int, data []byte) []byte {
-	enc, err := multisig.abi.Pack("proposeTransaction", target, value, data)
+// Solidity: function proposeTransaction(address _target, bytes _data) returns(bytes32 txHash)
+func (multisig *Multisig) PackProposeTransaction(target common.Address, data []byte) []byte {
+	enc, err := multisig.abi.Pack("proposeTransaction", target, data)
 	if err != nil {
 		panic(err)
 	}
@@ -296,9 +295,9 @@ func (multisig *Multisig) PackProposeTransaction(target common.Address, value *b
 }
 
 // UnpackProposeTransaction is the Go binding that unpacks the parameters returned
-// from invoking the contract method with ID 0x5e90852d.
+// from invoking the contract method with ID 0x6e14509e.
 //
-// Solidity: function proposeTransaction(address _target, uint256 _value, bytes _data) returns(bytes32 txHash)
+// Solidity: function proposeTransaction(address _target, bytes _data) returns(bytes32 txHash)
 func (multisig *Multisig) UnpackProposeTransaction(data []byte) ([32]byte, error) {
 	out, err := multisig.abi.Unpack("proposeTransaction", data)
 	if err != nil {
@@ -627,7 +626,6 @@ func (multisig *Multisig) UnpackTransactionExecutedEvent(log *types.Log) (*Multi
 type MultisigTransactionProposed struct {
 	TxHash   [32]byte
 	Target   common.Address
-	Value    *big.Int
 	Data     []byte
 	Nonce    *big.Int
 	Proposer common.Address
@@ -644,7 +642,7 @@ func (MultisigTransactionProposed) ContractEventName() string {
 // UnpackTransactionProposedEvent is the Go binding that unpacks the event data emitted
 // by contract.
 //
-// Solidity: event TransactionProposed(bytes32 indexed txHash, address indexed target, uint256 value, bytes data, uint256 nonce, address indexed proposer)
+// Solidity: event TransactionProposed(bytes32 indexed txHash, address indexed target, bytes data, uint256 nonce, address indexed proposer)
 func (multisig *Multisig) UnpackTransactionProposedEvent(log *types.Log) (*MultisigTransactionProposed, error) {
 	event := "TransactionProposed"
 	if log.Topics[0] != multisig.abi.Events[event].ID {
@@ -675,20 +673,20 @@ func (multisig *Multisig) UnpackError(raw []byte) (any, error) {
 	if bytes.Equal(raw[:4], multisig.abi.Errors["AlreadyASigner"].ID.Bytes()[:4]) {
 		return multisig.UnpackAlreadyASignerError(raw[4:])
 	}
-	if bytes.Equal(raw[:4], multisig.abi.Errors["AlreadyApproved"].ID.Bytes()[:4]) {
-		return multisig.UnpackAlreadyApprovedError(raw[4:])
-	}
 	if bytes.Equal(raw[:4], multisig.abi.Errors["AlreadyApprovedByThisSigner"].ID.Bytes()[:4]) {
 		return multisig.UnpackAlreadyApprovedByThisSignerError(raw[4:])
 	}
-	if bytes.Equal(raw[:4], multisig.abi.Errors["AlreadyExecuted"].ID.Bytes()[:4]) {
-		return multisig.UnpackAlreadyExecutedError(raw[4:])
-	}
-	if bytes.Equal(raw[:4], multisig.abi.Errors["ExecutionFailed"].ID.Bytes()[:4]) {
-		return multisig.UnpackExecutionFailedError(raw[4:])
+	if bytes.Equal(raw[:4], multisig.abi.Errors["ApproversNotSorted"].ID.Bytes()[:4]) {
+		return multisig.UnpackApproversNotSortedError(raw[4:])
 	}
 	if bytes.Equal(raw[:4], multisig.abi.Errors["InsufficientSigners"].ID.Bytes()[:4]) {
 		return multisig.UnpackInsufficientSignersError(raw[4:])
+	}
+	if bytes.Equal(raw[:4], multisig.abi.Errors["InvalidApprover"].ID.Bytes()[:4]) {
+		return multisig.UnpackInvalidApproverError(raw[4:])
+	}
+	if bytes.Equal(raw[:4], multisig.abi.Errors["InvalidSigner"].ID.Bytes()[:4]) {
+		return multisig.UnpackInvalidSignerError(raw[4:])
 	}
 	if bytes.Equal(raw[:4], multisig.abi.Errors["InvalidTarget"].ID.Bytes()[:4]) {
 		return multisig.UnpackInvalidTargetError(raw[4:])
@@ -716,9 +714,6 @@ func (multisig *Multisig) UnpackError(raw []byte) (any, error) {
 	}
 	if bytes.Equal(raw[:4], multisig.abi.Errors["TransactionNotApproved"].ID.Bytes()[:4]) {
 		return multisig.UnpackTransactionNotApprovedError(raw[4:])
-	}
-	if bytes.Equal(raw[:4], multisig.abi.Errors["TransactionNotProposed"].ID.Bytes()[:4]) {
-		return multisig.UnpackTransactionNotProposedError(raw[4:])
 	}
 	if bytes.Equal(raw[:4], multisig.abi.Errors["TransactionNotProposedOrApproved"].ID.Bytes()[:4]) {
 		return multisig.UnpackTransactionNotProposedOrApprovedError(raw[4:])
@@ -749,29 +744,6 @@ func (multisig *Multisig) UnpackAlreadyASignerError(raw []byte) (*MultisigAlread
 	return out, nil
 }
 
-// MultisigAlreadyApproved represents a AlreadyApproved error raised by the Multisig contract.
-type MultisigAlreadyApproved struct {
-}
-
-// ErrorID returns the hash of canonical representation of the error's signature.
-//
-// Solidity: error AlreadyApproved()
-func MultisigAlreadyApprovedErrorID() common.Hash {
-	return common.HexToHash("0x101f817a2457b2fcd2728e709f840e8180b3b74a761c9cbd09a4fa605a43f8b1")
-}
-
-// UnpackAlreadyApprovedError is the Go binding used to decode the provided
-// error data into the corresponding Go error struct.
-//
-// Solidity: error AlreadyApproved()
-func (multisig *Multisig) UnpackAlreadyApprovedError(raw []byte) (*MultisigAlreadyApproved, error) {
-	out := new(MultisigAlreadyApproved)
-	if err := multisig.abi.UnpackIntoInterface(out, "AlreadyApproved", raw); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // MultisigAlreadyApprovedByThisSigner represents a AlreadyApprovedByThisSigner error raised by the Multisig contract.
 type MultisigAlreadyApprovedByThisSigner struct {
 }
@@ -795,47 +767,24 @@ func (multisig *Multisig) UnpackAlreadyApprovedByThisSignerError(raw []byte) (*M
 	return out, nil
 }
 
-// MultisigAlreadyExecuted represents a AlreadyExecuted error raised by the Multisig contract.
-type MultisigAlreadyExecuted struct {
+// MultisigApproversNotSorted represents a ApproversNotSorted error raised by the Multisig contract.
+type MultisigApproversNotSorted struct {
 }
 
 // ErrorID returns the hash of canonical representation of the error's signature.
 //
-// Solidity: error AlreadyExecuted()
-func MultisigAlreadyExecutedErrorID() common.Hash {
-	return common.HexToHash("0x0dc1019765b80bb1e4e23ed4c31a7dc3f145102e4eff519fd013f6b295eb56f7")
+// Solidity: error ApproversNotSorted()
+func MultisigApproversNotSortedErrorID() common.Hash {
+	return common.HexToHash("0xa5a720954b875f7f195a73e361df1c4355d4c78d00ac8027f07d89cce231c5e7")
 }
 
-// UnpackAlreadyExecutedError is the Go binding used to decode the provided
+// UnpackApproversNotSortedError is the Go binding used to decode the provided
 // error data into the corresponding Go error struct.
 //
-// Solidity: error AlreadyExecuted()
-func (multisig *Multisig) UnpackAlreadyExecutedError(raw []byte) (*MultisigAlreadyExecuted, error) {
-	out := new(MultisigAlreadyExecuted)
-	if err := multisig.abi.UnpackIntoInterface(out, "AlreadyExecuted", raw); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// MultisigExecutionFailed represents a ExecutionFailed error raised by the Multisig contract.
-type MultisigExecutionFailed struct {
-}
-
-// ErrorID returns the hash of canonical representation of the error's signature.
-//
-// Solidity: error ExecutionFailed()
-func MultisigExecutionFailedErrorID() common.Hash {
-	return common.HexToHash("0xacfdb444727b3b8994850a379f4bfc8a5ca665a55604339199daafa16f687b1a")
-}
-
-// UnpackExecutionFailedError is the Go binding used to decode the provided
-// error data into the corresponding Go error struct.
-//
-// Solidity: error ExecutionFailed()
-func (multisig *Multisig) UnpackExecutionFailedError(raw []byte) (*MultisigExecutionFailed, error) {
-	out := new(MultisigExecutionFailed)
-	if err := multisig.abi.UnpackIntoInterface(out, "ExecutionFailed", raw); err != nil {
+// Solidity: error ApproversNotSorted()
+func (multisig *Multisig) UnpackApproversNotSortedError(raw []byte) (*MultisigApproversNotSorted, error) {
+	out := new(MultisigApproversNotSorted)
+	if err := multisig.abi.UnpackIntoInterface(out, "ApproversNotSorted", raw); err != nil {
 		return nil, err
 	}
 	return out, nil
@@ -859,6 +808,53 @@ func MultisigInsufficientSignersErrorID() common.Hash {
 func (multisig *Multisig) UnpackInsufficientSignersError(raw []byte) (*MultisigInsufficientSigners, error) {
 	out := new(MultisigInsufficientSigners)
 	if err := multisig.abi.UnpackIntoInterface(out, "InsufficientSigners", raw); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MultisigInvalidApprover represents a InvalidApprover error raised by the Multisig contract.
+type MultisigInvalidApprover struct {
+	Approver common.Address
+}
+
+// ErrorID returns the hash of canonical representation of the error's signature.
+//
+// Solidity: error InvalidApprover(address approver)
+func MultisigInvalidApproverErrorID() common.Hash {
+	return common.HexToHash("0x8bc146c4bb2a250611ae3b17175f2ae8a15ce65894233b2b73838a882715537d")
+}
+
+// UnpackInvalidApproverError is the Go binding used to decode the provided
+// error data into the corresponding Go error struct.
+//
+// Solidity: error InvalidApprover(address approver)
+func (multisig *Multisig) UnpackInvalidApproverError(raw []byte) (*MultisigInvalidApprover, error) {
+	out := new(MultisigInvalidApprover)
+	if err := multisig.abi.UnpackIntoInterface(out, "InvalidApprover", raw); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MultisigInvalidSigner represents a InvalidSigner error raised by the Multisig contract.
+type MultisigInvalidSigner struct {
+}
+
+// ErrorID returns the hash of canonical representation of the error's signature.
+//
+// Solidity: error InvalidSigner()
+func MultisigInvalidSignerErrorID() common.Hash {
+	return common.HexToHash("0x815e1d64efb74fbe314c20a2b8a2335d18bce12a19165e447fa36bcb35959528")
+}
+
+// UnpackInvalidSignerError is the Go binding used to decode the provided
+// error data into the corresponding Go error struct.
+//
+// Solidity: error InvalidSigner()
+func (multisig *Multisig) UnpackInvalidSignerError(raw []byte) (*MultisigInvalidSigner, error) {
+	out := new(MultisigInvalidSigner)
+	if err := multisig.abi.UnpackIntoInterface(out, "InvalidSigner", raw); err != nil {
 		return nil, err
 	}
 	return out, nil
@@ -1066,29 +1062,6 @@ func MultisigTransactionNotApprovedErrorID() common.Hash {
 func (multisig *Multisig) UnpackTransactionNotApprovedError(raw []byte) (*MultisigTransactionNotApproved, error) {
 	out := new(MultisigTransactionNotApproved)
 	if err := multisig.abi.UnpackIntoInterface(out, "TransactionNotApproved", raw); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// MultisigTransactionNotProposed represents a TransactionNotProposed error raised by the Multisig contract.
-type MultisigTransactionNotProposed struct {
-}
-
-// ErrorID returns the hash of canonical representation of the error's signature.
-//
-// Solidity: error TransactionNotProposed()
-func MultisigTransactionNotProposedErrorID() common.Hash {
-	return common.HexToHash("0xd5a4fdee805422e65507929ed46b5ae710306106913dc29b1ee14e83324a6083")
-}
-
-// UnpackTransactionNotProposedError is the Go binding used to decode the provided
-// error data into the corresponding Go error struct.
-//
-// Solidity: error TransactionNotProposed()
-func (multisig *Multisig) UnpackTransactionNotProposedError(raw []byte) (*MultisigTransactionNotProposed, error) {
-	out := new(MultisigTransactionNotProposed)
-	if err := multisig.abi.UnpackIntoInterface(out, "TransactionNotProposed", raw); err != nil {
 		return nil, err
 	}
 	return out, nil
