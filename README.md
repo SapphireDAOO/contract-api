@@ -1,6 +1,6 @@
 # Sapphire Contract API
 
-A Go HTTP API that sits in front of Sapphire DAO's payment smart contracts on Base. It lets applications create and manage invoices without talking to the blockchain directly.
+A Go HTTP API that sits in front of Sapphire DAO's payment smart contracts on Base Sepolia testnet and Ethereum mainnet. It lets applications create and manage invoices without talking to the blockchain directly.
 
 Through it, clients can:
 

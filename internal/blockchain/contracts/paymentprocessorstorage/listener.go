@@ -82,7 +82,7 @@ func (c *PaymentProcessorStorage) buildEmbed(vLog *types.Log) (*discord.Embed, e
 
 	base := discord.Embed{
 		URL:    c.link("/tx/", vLog.TxHash.Hex()),
-		Footer: &discord.Footer{Text: "Payment Processor Storage " + discord.ShortHex(c.address.Hex()) + " • Base Sepolia"},
+		Footer: &discord.Footer{Text: "Payment Processor Storage " + discord.ShortHex(c.address.Hex())},
 	}
 	var lines []string
 
@@ -128,7 +128,7 @@ func (c *PaymentProcessorStorage) buildEmbed(vLog *types.Log) (*discord.Embed, e
 		return nil, nil
 	}
 
-	lines = append(lines, fmt.Sprintf("[View on Basescan](%s)", base.URL))
+	lines = append(lines, fmt.Sprintf("[View on Explorer](%s)", base.URL))
 	// Blank lines between sections keep the message easy to scan.
 	base.Description = strings.Join(lines, "\n\n")
 	return &base, nil

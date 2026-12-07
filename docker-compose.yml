@@ -36,32 +36,10 @@ services:
     environment:
       - NETWORK=${NETWORK}
       - PRODUCTION=${PRODUCTION}
-      - FEE_RECEIVER_ADDRESS=feereceiver:50051
+      - FEE_RECEIVER_GRPC_ADDRESS=feereceiver:50051
       - LOCAL_RPC_URL=http://host.docker.internal:8545
       - LOCAL_WSS=ws://host.docker.internal:8545
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
       - feereceiver
-
-  caddy:
-    image: caddy:2-alpine
-    container_name: caddy
-    profiles: [prod]
-    restart: always
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      - DOMAIN=${DOMAIN:-}
-      - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL:-}
-    volumes:
-      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data
-      - caddy-config:/config
-    depends_on:
-      - myapp
-
-volumes:
-  caddy-data:
-  caddy-config:

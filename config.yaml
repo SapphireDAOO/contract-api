@@ -47,7 +47,7 @@ networks:
       sweeper: "0x0E078853ef04266c5d09F9cD21DFA761134B13f6"
       wrappedNative: "0x4a1E2AB38b64a82ef43fe3fD5921E915BfA4920c"
     services:
-      feeReceiver: "${FEE_RECEIVER_ADDRESS}"
+      feeReceiver: "${FEE_RECEIVER_GRPC_ADDRESS}"
     auth:
       # Hosts the website signs in from, as on the SIWE message's first line.
       domains: ["localhost:3000"]
@@ -92,7 +92,7 @@ networks:
       sweeper: "0xCa65Bbd11988Efe078fe98D127cab5145D5050BB"
       wrappedNative: "0x4200000000000000000000000000000000000006"
     services:
-      feeReceiver: "${FEE_RECEIVER_ADDRESS}"
+      feeReceiver: "${FEE_RECEIVER_GRPC_ADDRESS}"
     auth:
       domains:
         [
@@ -102,7 +102,6 @@ networks:
           "sapphire-dao-website-six.vercel.app",
         ]
 
-  # Not deployed yet.
   mainnet:
     clef:
       endpoint: "${CLEF_ENDPOINT}"
@@ -111,13 +110,13 @@ networks:
       automator: "${CLEF_AUTOMATOR}"
       feeSigner: "${CLEF_FEE_SIGNER}"
     rpc:
-      http: "${MAIN_NET_RPC_URL}"
-      ws: "${MAIN_NET_WSS}"
+      http: "${MAINNETT_RPC_URL}"
+      ws: "${MAINNETT_WSS}"
       dialTimeout: 10s
     urls:
-      explorer: "https://basescan.org"
-      checkout: "https://sapphire-dao-website.pages.dev/checkout/?id="
-      dashboard: "https://sapphire-dao-website.pages.dev/multisig/"
+      explorer: "https://etherscan.io"
+      checkout: "https://app.sapphiredaotesting.com/checkout/?id="
+      dashboard: "https://app.sapphiredaotesting.com/multisig/"
       subgraph: "${END_POINT}"
       callback: "${URL}"
       discordWebhook: "${DISCORD_WEBHOOK_URL}"
@@ -126,15 +125,15 @@ networks:
         address: "0x0000000000000000000000000000000000000000"
         decimals: 18
     contracts:
-      paymentProcessor: ""
-      paymentProcessorStorage: ""
-      simplePaymentProcessor: ""
-      multisig: ""
-      paymentAutomation: ""
-      notes: ""
-      sweeper: "${SWEEPER_CONTRACT}"
+      paymentProcessor: "0xa356689d21950Fe905854421449447e2719CFfd0"
+      paymentProcessorStorage: "0xFBAb4D9537AA83168Abf73293d2e67D28c41B109"
+      simplePaymentProcessor: "0xC92005794f3618045fCEe8a4d9A99546E2a115D0"
+      multisig: "0x21Fd38bd2169Bf4A7cbB1Aeb9028cDA689Ce15B3"
+      paymentAutomation: "0xd892AAB17D9e947648eFAd9029C46A823c020CFc"
+      notes: "0x0655311537281074Da2b26D511d2D882e4880655"
+      sweeper: "0x91201b4EA54a73a6785b67913400EaA596eFc113"
       wrappedNative: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
     services:
-      feeReceiver: "${FEE_RECEIVER_ADDRESS}"
+      feeReceiver: "${FEE_RECEIVER_GRPC_ADDRESS}"
     auth:
-      domains: ["sapphire-dao-website.pages.dev"]
+      domains: ["app.sapphiredaotesting.com"]

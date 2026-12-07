@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { isAddress, zeroAddress, type Address, type Chain } from "viem";
-import { base, baseSepolia, hardhat } from "viem/chains";
+import { baseSepolia, hardhat, mainnet } from "viem/chains";
 import { z } from "zod";
 import { expandEnv, loadRootEnv } from "./env";
 
@@ -67,7 +67,7 @@ export type FeeReceiverConfig = {
 const CHAINS: Record<string, Chain> = {
   local: hardhat,
   testnet: baseSepolia,
-  mainnet: base,
+  mainnet,
 };
 
 const DEFAULT_CONFIG_PATH = resolve(import.meta.dir, "../../../../config.yaml");

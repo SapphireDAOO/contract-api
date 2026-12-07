@@ -100,7 +100,7 @@ func (c *PaymentProcessorStorage) reportPauseEnded(expiry *big.Int) {
 		Description: fmt.Sprintf(
 			"The emergency pause ran its full term and ended <t:%d:R>. "+
 				"Payment processing has resumed automatically — nobody unpaused it.\n\n"+
-				"[View on Basescan](%s)",
+				"[View on Explorer](%s)",
 			expiry.Int64(), c.link("/address/", c.address.Hex())),
 		Footer: &discord.Footer{
 			Text: "Payment Processor Storage " + discord.ShortHex(c.address.Hex()),

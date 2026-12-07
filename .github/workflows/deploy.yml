@@ -50,28 +50,5 @@ jobs:
             cd ${{ env.TARGET_DIR }}
             tar -xzf source.tar.gz
             rm -f source.tar.gz
-
-            for env_file in .env .env.api .env.feereceiver; do
-              if [ ! -f "$env_file" ]; then
-                echo "Missing ${{ env.TARGET_DIR }}/$env_file; copy it there once before deploying." >&2
-                exit 1
-              fi
-            done
-            chmod 600 .env .env.api .env.feereceiver
-
-            docker compose -p payment-api --profile prod up -d --build --remove-orphans
-
-            for attempt in $(seq 1 30); do
-              status=$(docker inspect -f '{{.State.Health.Status}}' myapp)
-              if [ "$status" = healthy ]; then
-                break
-              fi
-              if [ "$attempt" = 30 ]; then
-                echo "myapp is $status after the deploy" >&2
-                docker compose -p payment-api logs --tail 50 myapp
-                exit 1
-              fi
-              sleep 5
-            done
-
+            docker compose up -d --build
             docker image prune -f

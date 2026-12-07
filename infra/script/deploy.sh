@@ -15,7 +15,7 @@ instance_ip="$(terraform -chdir="$infra_dir" output -raw instance_ip)"
 target="$ssh_user@$instance_ip"
 ssh_cmd=(ssh -i "${SSH_KEY:-$HOME/.ssh/test-instance}" -o IdentitiesOnly=yes
   -o PasswordAuthentication=no -o ConnectTimeout=15)
-compose="$sudo docker compose -p payment-api --profile prod"
+compose="$sudo docker compose -p payment-api"
 
 remote() {
   "${ssh_cmd[@]}" "$target" "$@"
@@ -50,7 +50,7 @@ check_env() {
     done < <(grep -oE '^[A-Za-z_][A-Za-z0-9_]*=$' "$env_dir/$file" | tr -d '=')
   done
 
-  for key in NETWORK DOMAIN LETSENCRYPT_EMAIL FEE_RECEIVER_TOKEN; do
+  for key in NETWORK DOMAIN FEE_RECEIVER_TOKEN; do
     [[ -n "$(env_value "$key")" ]] || problems+=("$key is not set in any env file")
   done
   for key in SPONSOR SPENDING VIEWING RECEIVER_SEED META_STEALTH_ADDRESS; do
@@ -95,7 +95,6 @@ rsync -rltz --delete -e "${ssh_cmd[*]}" --rsync-path='umask 077 && rsync' \
   --include='/docker-compose.yml' --include='/config.yaml' \
   --include='/go.mod' --include='/go.sum' \
   --include='/cmd/***' --include='/internal/***' --include='/proto/***' \
-  --include='/caddy/***' \
   --include='/services/***' --exclude='*' \
   "$repo_dir/" "$target:$remote_dir/"
 

@@ -89,7 +89,7 @@ func (c *Multisig) buildEmbed(ctx context.Context, vLog *types.Log) (*discord.Em
 
 	base := discord.Embed{
 		URL:    c.link("/tx/", vLog.TxHash.Hex()),
-		Footer: &discord.Footer{Text: "Multisig " + discord.ShortHex(c.address.Hex()) + " • Base Sepolia"},
+		Footer: &discord.Footer{Text: "Multisig " + discord.ShortHex(c.address.Hex())},
 	}
 	var lines []string
 
@@ -219,7 +219,7 @@ func (c *Multisig) buildEmbed(ctx context.Context, vLog *types.Log) (*discord.Em
 		return nil, nil
 	}
 
-	lines = append(lines, fmt.Sprintf("[Open Multisig](%s) • [View on Basescan](%s)", c.dashboardURL, base.URL))
+	lines = append(lines, fmt.Sprintf("[Open Multisig](%s) • [View on Explorer](%s)", c.dashboardURL, base.URL))
 	// Blank lines between sections keep the message easy to scan; decoded
 	// parameter bullets (actionArgLines) stay grouped as one block.
 	base.Description = strings.Join(lines, "\n\n")
