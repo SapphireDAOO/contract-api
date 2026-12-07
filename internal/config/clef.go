@@ -40,4 +40,3 @@ func (c Clef) validate() error {
 	}
 	return nil
 }
-
