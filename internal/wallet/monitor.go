@@ -8,13 +8,10 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 
+	"github.com/SapphireDAOO/contract-api/internal/config"
 	"github.com/SapphireDAOO/contract-api/internal/discord"
 	"github.com/SapphireDAOO/contract-api/internal/units"
 )
-
-var Wallets = []common.Address{
-	common.HexToAddress("0x3832A649b0110eCE08AC2b2FFD71c9483B70eBc8"),
-}
 
 const (
 	minBalanceWei  = 5_000_000_000_000_000
@@ -39,8 +36,21 @@ type Monitor struct {
 	wallets     []common.Address
 }
 
-func NewMonitor(reader balanceReader, alerts alerter, explorerURL string) *Monitor {
-	return &Monitor{reader: reader, alerts: alerts, explorerURL: explorerURL, wallets: Wallets}
+func NewMonitor(reader balanceReader, alerts alerter, explorerURL string, clef config.Clef) *Monitor {
+	wallets := make([]common.Address, 0, 3)
+	seen := make(map[common.Address]bool)
+	for _, raw := range []string{clef.IntermediateRelayer, clef.NotesRelayer, clef.Automator} {
+		if !common.IsHexAddress(raw) {
+			continue
+		}
+		address := common.HexToAddress(raw)
+		if address == (common.Address{}) || seen[address] {
+			continue
+		}
+		seen[address] = true
+		wallets = append(wallets, address)
+	}
+	return &Monitor{reader: reader, alerts: alerts, explorerURL: explorerURL, wallets: wallets}
 }
 
 func (m *Monitor) Run(ctx context.Context) {

@@ -59,7 +59,7 @@ func newDependencies(cfg *config.Config) (*dependencies, error) {
 		notifier:  notifier,
 		callbacks: callbacks,
 		subgraph:  query.NewClient(cfg.URLs.Subgraph),
-		wallets:   wallet.NewMonitor(client.HTTP, notifier, cfg.URLs.Explorer),
+		wallets:   wallet.NewMonitor(client.HTTP, notifier, cfg.URLs.Explorer, cfg.Clef),
 
 		paymentProcessor: intermediatedpaymentprocessor.NewPaymentprocessor(
 			client, addresses.PaymentProcessor, cfg.URLs.Explorer, callbacks),
