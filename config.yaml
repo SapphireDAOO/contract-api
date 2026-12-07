@@ -132,6 +132,7 @@ networks:
       paymentAutomation: "0xd892AAB17D9e947648eFAd9029C46A823c020CFc"
       notes: "0x0655311537281074Da2b26D511d2D882e4880655"
       sweeper: "0x91201b4EA54a73a6785b67913400EaA596eFc113"
+      oracleManager: "0x4F06a3DC70dE8729e05042dc3cC5Cbc2B32fc71E"
       wrappedNative: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
     services:
       feeReceiver: "${FEE_RECEIVER_GRPC_ADDRESS}"
