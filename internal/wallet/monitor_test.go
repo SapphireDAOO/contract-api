@@ -20,10 +20,56 @@ func (f fakeReader) BalanceAt(context.Context, common.Address, *big.Int) (*big.I
 }
 
 type fakeAlerts struct {
-	count int
+	count  int
+	embeds []discord.Embed
 }
 
-func (f *fakeAlerts) SendEmbed(discord.Embed) { f.count++ }
+func (f *fakeAlerts) SendEmbed(embed discord.Embed) {
+	f.count++
+	f.embeds = append(f.embeds, embed)
+}
+
+func TestFormatBalanceKeepsFiveDecimals(t *testing.T) {
+	tests := []struct {
+		wei  string
+		want string
+	}{
+		{"0", "0.00000"},
+		{"4999999999999999", "0.00499"},
+		{"5000000000000000", "0.00500"},
+		{"1234567890000000000", "1.23456"},
+	}
+	for _, tt := range tests {
+		wei, _ := new(big.Int).SetString(tt.wei, 10)
+		if got := formatBalance(wei); got != tt.want {
+			t.Errorf("formatBalance(%s) = %q, want %q", tt.wei, got, tt.want)
+		}
+	}
+}
+
+func TestAlertNamesTheWallet(t *testing.T) {
+	alerts := &fakeAlerts{}
+	m := NewMonitor(fakeReader{balance: big.NewInt(1)}, alerts, "", config.Clef{
+		IntermediateRelayer: "0x0000000000000000000000000000000000000001",
+		NotesRelayer:        "0x0000000000000000000000000000000000000001",
+		Automator:           "0x0000000000000000000000000000000000000002",
+	})
+
+	m.check(context.Background())
+
+	if len(alerts.embeds) != 2 {
+		t.Fatalf("alerts = %d, want 2", len(alerts.embeds))
+	}
+	for i, want := range []string{"Intermediate relayer, Notes relayer", "Automator"} {
+		embed := alerts.embeds[i]
+		if embed.Title != "Low wallet balance: "+want {
+			t.Errorf("title = %q, want the wallet name %q", embed.Title, want)
+		}
+		if embed.Fields[0].Name != "Name" || embed.Fields[0].Value != want {
+			t.Errorf("name field = %+v, want %q", embed.Fields[0], want)
+		}
+	}
+}
 
 func TestCheckAlertsOnlyBelowMinimum(t *testing.T) {
 	tests := []struct {

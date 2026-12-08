@@ -4,6 +4,7 @@ import (
 	"context"
 	"log/slog"
 	"math/big"
+	"strings"
 	"time"
 
 	"github.com/ethereum/go-ethereum/common"
@@ -14,9 +15,10 @@ import (
 )
 
 const (
-	minBalanceWei  = 5_000_000_000_000_000
-	nativeDecimals = 18
-	checkInterval  = time.Minute
+	minBalanceWei   = 5_000_000_000_000_000
+	nativeDecimals  = 18
+	balanceDecimals = 5
+	checkInterval   = time.Minute
 )
 
 var minBalance = big.NewInt(minBalanceWei)
@@ -29,26 +31,42 @@ type alerter interface {
 	SendEmbed(embed discord.Embed)
 }
 
+type wallet struct {
+	name    string
+	address common.Address
+}
+
 type Monitor struct {
 	reader      balanceReader
 	alerts      alerter
 	explorerURL string
-	wallets     []common.Address
+	wallets     []wallet
 }
 
 func NewMonitor(reader balanceReader, alerts alerter, explorerURL string, clef config.Clef) *Monitor {
-	wallets := make([]common.Address, 0, 3)
-	seen := make(map[common.Address]bool)
-	for _, raw := range []string{clef.IntermediateRelayer, clef.NotesRelayer, clef.Automator} {
-		if !common.IsHexAddress(raw) {
+	wallets := make([]wallet, 0, 3)
+	index := make(map[common.Address]int)
+	for _, account := range []struct {
+		name string
+		raw  string
+	}{
+		{"Intermediate relayer", clef.IntermediateRelayer},
+		{"Notes relayer", clef.NotesRelayer},
+		{"Automator", clef.Automator},
+	} {
+		if !common.IsHexAddress(account.raw) {
 			continue
 		}
-		address := common.HexToAddress(raw)
-		if address == (common.Address{}) || seen[address] {
+		address := common.HexToAddress(account.raw)
+		if address == (common.Address{}) {
 			continue
 		}
-		seen[address] = true
-		wallets = append(wallets, address)
+		if i, ok := index[address]; ok {
+			wallets[i].name += ", " + account.name
+			continue
+		}
+		index[address] = len(wallets)
+		wallets = append(wallets, wallet{name: account.name, address: address})
 	}
 	return &Monitor{reader: reader, alerts: alerts, explorerURL: explorerURL, wallets: wallets}
 }
@@ -68,27 +86,35 @@ func (m *Monitor) Run(ctx context.Context) {
 }
 
 func (m *Monitor) check(ctx context.Context) {
-	for _, wallet := range m.wallets {
-		balance, err := m.reader.BalanceAt(ctx, wallet, nil)
+	for _, w := range m.wallets {
+		balance, err := m.reader.BalanceAt(ctx, w.address, nil)
 		if err != nil {
-			slog.Warn("wallet balance check failed", "wallet", wallet.Hex(), "error", err)
+			slog.Warn("wallet balance check failed", "name", w.name, "wallet", w.address.Hex(), "error", err)
 			continue
 		}
 		if balance.Cmp(minBalance) >= 0 {
 			continue
 		}
 
-		formatted := units.Format(balance, nativeDecimals)
-		minimum := units.Format(minBalance, nativeDecimals)
-		slog.Error("wallet balance below minimum", "wallet", wallet.Hex(), "balance", formatted, "minimum", minimum)
+		formatted := formatBalance(balance)
+		minimum := formatBalance(minBalance)
+		slog.Error("wallet balance below minimum",
+			"name", w.name, "wallet", w.address.Hex(), "balance", formatted, "minimum", minimum)
 		m.alerts.SendEmbed(discord.Embed{
-			Title: "Low wallet balance",
+			Title: "Low wallet balance: " + w.name,
 			Color: discord.ColorRed,
 			Fields: []discord.Field{
-				{Name: "Wallet", Value: discord.AddressLink(m.explorerURL, wallet)},
+				{Name: "Name", Value: w.name},
+				{Name: "Wallet", Value: discord.AddressLink(m.explorerURL, w.address)},
 				{Name: "Balance", Value: formatted, Inline: true},
 				{Name: "Minimum", Value: minimum, Inline: true},
 			},
 		})
 	}
+}
+
+func formatBalance(wei *big.Int) string {
+	formatted := units.Format(wei, nativeDecimals)
+	whole, fraction, _ := strings.Cut(formatted, ".")
+	return whole + "." + fraction[:balanceDecimals]
 }
