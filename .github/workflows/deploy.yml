@@ -1,7 +1,9 @@
 name: Deploy Payment Processor API
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
 
 concurrency:
@@ -13,10 +15,21 @@ env:
 
 jobs:
   deploy:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Confirm tested commit is current main
+        env:
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
 
       - name: Package source
         run: |
@@ -24,7 +37,7 @@ jobs:
           tar --warning=no-file-changed \
               --exclude='./source.tar.gz' \
               --exclude='./.git' --exclude='./.github' \
-              --exclude='./tmp' --exclude='./api-test' \
+              --exclude='./tmp' --exclude='./api-test' --exclude='./infra' \
               -czf source.tar.gz .
           status=$?
           if [ $status -gt 1 ]; then exit $status; fi
