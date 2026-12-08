@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET_DIR: /root/payment-api
+  TARGET_DIR: /home/sph/payment-api
 
 jobs:
   deploy:
