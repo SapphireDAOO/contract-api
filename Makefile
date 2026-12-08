@@ -33,10 +33,15 @@ NOTES_ABI_FILE    = $(NOTES_ABI_FOLDER)/Notes.json
 NOTES_GO_OUT      = $(NOTES_ABI_FOLDER)/notes.go
 NOTES_GO_PKG      = notes
 
+MULTISIG_ABI_FOLDER  = internal/blockchain/gen/multisig
+MULTISIG_ABI_FILE    = $(MULTISIG_ABI_FOLDER)/Multisig.json
+MULTISIG_GO_OUT      = $(MULTISIG_ABI_FOLDER)/multisig.go
+MULTISIG_GO_PKG      = multisig
+
 .PHONY: clean gen run proto-gen proto-gen-go
 
 clean:
-	@rm -f $(ORACLE_GO_OUT) $(INTERMEDIATED_GO_OUT) $(STORAGE_GO_OUT) $(SIMPLE_GO_OUT) $(ERC20_GO_OUT) $(AUTOMATION_GO_OUT) $(NOTES_GO_OUT)
+	@rm -f $(ORACLE_GO_OUT) $(INTERMEDIATED_GO_OUT) $(STORAGE_GO_OUT) $(SIMPLE_GO_OUT) $(ERC20_GO_OUT) $(AUTOMATION_GO_OUT) $(NOTES_GO_OUT) $(MULTISIG_GO_OUT)
 
 gen:
 	@abigen --v2 --abi $(INTERMEDIATED_ABI_FILE) --pkg $(INTERMEDIATED_GO_PKG) --out $(INTERMEDIATED_GO_OUT)
@@ -46,6 +51,7 @@ gen:
 	@abigen --v2 --abi $(AUTOMATION_ABI_FILE) --pkg $(AUTOMATION_GO_PKG) --out $(AUTOMATION_GO_OUT)
 	@abigen --v2 --abi $(NOTES_ABI_FILE) --pkg $(NOTES_GO_PKG) --out $(NOTES_GO_OUT)
 	@abigen --v2 --abi $(ORACLE_ABI_FILE) --pkg $(ORACLE_GO_PKG) --out $(ORACLE_GO_OUT)
+	@abigen --v2 --abi $(MULTISIG_ABI_FILE) --pkg $(MULTISIG_GO_PKG) --out $(MULTISIG_GO_OUT)
 
 run:
 	@go run ./cmd/server

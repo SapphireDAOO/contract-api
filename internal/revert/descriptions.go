@@ -92,11 +92,11 @@ var Descriptions = map[string]string{
 
 	// Multisig
 	"0xcc2fa558": "That address is already a signer.",
-	"0x101f817a": "The transaction has already been approved.",
 	"0xefa11217": "This signer has already approved the transaction.",
-	"0x0dc10197": "The transaction has already been executed.",
-	"0xacfdb444": "The multisig transaction failed to execute.",
+	"0xa5a72095": "The approving signer addresses must be sorted and unique.",
+	"0x8bc146c4": "An approver has not approved or is no longer a signer.",
 	"0xc2ee9b9e": "There are not enough signers to meet the threshold.",
+	"0x815e1d64": "The signer address cannot be zero.",
 	"0x82d5d76a": "The transaction target is invalid.",
 	"0xaabd5a09": "The approval threshold is invalid.",
 	"0xda0357f7": "That address is not a signer.",
@@ -106,6 +106,5 @@ var Descriptions = map[string]string{
 	"0xf4124166": "The approval threshold cannot be zero.",
 	"0x5451f114": "The specified transaction does not exist.",
 	"0x34c68f2b": "The transaction has not been approved.",
-	"0xd5a4fdee": "The transaction has not been proposed.",
 	"0x76bf0404": "The transaction has not been proposed or approved.",
 }
