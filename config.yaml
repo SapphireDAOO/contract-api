@@ -114,7 +114,7 @@ networks:
       http: "${MAINNETT_RPC_URL}"
       ws: "${MAINNETT_WSS}"
       dialTimeout: 10s
-      origin: "https://app.sapphiredaotesting.com"
+      origin: "https://sapphiredaotesting.com"
     urls:
       explorer: "https://etherscan.io"
       checkout: "https://app.sapphiredaotesting.com/checkout/?id="
