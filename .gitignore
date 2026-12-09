@@ -3,6 +3,7 @@
 api-test
 .air.toml
 tmp
+scripts
 
 # Terraform
 .terraform/
