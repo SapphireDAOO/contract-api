@@ -3,8 +3,11 @@ import { config } from "../config/config";
 import { relayerAccount } from "./keys";
 
 export const getClients = () => {
-  const { chain, rpcUrl } = config();
-  const transport = http(rpcUrl);
+  const { chain, rpcUrl, rpcOrigin } = config();
+  const transport = http(
+    rpcUrl,
+    rpcOrigin ? { fetchOptions: { headers: { Origin: rpcOrigin } } } : undefined,
+  );
   const account = relayerAccount();
 
   return {

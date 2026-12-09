@@ -26,7 +26,7 @@ func TestRetryTransportResendsAfterRateLimit(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client, err := dialHTTP(server.URL)
+	client, err := dialHTTP(server.URL, "")
 	if err != nil {
 		t.Fatalf("dial: %v", err)
 	}
@@ -48,7 +48,7 @@ func TestRetryTransportGivesUpAfterLimit(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client, err := dialHTTP(server.URL)
+	client, err := dialHTTP(server.URL, "")
 	if err != nil {
 		t.Fatalf("dial: %v", err)
 	}
@@ -59,5 +59,42 @@ func TestRetryTransportGivesUpAfterLimit(t *testing.T) {
 	}
 	if calls.Load() != maxRetryAttempts {
 		t.Errorf("calls = %d, want %d", calls.Load(), maxRetryAttempts)
+	}
+}
+
+func TestDialSendsOrigin(t *testing.T) {
+	const origin = "https://sapphiredaotesting.com"
+	tests := []struct {
+		name   string
+		origin string
+		want   []string
+	}{
+		{name: "configured origin", origin: origin, want: []string{origin}},
+		{name: "no origin", origin: "", want: nil},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var got atomic.Value
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				got.Store(r.Header.Values("Origin"))
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = w.Write([]byte(`{"jsonrpc":"2.0","id":1,"result":"0x1"}`))
+			}))
+			defer server.Close()
+
+			client, err := dialHTTP(server.URL, tt.origin)
+			if err != nil {
+				t.Fatalf("dial: %v", err)
+			}
+			if _, err := client.ChainID(context.Background()); err != nil {
+				t.Fatalf("ChainID: %v", err)
+			}
+
+			values, _ := got.Load().([]string)
+			if len(values) != len(tt.want) || (len(tt.want) == 1 && values[0] != tt.want[0]) {
+				t.Errorf("Origin = %q, want %q", values, tt.want)
+			}
+		})
 	}
 }

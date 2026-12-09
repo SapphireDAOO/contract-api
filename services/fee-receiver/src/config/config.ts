@@ -32,7 +32,13 @@ const NetworkSection = z.object({
       feeSigner: z.string().default(""),
     })
     .default({ endpoint: "", feeSigner: "" }),
-  rpc: z.object({ http: z.string(required).min(1, required) }, required),
+  rpc: z.object(
+    {
+      http: z.string(required).min(1, required),
+      origin: z.string().default(""),
+    },
+    required,
+  ),
   contracts: z.object(
     {
       paymentProcessor: requiredAddress,
@@ -55,6 +61,7 @@ export type FeeReceiverConfig = {
   network: string;
   chain: Chain;
   rpcUrl: string;
+  rpcOrigin?: string;
   clefEndpoint: string;
   feeSigner?: Address;
   /** `contracts.paymentProcessor` — the intermediated processor. */
@@ -120,6 +127,7 @@ const parseConfig = (raw: unknown, path: string): FeeReceiverConfig => {
     network: name,
     chain,
     rpcUrl: rpc.http,
+    rpcOrigin: rpc.origin.replace(/\/$/, "") || undefined,
     clefEndpoint: clef.endpoint || "http://host.docker.internal:8550",
     feeSigner: clef.feeSigner && clef.feeSigner.toLowerCase() !== zeroAddress
       ? (clef.feeSigner as Address)

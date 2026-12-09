@@ -15,6 +15,7 @@ var (
 	ErrNegative          = errors.New("cannot be negative")
 	ErrNotHostPort       = errors.New("must be host:port")
 	ErrNotHost           = errors.New("must be a host such as app.example.com, not a URL")
+	ErrNotOrigin         = errors.New("must be an origin such as https://app.example.com, with no path")
 	ErrKeyLength         = errors.New("must be 32 bytes of hex")
 	ErrInvalidHex        = errors.New("is not valid hex")
 	ErrOutOfRange        = errors.New("is out of range")

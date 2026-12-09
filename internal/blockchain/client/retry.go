@@ -17,13 +17,29 @@ const (
 	maxRetryAttempts = 5
 )
 
-func dialHTTP(url string) (*ethclient.Client, error) {
-	client, err := rpc.DialOptions(context.Background(), url,
+func dialHTTP(url, origin string) (*ethclient.Client, error) {
+	options := append(originOptions(origin),
 		rpc.WithHTTPClient(&http.Client{Transport: retryTransport{base: http.DefaultTransport}}))
+	client, err := rpc.DialOptions(context.Background(), url, options...)
 	if err != nil {
 		return nil, err
 	}
 	return ethclient.NewClient(client), nil
+}
+
+func dialWS(url, origin string) (*ethclient.Client, error) {
+	client, err := rpc.DialOptions(context.Background(), url, originOptions(origin)...)
+	if err != nil {
+		return nil, err
+	}
+	return ethclient.NewClient(client), nil
+}
+
+func originOptions(origin string) []rpc.ClientOption {
+	if origin == "" {
+		return nil
+	}
+	return []rpc.ClientOption{rpc.WithHeader("Origin", origin)}
 }
 
 type retryTransport struct {

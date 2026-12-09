@@ -25,12 +25,12 @@ type Client struct {
 }
 
 func NewClient(rpc config.RPC, clef config.Clef) (*Client, error) {
-	httpClient, err := dialHTTP(rpc.HTTP)
+	httpClient, err := dialHTTP(rpc.HTTP, rpc.OriginHeader())
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrRPCConnect, err)
 	}
 
-	wsClient, err := ethclient.Dial(rpc.WS)
+	wsClient, err := dialWS(rpc.WS, rpc.OriginHeader())
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrWSSConnect, err)
 	}

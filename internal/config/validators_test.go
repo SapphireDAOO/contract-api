@@ -73,6 +73,24 @@ func TestRPCValidate(t *testing.T) {
 			mutate:  func(r *RPC) { r.DialTimeout = -time.Second },
 			wantErr: "rpc.dialTimeout cannot be negative",
 		},
+		{name: "https origin", mutate: func(r *RPC) { r.Origin = "https://sapphiredaotesting.com" }},
+		{name: "origin with a trailing slash", mutate: func(r *RPC) { r.Origin = "https://api.sapphiredaotesting.com/" }},
+		{name: "origin with a port", mutate: func(r *RPC) { r.Origin = "http://localhost:3000" }},
+		{
+			name:    "origin without a scheme",
+			mutate:  func(r *RPC) { r.Origin = "sapphiredaotesting.com" },
+			wantErr: "rpc.origin must be an origin",
+		},
+		{
+			name:    "origin with a path",
+			mutate:  func(r *RPC) { r.Origin = "https://sapphiredaotesting.com/app" },
+			wantErr: "rpc.origin must be an origin",
+		},
+		{
+			name:    "origin with a websocket scheme",
+			mutate:  func(r *RPC) { r.Origin = "wss://sapphiredaotesting.com" },
+			wantErr: "rpc.origin must be an origin",
+		},
 	}
 
 	for _, tt := range tests {

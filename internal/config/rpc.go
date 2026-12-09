@@ -14,6 +14,7 @@ type RPC struct {
 	HTTP        string        `yaml:"http"`
 	WS          string        `yaml:"ws"`
 	DialTimeout time.Duration `yaml:"dialTimeout"`
+	Origin      string        `yaml:"origin"`
 }
 
 func (r RPC) validate() error {
@@ -41,5 +42,17 @@ func (r RPC) validate() error {
 	if r.DialTimeout < 0 {
 		return fmt.Errorf("rpc.dialTimeout %w", ErrNegative)
 	}
+
+	if r.Origin != "" {
+		parsed, err := url.Parse(r.Origin)
+		if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" ||
+			(parsed.Path != "" && parsed.Path != "/") || parsed.RawQuery != "" || parsed.Fragment != "" || parsed.User != nil {
+			return fmt.Errorf("rpc.origin %w", ErrNotOrigin)
+		}
+	}
 	return nil
+}
+
+func (r RPC) OriginHeader() string {
+	return strings.TrimSuffix(r.Origin, "/")
 }
